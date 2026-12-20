@@ -1,9 +1,11 @@
 Klass — Proje kapsamı
 
-Bölge: Antalya ilinin Kaş, Kemer, Kumluca, Demre ve Finike ilçeleri.
-Alanlar: Hizmet ve turizm işleri.
-Güven: İşletme profilleri ilan yayınından önce kontrol edilir.
-Dil şartı: İki yabancı dil şartı bütün turizm ilanlarına uygulanmaz. Otel ve sahil işletmelerindeki ilanlarda aday CV’sinde iki ayrı yabancı dil belirtilmeli ve her dil en az B1 seviyesinde olmalıdır. Diğer hizmet ve turizm işletmelerinde zorunlu değildir.
-Aday profili: CV ve belgeler, beceriler, saatlik ücret beklentisi, uygun çalışma saatleri ve ilgili otel/sahil başvurularında iki yabancı dil bilgisi.
+Bölge: Kaş, Kemer, Kumluca, Demre ve Finike.
+Alanlar: Hizmet ve turizm.
+Aday profilleri: CV ve belgeler, beceriler, saatlik ücret, uygun çalışma saatleri ve adayın ulaşabileceği ilçeler.
+Uygulama içi iş geçmişi: Profil, yalnızca uygulama içinde tamamlandığı doğrulanan işe alım sayısını gösterir.
+Rozet ölçütü (prototip): Örnek “Güvenilir çalışma geçmişi” rozeti için en az 3 tamamlanmış uygulama işi ve bu işlerden en az %80 olumlu işveren geri bildirimi gerekir. Adaya ölçütler profilinde açıklanır. Gerçek sistemde geri bildirim doğrulaması ve itiraz akışı eklenmelidir.
+Otel/sahil dil şartı: Bu ilanlarda CV’de iki ayrı yabancı dil, her biri en az B1 olmalıdır; diğer ilanlarda zorunlu değildir.
+Güven: İşveren profilleri yayın öncesi kontrol edilir.
 İletişim: Uygulama içi mesajlaşma.
-Dosyalar: index.html arayüz prototipidir. İlanlar ve mesajlar örnek verilerle tarayıcıda çalışır; sunucu veya kalıcı veri altyapısı henüz bağlı değildir.
+Durum: index.html tek dosyalı arayüz prototipidir. Örnek aday verileri temsilidir; gerçek hesap, veri tabanı ve kalıcı dosya/mesaj altyapısı yoktur.
