@@ -1,0 +1,37 @@
+<script>
+(() => {
+  const build = '__PAGES_SHA__';
+  const url = new URL(location.href);
+  // Keep an attempted build in the URL until the new document arrives.
+  // A stale CDN response must never cause a reload loop.
+  if (url.searchParams.get('tikliona_v') === build) {
+    url.searchParams.delete('tikliona_v');
+    history.replaceState(history.state, '', url);
+    return;
+  }
+  const controller = new AbortController();
+  const cancel = () => controller.abort();
+  const timer = setTimeout(cancel, 8000);
+  window.addEventListener('pagehide', cancel, { once: true });
+
+  async function checkVersion() {
+    try {
+      const response = await fetch('./version.txt?check=' + Date.now(), {
+        cache: 'no-store', signal: controller.signal
+      });
+      if (!response.ok) return;
+      const latest = (await response.text()).trim();
+      if (controller.signal.aborted || !/^[a-f0-9]{40}$/.test(latest) ||
+          latest === build || latest === url.searchParams.get('tikliona_v')) return;
+      url.searchParams.set('tikliona_v', latest);
+      location.replace(url.href);
+    } catch {
+      // A failed check must not block a cached lesson.
+    } finally {
+      clearTimeout(timer);
+      window.removeEventListener('pagehide', cancel);
+    }
+  }
+  checkVersion();
+})();
+</script>
