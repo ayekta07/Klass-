@@ -587,6 +587,47 @@ body[data-world]:not([data-world="8"]) #app .reader .answer:not(.good):not(.bad)
 body[data-world]:not([data-world="8"]) #app .medhero,
 body[data-world]:not([data-world="8"]) #app .devhero,
 body[data-world]:not([data-world="8"]) #app .earHead{background:#202a39;border-color:#465163}
+/* Sakin görünüm: ana ekran ve tüm kategori arka planları. */
+body,body.streak-calm,body.theme-med,body.theme-code,body:not(.streak-fire):not(.theme-med):not(.theme-code){background:var(--quiet-bg,#171b24);--glow:#b8b0d4;--m:#b6bfcc;--muted:#b6bfcc;}
+body.streak-fire{--quiet-bg:#252020;background:var(--quiet-bg);}
+body[data-world="4"]{--quiet-bg:#172323;}
+body[data-world="5"]{--quiet-bg:#191f2a;}
+body[data-world="7"]{--quiet-bg:#211f2a;}
+body[data-world="8"]{--quiet-bg:#27252a;}
+body[data-world="6"]{--quiet-bg:#1c2229;}
+body.streak-fire[data-world]{--quiet-bg:#252020;}
+body>header{background:#1c212b;border-color:#373e4b;}
+/* Statik, sade zemin; manzara, ışık çizgileri ve hareketli parçacıklar kaldırılır. */
+body #scenery{display:none!important;}
+body.streak-fire main:before{animation:none;filter:none;opacity:.22;}
+/* Ana ekran: renk yalnızca kategori işareti ve küçük detaylarda. */
+body .launch .welcomeStrip{background:#252a36;border-color:#55505a;box-shadow:none;}
+body .launch .welcomeStrip:before,body .launch .welcomeStrip:after{display:none;}
+body .launch .welcomeStrip em{color:#d4bd98;}
+body .launch .welcomeStrip button{background:#c9b28f;color:#26232a;border-color:#c9b28f;box-shadow:none;}
+body .launch .categoryTile{background:#252b36;border-color:#454e5c;border-left:3px solid color-mix(in srgb,var(--cat) 60%,#454e5c);box-shadow:none;}
+body .launch .categoryTile:after{display:none;}
+body .launch .categoryTile strong{color:color-mix(in srgb,var(--cat) 60%,#e4e8ef);text-shadow:none;}
+body .launch .categoryTile small{color:#bfc7d3;text-shadow:none;}
+body .launch .categoryTile .catIcon{filter:none;color:color-mix(in srgb,var(--cat) 65%,#ced2d8);}
+body .launch .categoryTile .catAction,body .launch .categoryTile:before{color:color-mix(in srgb,var(--cat) 65%,#ced2d8);text-shadow:none;}
+body .launch .categoryTile:is(:hover,:focus-visible){background:#303744;box-shadow:none;transform:none;}
+body .launch .utilityTile,body .launch .utilityTile:first-child,body .launchLinks button{background:#252b36;color:#e0e5ed;border-color:#454e5c;box-shadow:none;}
+body .launch .utilityTile:first-child small{color:#bfc7d3;}
+/* Kategori içleri ve ders alanları: düz, opak yüzeyler. */
+body[data-world] #app :is(.box,.card,.selfAssessment>.box,.medhero,.devhero,.earHead,.medopen,.extras button,.filters):not(.good,.bad){background:#272e39;border-color:#424b5a;box-shadow:none;}
+body[data-world] #app .reader{background:#242b35;border-color:#424b5a;box-shadow:none;}
+body[data-world] #app .reader .box:not(.good,.bad){background:#2b333f;border-color:#495363;}
+body[data-world] #app :is(.heading,.reader>.row,.reader>h1,.reader>.sub,.reader>.muted){text-shadow:none;}
+body[data-world] #app .hero{background:#272e39;}
+body[data-world] #app .hero .art{opacity:.16;}
+body[data-world] #app .hero:after{background:linear-gradient(90deg,#272e39 8%,#272e39e8 40%,#272e3980);}
+body[data-world] #app .primary:not(.bad,.good){background:#b8b0d4;color:#242333;box-shadow:none;}
+/* Minik Kaşifler: yumuşak, mat pastel renkler ve büyük kontroller. */
+body[data-world="8"] #app :is(.littleIntro,.littleGame){background:#e4dfd8;color:#39343c;box-shadow:none;}
+body[data-world="8"] #app .littleLevel{background:#f0eae0;color:#39343c;border-color:#b8ada1;box-shadow:none;}
+body[data-world="8"] #app .littleChoices button:not(.good,.bad){background:#f0eae0;border-color:#c5bcb0;box-shadow:none;}
+body[data-world="8"] #app .littleProgress{background:#cbc4be;}
 </style>
 <button id="guideBtn" aria-label="Zaman Yolcusu’na sor" aria-haspopup="dialog"><img alt="" id="guideMini"><i aria-hidden="true" id="miniPin"></i><span>Zaman Yolcusu</span></button>
 <style>
