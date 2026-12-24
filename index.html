@@ -756,6 +756,27 @@ body #app .littleGame .littleChoices button:not(.good,.bad){background:#f0eae0;b
 #app .settingsProfile input{width:100%;padding:10px;border:1px solid #69798e;border-radius:8px;}
 .settingsStatus{min-height:1.2em;color:#a9ddc5;font-size:13px;}
 @media(max-width:600px){#app .settingsPage{padding:12px;margin:4px auto;}.settingsTabs{gap:4px;margin:8px 0;}.settingsRow{gap:6px;padding:9px;}.settingsRow strong{font-size:14px;}.settingsRow small{font-size:11px;}.settingsContent{gap:5px;}}
+/* Kategoriye göre belirgin ama göz yormayan yüzeyler. */
+body[data-world="0"]{--quiet-bg:#191c23;--panel-tone:#303744;--control-tone:#45546a;--panel-edge:#65758c;--accent-tone:#bfcce2;--accent-ink:#202a3a;}
+body[data-world="4"]{--quiet-bg:#141e1d;--panel-tone:#263c39;--control-tone:#45635d;--panel-edge:#78978c;--accent-tone:#aed4c5;--accent-ink:#20342e;}
+body[data-world="5"]{--quiet-bg:#171d29;--panel-tone:#2c3a51;--control-tone:#455b79;--panel-edge:#8498b5;--accent-tone:#bdcfe9;--accent-ink:#23334a;}
+body[data-world="7"]{--quiet-bg:#211d29;--panel-tone:#3a3148;--control-tone:#60506f;--panel-edge:#9384a5;--accent-tone:#d9c8e7;--accent-ink:#392b48;}
+body[data-world="6"]{--quiet-bg:#182124;--panel-tone:#304448;--control-tone:#49666b;--panel-edge:#809da1;--accent-tone:#c0d8d8;--accent-ink:#233b40;}
+body[data-world]:not([data-world="8"]) #app :is(.card,.box,.reader,.medhero,.devhero,.earHead,.category-feature):not(.good,.bad){background:var(--panel-tone);border-color:var(--panel-edge);color:#edf2f1;}
+body[data-world]:not([data-world="8"]) #app .filters{background:var(--quiet-bg);border:1px solid var(--panel-edge);}
+body[data-world]:not([data-world="8"]) #app .medcard{background:var(--panel-tone);border:1px solid var(--panel-edge);border-left:4px solid var(--accent-tone);}
+body[data-world]:not([data-world="8"]) #app #list .medopen{background:transparent;border:0;color:#f0f3f2;}
+body[data-world]:not([data-world="8"]) #app #list .medopen:hover{background:var(--control-tone);filter:none;}
+body[data-world]:not([data-world="8"]) #app :is(.card .muted,.card .meta,.category-feature p,.reader .muted,.box .muted){color:#d0dbdf;}
+body[data-world]:not([data-world="8"]) #app :is(.eyebrow,.category-feature .eyebrow,.medopen .meta){color:var(--accent-tone);}
+body[data-world]:not([data-world="8"]) #app :is(.extras button,.outline,.answer,select,input:not([type=checkbox]):not([type=radio])):not(.good,.bad,.selected,[aria-pressed=true],.primary){background:var(--control-tone);border-color:var(--panel-edge);color:#f2f5f6;}
+body[data-world]:not([data-world="8"]) #app .reader .answer:not(.good,.bad){background:var(--control-tone);border-color:var(--panel-edge);color:#f2f5f6;}
+body[data-world]:not([data-world="8"]) #app .primary:not(.good,.bad){background:var(--accent-tone);color:var(--accent-ink);border:1px solid var(--accent-tone);}
+body[data-world]:not([data-world="8"]) #app .filters button.selected{background:var(--accent-tone);color:var(--accent-ink);border-color:var(--accent-tone);}
+body[data-world]:not([data-world="8"]) #app .reader .box:not(.good,.bad){background:var(--panel-tone);border-color:var(--panel-edge);}
+body[data-world]:not([data-world="8"]) #app .reader{background:var(--quiet-bg);}
+body[data-world]:not([data-world="8"]) #app .medcard .bookmark{background:var(--quiet-bg);border:1px solid var(--panel-edge);color:var(--accent-tone);}
+body[data-world]:not([data-world="8"]) #app .modes button[aria-pressed=true]{outline:2px solid var(--accent-tone);outline-offset:-2px;}
 </style>
 <button id="guideBtn" aria-label="Zaman Yolcusu’na sor" aria-haspopup="dialog"><img alt="" id="guideMini"><i aria-hidden="true" id="miniPin"></i><span>Zaman Yolcusu</span></button>
 <style>
