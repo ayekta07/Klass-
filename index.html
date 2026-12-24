@@ -1046,6 +1046,35 @@ body.night :is(#app,#bar,#leafDock) :is(button,select,.card[onclick]):focus-visi
 @media(hover:hover){
  body.night :is(#app,#bar,#leafDock) :is(button,.card[onclick]):not(:disabled,.good,.bad):hover{filter:brightness(1.14);outline:1px solid #b5deff;outline-offset:1px}
 }
+#guide.libraryStart :is(#guideVoice,#wiseReplay,#guideVoiceInfo,.eyebrow){display:none!important}
+#guide.libraryStart section{padding:clamp(18px,3vw,32px);justify-content:center}
+#guide.libraryStart section>.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap;margin:0 0 30px}
+#guide.libraryStart :is(#guideClose,#routeBack,#skipLevel){background:none;border:none;color:#ccc8e1;font-size:14px;font-weight:500;box-shadow:none;padding:6px 0;min-height:40px;margin:0}
+#guide.libraryStart :is(#guideClose,#routeBack,#skipLevel):hover{color:white;text-decoration:underline}
+#guide.libraryStart button:focus-visible{outline:2px solid #ffd899;outline-offset:3px}
+#guide.libraryStart #guideTitle{font-size:clamp(23px,3vw,31px);line-height:1.2;letter-spacing:-.6px;margin:0 0 10px;outline:none}
+#guide.libraryStart #guideIntro{font-size:16px;line-height:1.55;color:#d3d1e4;margin:0}
+#guide.libraryStart #guideTour{margin:24px 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#guide.libraryStart .routePreview{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:14px;color:#cbc7e0;background:#232339;border:1px solid #393953;border-radius:14px;padding:16px;margin-bottom:12px}
+#guide.libraryStart .routePreview b:first-child{color:#ffda99}
+#guide.libraryStart .routePreview span{color:#aca2d4}
+#guide.libraryStart #beginLevel{display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;margin:0;padding:14px 8px;border-radius:15px;border:1px solid #d1c5ff;background:#bba8ff;color:#19142e;font-size:20px;font-weight:800;box-shadow:0 5px 18px #8164dc30}
+#guide.libraryStart #beginLevel:hover{background:#d0c3ff}
+#guide.libraryStart #skipLevel{justify-self:center;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px),(max-height:510px){
+ #guide.libraryStart aside{display:none}
+ #guide.libraryStart .travelLayout{display:block;min-height:0}
+ #guide.libraryStart section{padding:16px}
+ #guide.libraryStart section>.row{margin-bottom:16px}
+ #guide.libraryStart #guideTour{margin-top:18px}
+ #guide.libraryStart .routePreview{font-size:13px;padding:12px 8px;margin-bottom:6px}
+ #guide.libraryStart #beginLevel{min-height:56px;font-size:18px}
+}
+@media(max-height:410px){
+ #guide.libraryStart .routePreview{display:none}
+ #guide.libraryStart section>.row{margin-bottom:4px}
+ #guide.libraryStart #guideTour{margin-top:10px;gap:2px}
+}
 </style>
 <button id="guideBtn" aria-label="Zaman Yolcusu’na sor" aria-haspopup="dialog"><img alt="" id="guideMini"><i aria-hidden="true" id="miniPin"></i><span>Zaman Yolcusu</span></button>
 <style>
@@ -2546,6 +2575,8 @@ const tourPages=[
 ];
 let touring=false;
 function tourMode(on){
+ box.classList.remove('libraryStart');
+ el('routeBack')?.remove();
  touring=on;box.classList.toggle('touring',on);
  el('guideTour').hidden=!on;
  for(const id of ['voyage','guideDaily','guideForm','guideReply','guideTopics','guideProfile'])el(id).hidden=on;
@@ -2567,15 +2598,17 @@ function interestStep(library=false){
  rememberTour();tourMode(true);el('guideMotto').hidden=true;
  const area=el('guideTour'),title=el('guideTitle');
  title.tabIndex=-1;title.textContent=library?'İngilizce Kitaplığı':'Hangi kategoriyle ilgileniyorsun?';
- el('guideIntro').textContent=library?'6 Türkçe soruyla seviyeni tahmin edelim. Gerekirse kısa bir sınav yaparız.':'Seçimini sonra değiştirebilirsin.';
+ el('guideIntro').textContent=library?'6 kısa soruyu Türkçe yanıtla. Seviyene uygun ilk dersini birlikte seçelim.':'Seçimini sonra değiştirebilirsin.';
  el('guideClose').textContent='Daha sonra';el('guideClose').setAttribute('aria-label','Daha sonra');
  area.replaceChildren();
  if(library){
- area.innerHTML='<div class="routeSteps"><b>01　Seviyemi belirle</b><p>6 Türkçe soru · Öz değerlendirme</p><b>02　Karma sınav</b><p>Boşluk, metin ve açık uçlu sorular</p></div>';
- button(area,'Seviyemi belirle →',()=>selfStart());area.lastChild.className='primary';
- if(state.placementResult)button(area,levels[state.base]+' karma sınavı',()=>mixStart(state.base));
- button(area,'Kitaplığı aç',()=>go(0));
- button(area,'← Kategoriler',()=>interestStep(),false)
+ box.classList.add('libraryStart');
+ const top=el('guideClose').parentElement;
+ button(top,'← Kategoriler',()=>interestStep(),false);
+ const back=top.lastChild;back.id='routeBack';top.prepend(back);
+ area.innerHTML='<div class="routePreview"><b>6 soru</b><span aria-hidden="true">→</span><b>Seviyen</b><span aria-hidden="true">→</span><b>İlk dersin</b></div>';
+ button(area,'Seviyemi belirle →',()=>selfStart());area.lastChild.className='primary';area.lastChild.id='beginLevel';
+ button(area,'Kitaplığı aç',()=>go(0));area.lastChild.id='skipLevel';
  }else{
  const grid=document.createElement('div');grid.className='interestGrid';area.append(grid);
  for(let [id,emoji,label,desc,color] of interests){
