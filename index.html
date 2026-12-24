@@ -904,6 +904,46 @@ body:has(.launch) #bar .logo{font-size:18px;gap:3px}
 body:has(.launch) #bar .logo svg{width:24px}
 body:has(.launch) #bar{gap:4px;flex-wrap:wrap;height:auto;min-height:48px}
 }
+main#app:has(#progressPage){padding-block:16px}
+#progressPage{display:grid;gap:14px;max-width:1120px;margin:auto;color:#24354c}
+#progressPage :is(.progressTop,.quickLinks,.progressFilters,.domains,.modes){display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0}
+#progressPage :is(.progressTop,.progressFilters){justify-content:space-between}
+#progressPage :is(h2,h3,p,.tools,.extras){margin:0}
+#progressPage h2{font-size:24px}
+#progressPage .progressOverview h2{font-size:19px}
+#progressPage .modes button{flex:auto;width:auto}
+#app #progressPage button{min-height:38px;padding:8px 12px;font-size:14px;border:1px solid #c4d3e6;border-radius:10px;background:#edf3fb;color:#254570;box-shadow:none;justify-content:center}
+#app #progressPage button:is(.primary,[aria-pressed=true]){background:#365e9c;color:white;border-color:#365e9c}
+#app #progressPage button:hover{filter:none;border-color:#4269aa}
+#app #progressPage .box{margin:0;padding:16px;background:#fff;color:#24354c;border:1px solid #d1dbe8;box-shadow:none;min-width:0;border-radius:15px}
+#progressPage .progressOverview{display:grid;grid-template-columns:1fr auto;gap:9px 16px;align-items:center}
+#progressPage .progressOverview>.row{grid-column:1/-1;flex-wrap:wrap}
+#progressPage .progressOverview>.primary{grid-column:2;grid-row:2/4}
+#progressPage .progressOverview>.muted{grid-column:1/-1;font-size:13px}
+#progressPage summary{cursor:pointer;color:#35578d;font-size:14px}
+#progressPage details p{max-width:68ch;padding-top:6px}
+#progressPage .progressLevels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#progressPage .progressLevels .row{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;font-size:14px}
+#progressPage .levelLabel{background:#e9f0fc;color:#284f87;padding:6px 10px;border-radius:8px;font-size:16px}
+#progressPage .progressLevels .row button{grid-column:1/-1}
+#progressPage .progress{margin:12px 0 0;background:#e1e8f2}
+#progressPage>.box:not(.progressOverview){display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#progressPage>.box>.tools{margin-left:auto}
+#progressPage .extras small{color:#465975}
+@media(max-width:960px){#progressPage .progressLevels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+#progressPage{gap:9px}
+#progressPage .progressOverview{display:flex;flex-direction:column;align-items:stretch}
+#progressPage .progressOverview h2{font-size:16px}
+#progressPage .progressLevels{gap:7px}
+#app #progressPage .box{padding:10px}
+#progressPage .progressLevels .row{display:flex;flex-direction:column;align-items:stretch;gap:6px;font-size:13px}
+#progressPage .levelLabel{align-self:flex-start}
+#progressPage :is(.quickLinks,.modes,.domains){width:100%;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#progressPage .domains{grid-template-columns:1.6fr 1fr 1fr}
+#app #progressPage button{font-size:13px;padding:7px 5px;overflow-wrap:anywhere}
+#progressPage .domains svg{display:none}
+}
 </style>
 <button id="guideBtn" aria-label="Zaman Yolcusu’na sor" aria-haspopup="dialog"><img alt="" id="guideMini"><i aria-hidden="true" id="miniPin"></i><span>Zaman Yolcusu</span></button>
 <style>
@@ -1464,7 +1504,7 @@ function readingResult(){let s=document.createElement('div');s.className='box';s
 function results(n){let a=Object.keys(state.answers).filter(k=>inMode(k)&&lv(+k.split('-')[0])===n);return [a.length,a.filter(k=>state.answers[k]).length]}
 function recommend(){let n=state.base;for(let l=5;l>=0;l--){let [a,b]=results(l);if(a>=(medContext?4:6)&&l>=n)return Math.max(0,Math.min(5,l+(b/a>=.8?1:b/a<.5?-1:0)))}return n}
 function choose(n){if(medContext){medLevel=n;medTerm=medType='';medSaved=false;activeList=medContext;go(medContext+3);return}level=n;term=category='';savedOnly=false;go(0)}
-function progress(){app.innerHTML=`<h2>İlerlemem</h2><button class="outline" onclick="go(7)">Lise · ${liseCompleted()}/24 test tamamlandı</button><button class="outline" onclick="go(6)">${icon('sound')} Sesle Erişim · ${earCount()}</button>${domains()}${specialStats()}${switcher("progress")}<div class="box"><div class="row"><h2>${mascotEmoji()} ${mascotName()} · ${xp()} XP · ${streak()} gün seri</h2><button class="outline" onclick="testStart()">Seviyemi Bul</button></div><p>${doneIn(mode).length}/${medContext?12:60} metin tamamlandı · ${state.words.length} kelime kaydedildi · ${errors().filter(k=>inMode(k)).length} soru tekrarlanacak</p><p class="muted">XP ve günlük seri tüm kategorilerde ortaktır. Her farklı soruda ilk doğru yanıt 10 XP kazandırır. Her gün bir okuma sorusu yanıtlayarak serini koru. Öneri, test sonucuna ve en az ${medContext?4:6} soru çözdüğün seviyelerdeki başarına dayanır.</p><button class="primary" onclick="choose(recommend())">Önerilen seviye · ${levels[recommend()]} ${icon('arrow')}</button><p class="muted">${persistent?'İlerlemen bu tarayıcıda saklanır.':'Tarayıcı depolamaya izin vermiyor. İlerleme yalnızca bu oturumda geçerli.'}</p></div>`+levels.map((l,n)=>{let [a,b]=results(n),d=doneIn(mode).filter(i=>lv(i)===n).length;return `<div class="box"><div class="row">${badge(n*10)} <span>${d}/${medContext?2:10} metin · ${b}/${a} doğru</span><button onclick="choose(${n})">Metinlere git ${icon('arrow')}</button></div><div class="progress"><i style="width:${d*(medContext?50:10)}%;background:${colors[n]}"></i></div></div>`}).join('')}
+function progress(){app.innerHTML=`<section id="progressPage"><div class="progressTop"><h2>İlerlemem</h2><div class="quickLinks"><button class="outline" onclick="go(7)">Lise · ${liseCompleted()}/24 test tamamlandı</button><button class="outline" onclick="go(6)">${icon('sound')} Sesle Erişim · ${earCount()}</button></div></div><div class="progressFilters">${domains()}${switcher("progress")}</div>${specialStats()}<div class="box progressOverview"><div class="row"><h2>${mascotEmoji()} ${mascotName()} · ${xp()} XP · ${streak()} gün seri</h2><button class="outline" onclick="testStart()">Seviyemi Bul</button></div><p>${doneIn(mode).length}/${medContext?12:60} metin tamamlandı · ${state.words.length} kelime kaydedildi · ${errors().filter(k=>inMode(k)).length} soru tekrarlanacak</p><details><summary>Seviye önerisi nasıl hesaplanıyor?</summary><p class="muted">XP ve günlük seri tüm kategorilerde ortaktır. Her farklı soruda ilk doğru yanıt 10 XP kazandırır. Her gün bir okuma sorusu yanıtlayarak serini koru. Öneri, test sonucuna ve en az ${medContext?4:6} soru çözdüğün seviyelerdeki başarına dayanır.</p></details><button class="primary" onclick="choose(recommend())">Önerilen seviye · ${levels[recommend()]} ${icon('arrow')}</button><p class="muted">${persistent?'İlerlemen bu tarayıcıda saklanır.':'Tarayıcı depolamaya izin vermiyor. İlerleme yalnızca bu oturumda geçerli.'}</p></div><div class="progressLevels">`+levels.map((l,n)=>{let [a,b]=results(n),d=doneIn(mode).filter(i=>lv(i)===n).length;return `<div class="box"><div class="row"><b class="levelLabel">${l}</b> <span>${d}/${medContext?2:10} metin · ${b}/${a} doğru</span><button aria-label="${l} metinlerine git" onclick="choose(${n})">Metinlere git ${icon('arrow')}</button></div><div class="progress"><i style="width:${d*(medContext?50:10)}%;background:#4269aa"></i></div></div>`}).join('')+'</div></section>'}
 const test=[
 'She ___ a teacher.|is|are|am|She ile is kullanılır.',
 'We ___ lunch at noon every day.|have|has|having|Geniş zamanda we ile fiil yalın kalır.',
