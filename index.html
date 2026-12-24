@@ -2617,7 +2617,7 @@ function interestStep(library=false){
  b.setAttribute('aria-pressed',String(state.interest===id))
  }
  }
- if(!box.open)box.showModal();box.scrollTop=0;title.focus({preventScroll:true})
+ if(!box.open)box.showModal();box.scrollTop=0;(library?el('beginLevel'):title).focus({preventScroll:true})
 }
 
 function tourStep(i){
