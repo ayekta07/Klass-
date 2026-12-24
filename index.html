@@ -1698,12 +1698,12 @@ let [term,def]=phrase.split('=');dict[term]=def;softwareTerms.push(term)}
 rows.push(unit)}
 for(let [k,v] of Object.entries(tech))dict[k.toUpperCase()]=v;
 function termBtn(i,j){let word=softwareTerms[2*(i-72)+j];return `<button class="outline devterm" onclick="meaning('${word}')">${icon('note')} ${word} · ${dict[word]}</button>`}
-function domains(){return `<div class="tools domains">${['Genel İngilizce','Tıp','Yazılım'].map((n,i)=>`<button class="${medContext===i?'primary':'outline'}" onclick="domain(${i})">${icon(['book','pulse','code'][i])} ${n}</button>`).join('')}</div>`}
+function domains(){return `<div class="tools domains">${['Genel İngilizce','Tıp','Yazılım'].map((n,i)=>`<button class="${medContext===i?'primary':'outline'}" onclick="selectStudyDomain(${i})">${icon(['book','pulse','code'][i])} ${n}</button>`).join('')}</div>`}
 function devIntro(){return `<div class="medhero devhero"><div class="eyebrow">${icon('code')} MESLEKİ İNGİLİZCE</div><h1>Yazılım</h1><p>Kod incelemeleri, hata kayıtları ve ekip yazışmaları</p><div class="meta">A1 – C2 · 12 metin · 48 soru</div><svg viewBox="0 0 360 150" aria-hidden="true"><g fill="none" stroke="#91caff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><path d="M150 40L111 75L150 110M245 40L284 75L245 110"/><path stroke="#bbabff" d="M212 21L181 129"/></g></svg></div>`}
 function devTips(){return `<details class="box"><summary>Yazılımcıların kullandığı İngilizce kalıplar</summary><p>Türkçe anlamını görmek ve defterine eklemek için bir ifade seç.</p><div class="tools">${softwareTerms.map(t=>`<button class="outline" onclick="meaning('${t}')">${t}</button>`).join('')}</div></details>`}
 const subjects=[...new Set(software.filter((_,i)=>i%3===0).map(x=>x[2]))];
 let activeList=0;
-function domain(m){medContext=m;page===2?mistakes():progress()}
+function selectStudyDomain(m){medContext=m;page===2?mistakes():progress()}
 function categoryFeature(label,title,detail,action,cta='Başla'){return '<section class="category-feature"><div class="eyebrow">'+liseEsc(label)+'</div><h2>'+liseEsc(title)+'</h2><p>'+liseEsc(detail)+'</p><button class="primary" onclick="'+action+'">'+liseEsc(cta)+'</button></section>'}
 function fieldFeatured(dev){let wanted=medLevel>=0?medLevel:Math.max(0,Math.min(5,Number(state.base)||0));let start=(dev?72:60)+wanted*2;let i=[start,start+1].find(n=>!state.done.includes(completed(n)))??start;return categoryFeature((dev?'YAZILIM':'TIP')+' · ÖNE ÇIKAN DERS',rows[i][0],levels[lv(i)]+' · '+rows[i][1], 'readStory('+i+')','Okumaya başla')}
 function schoolFeatured(){let i=liseContent.findIndex(r=>r[0]===liseGrade&&!state.liseProgress?.[liseKey(r)]?.completed);if(i<0)i=liseContent.findIndex(r=>r[0]===liseGrade);return categoryFeature('ÖNE ÇIKAN DERS · '+liseGrade+'. SINIF',liseContent[i][2],liseLevel(liseGrade)+' · 3 test sorusu + yazma','liseStart('+i+')','Başla')}
