@@ -581,6 +581,19 @@ body[data-world] #scenery .view{opacity:.34;filter:saturate(.55) brightness(.8)}
 body[data-world] #scenery:after{background:linear-gradient(90deg,rgba(11,15,28,.66),rgba(11,15,28,.84) 35%,rgba(11,15,28,.84) 65%,rgba(11,15,28,.66))}
 body[data-world] #scenery svg{opacity:.22}
 body[data-world] #scenery .dust{opacity:.3}
+/* Daha sade, düşük doygunluklu kategori ve ders yüzeyleri. */
+.launch .categoryTile{background:#222838;border-color:#566074;box-shadow:none}
+.launch .categoryTile:after{opacity:.16;filter:grayscale(.8)}
+body:not(.restVoyager) .launch .categoryTile:hover:after{opacity:.22}
+.launch .categoryTile strong,.launch .categoryTile .catAction{color:#eef0f4;text-shadow:none}
+.launch .categoryTile small{color:#d0d5df;text-shadow:none}
+.launch .categoryTile:before{color:#c5ccd7}
+body[data-world]:not([data-world="8"]) #app .card,
+body[data-world]:not([data-world="8"]) #app .box,
+body[data-world]:not([data-world="8"]) #app .medopen{background:#202736;border:1px solid #465163;box-shadow:none}
+body[data-world]:not([data-world="8"]) #app .medhero,
+body[data-world]:not([data-world="8"]) #app .devhero,
+body[data-world]:not([data-world="8"]) #app .earHead{background:#202a39;border-color:#465163}
 </style>
 <button id="guideBtn" aria-label="Zaman Yolcusu’na sor" aria-haspopup="dialog"><img alt="" id="guideMini"><i aria-hidden="true" id="miniPin"></i><span>Zaman Yolcusu</span></button>
 <style>
