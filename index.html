@@ -944,6 +944,63 @@ main#app:has(#progressPage){padding-block:16px}
 #app #progressPage button{font-size:13px;padding:7px 5px;overflow-wrap:anywhere}
 #progressPage .domains svg{display:none}
 }
+#app .hero:has(.heroText):has(~ .filters button.selected:not(:first-child)){display:none!important}
+@media(min-width:701px){.goHint{display:none}}
+#app #wardrobe .wares button{display:flex;flex-direction:column;align-items:center;gap:2px;white-space:normal;overflow-wrap:anywhere}
+#app #wardrobe .wares small{margin-top:auto}
+@media(max-width:700px){
+body:has(#progressPage) #guideBtn{position:absolute!important;top:60px!important;right:12px!important;left:auto!important;bottom:auto!important;transform:scale(.7)!important;transform-origin:top right}
+#app #progressPage .progressLevels .row{display:grid;grid-template-columns:auto 1fr;align-items:center;font-size:12px;line-height:1.25}
+#app #progressPage .progressLevels .box{position:relative;padding:10px 8px}
+#app #progressPage .progressLevels .row button{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#app #progressPage .progressLevels .box:is(:focus-within,:hover){border-color:#345b98;background:#edf4ff}
+#app #progressPage .levelLabel{font-size:14px;padding:6px}
+#app #progressPage .progress{margin-top:6px}
+#app #progressPage .progressOverview{gap:6px}
+#app #progressPage .progressOverview p{font-size:13px;line-height:1.35}
+#app #progressPage .progressOverview h2{font-size:14px}
+#app #progressPage .progressOverview .row{gap:4px}
+#app #progressPage .progressTop h2{min-height:35px}
+#app #progressPage{gap:6px}
+}
+@media(max-height:700px) and (max-width:700px){
+#app #progressPage button{min-height:32px;padding:5px 3px;font-size:12px}
+#app #progressPage .progressLevels .box{padding:6px}
+#app #progressPage .progressOverview>.muted{font-size:11px}
+#app #wardrobe .dummy{width:86px}
+#app #wardrobe .wares b,#app #wardrobe .wares small{margin:0}
+#app #wardrobe .wares button{font-size:12px;padding:4px 2px}
+#app .settingsPage:has(#wardrobe) h1{font-size:19px}
+}
+#wardrobe{display:grid;gap:12px;min-width:0}
+#wardrobe .wallet,#wardrobe .shopTabs,#wardrobe .purchase{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#wardrobe .wallet{justify-content:space-between;font-size:14px}
+#wardrobe .wallet strong{background:#fff1ce;color:#724805;padding:7px 12px;border-radius:15px}
+#wardrobe .displayCase{display:grid;grid-template-columns:32% 1fr;gap:16px;align-items:center}
+#wardrobe .dummy{position:relative;isolation:isolate;width:min(95%,202px);margin:auto;aspect-ratio:1}
+#wardrobe .dummy img{display:block;width:100%;border-radius:50%}
+#wardrobe .dummy span{position:absolute;left:64%;top:58%;font-size:clamp(18px,3vw,32px);z-index:2}
+#guide #voyagePortrait:after,#wardrobe .dummy:after{content:"";position:absolute;inset:0;background:var(--coat);mix-blend-mode:color;clip-path:polygon(12% 70%,35% 56%,61% 65%,82% 71%,85% 100%,15% 100%);border-radius:50%;pointer-events:none}
+#wardrobe .dummy[data-base="0"]:after{display:none}
+body[data-cloak] #guide #voyagePortrait:before,#wardrobe .dummy[data-cloak]:before{content:"";position:absolute;inset:0;z-index:1;border-radius:50%;clip-path:polygon(0 73%,33% 56%,50% 75%,67% 59%,100% 73%,100% 100%,73% 100%,66% 77%,50% 85%,34% 77%,27% 100%,0 100%);background:linear-gradient(110deg,#15122799,transparent 32%,#ffdb89 33% 34%,transparent 35%,#130b2877 48%,transparent 63%,#ffdb89 64% 65%,transparent 66%,#130b2888),var(--coat)}
+#guide #voyagePortrait img,#guideMini,#travelFace,#wardrobe .dummy img{box-shadow:var(--rim,none)!important}
+#wardrobe .wares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+body #app #wardrobe button{min-width:0;font-size:14px;line-height:1.3;padding:9px;border-radius:12px;background:#f2f5fb!important;color:#263e61!important;border:1px solid #c8d5e8!important}
+body #app #wardrobe button[aria-pressed=true]{background:#e1ebff!important;border-color:#3964a6!important;box-shadow:inset 0 0 0 1px #3964a6!important}
+body #app #wardrobe .purchase button{background:#345b98!important;color:white!important}
+#wardrobe .wares b,#wardrobe .wares small{display:block;margin:4px auto}
+#wardrobe .wares b{font-size:23px}
+#wardrobe .purchase{min-height:42px;font-size:14px}
+#wardrobe .shopTabs button{flex:1}
+@media(max-width:610px){
+#wardrobe{gap:7px}
+#wardrobe .displayCase{grid-template-columns:1fr;gap:10px}
+#wardrobe .dummy{width:clamp(88px,17svh,136px)}
+#wardrobe .wares{gap:4px;margin:6px 0}
+body #app #wardrobe button{padding:7px 3px;font-size:13px;min-height:38px}
+#wardrobe .wallet{font-size:12px}
+#wardrobe .purchase{justify-content:center}
+}
 </style>
 <button id="guideBtn" aria-label="Zaman Yolcusu’na sor" aria-haspopup="dialog"><img alt="" id="guideMini"><i aria-hidden="true" id="miniPin"></i><span>Zaman Yolcusu</span></button>
 <style>
@@ -1109,18 +1166,63 @@ function streak(){let n=0;while(state.dates.includes(date(n)))n++;return n}
 function dailyVisit(){const today=date(),dates=[...new Set((state.dates||[]))].sort((a,b)=>new Date(a)-new Date(b)),last=dates.at(-1);let gap=last?Math.round((new Date(today)-new Date(last))/86400000):0;if(last&&gap>1)state.streakBrokenDays=gap-1;else state.streakBrokenDays=0;if(!state.dates.includes(today))state.dates.push(today);document.body.classList.toggle('streak-fire',gap>=7);document.body.classList.toggle('streak-calm',gap<7);try{localStorage.setItem(key,JSON.stringify(state))}catch{persistent=false}}
 const xp=()=>Number(state.xpPoints)||Object.keys(state.earned).length*10,errors=()=>Object.keys(state.answers).filter(k=>!state.answers[k]),badge=i=>`<span class="badge" style="--c:${colors[lv(i)]}">${levels[lv(i)]}</span>`;
 let settingsTab=0;
+const travelGoods=[
+ {slot:'outfit',name:'Deniz pelerini',icon:'🌊',value:'#008f93',price:40},
+ {slot:'outfit',name:'Yakut pelerin',icon:'♦️',value:'#af3355',price:90},
+ {slot:'outfit',name:'Gece pelerini',icon:'🌙',value:'#5043ab',price:150},
+ {slot:'pin',name:'Ay rozeti',icon:'🌜',price:20},
+ {slot:'pin',name:'Kristal rozet',icon:'💎',price:60},
+ {slot:'pin',name:'Kraliyet tacı',icon:'👑',price:120},
+ {slot:'frame',name:'Buz halkası',icon:'❄️',value:'0 0 0 3px #66bde0,0 0 14px #67cef4',price:30},
+ {slot:'frame',name:'Gül halkası',icon:'🌹',value:'0 0 0 3px #cc5679,0 0 0 5px #ffcaca',price:70},
+ {slot:'frame',name:'Altın hale',icon:'☀️',value:'0 0 0 2px #ffda77,0 0 0 4px #935d21,0 0 18px #f4bc4f',price:100}
+];
+const travelOwned=i=>state.wardrobe?.owned?.includes(i)===true;
+const travelBalance=()=>Math.max(0,xp()-(state.wardrobe?.spent||0));
+function wearTravel(i){
+ const item=travelGoods[i];
+ if(!item)return;
+ const bag=state.wardrobe??={owned:[],spent:0};
+ if(!travelOwned(i)){
+  if(travelBalance()<item.price)return;
+  bag.owned.push(i);bag.spent+=item.price;
+ }
+ if(bag[item.slot]===i)delete bag[item.slot];else bag[item.slot]=i;
+ save();dressVoyager();showGoods(i);
+}
+function showGoods(i){
+ const item=travelGoods[i],slot=item.slot,bag=state.wardrobe||{},active=bag[slot]===i;
+ const outfit=travelGoods[slot==='outfit'?i:bag.outfit],pin=travelGoods[slot==='pin'?i:bag.pin],frame=travelGoods[slot==='frame'?i:bag.frame];
+ const left=travelBalance(),price=item.price;
+ const rank=dressVoyager(),base=Math.min(state.outfit??rank,rank);
+ ea('wardrobe').innerHTML=`
+ <div class="wallet"><strong>${left} XP kullanılabilir</strong><span>Toplam ${xp()} XP · Önizleme</span></div>
+ <div class="displayCase">
+ <div class="dummy" ${outfit?'data-cloak':''} data-base="${outfit?1:base}" style="--coat:${outfit?.value||eras[base][5]};--rim:${frame?.value||'none'}"><img alt="Zaman Yolcusu önizlemesi"><span>${pin?.icon||eras[Math.min(state.pin??rank,rank)][3]}</span></div>
+ <div><div class="shopTabs">${['Kıyafet','Aksesuar','Çerçeve'].map((label,k)=>`<button aria-pressed="${Math.floor(i/3)===k}" onclick="showGoods(state.wardrobe?.${travelGoods[k*3].slot}??${k*3})">${label}</button>`).join('')}</div>
+ <div class="wares">${travelGoods.map((g,n)=>g.slot!==slot?'':`<button aria-pressed="${n===i}" onclick="showGoods(${n})"><b>${g.icon}</b>${g.name}<small>${bag[slot]===n?'✓ Takılı':travelOwned(n)?'Sende':g.price+' XP'}</small></button>`).join('')}</div>
+ <div class="purchase" role="status">${!travelOwned(i)&&left<price?`${item.name} için ${price-left} XP daha kazan.`:`<button onclick="wearTravel(${i})">${active?'Çıkar':travelOwned(i)?'Tak':price+' XP’ye al ve tak'}</button> ${item.name}`}</div>
+ </div></div>`;
+ ea('wardrobe').querySelector('img').src=ea('guideArt').src;
+}
 function settingToggle(label,detail,active,action){return '<div class="settingsRow"><div><strong>'+label+'</strong><small>'+detail+'</small></div><button type="button" aria-pressed="'+active+'" onclick="'+action+'">'+(active?'Açık':'Kapalı')+'</button></div>'}
 function settingSelect(label,detail,values,selected,action){return '<div class="settingsRow"><div><strong>'+label+'</strong><small>'+detail+'</small></div><select aria-label="'+label+'" onchange="'+action+'">'+values.map(([v,t])=>'<option value="'+v+'" '+(String(v)===String(selected)?'selected':'')+'>'+t+'</option>').join('')+'</select></div>'}
 function settingUpdate(key,value){if(key==='coachAge'){state.coachAge=value;ea('coachAge').value=value}else if(key==='earRate'){state.earRate=Number(value);player.playbackRate=state.earRate}else if(key==='noKeys'){state.noKeys=!value}else if(key==='mutedEar'){state.mutedEar=!value;stop()}save();settingsHome()}
 function settingsProfileSave(e){e.preventDefault();let name=ea('settingsName').value.trim(),age=ea('settingsAge').valueAsNumber;if(!name||companionIndex(age)<0)return;state.profileName=name;state.profileAge=age;setCompanion();save();ea('settingsStatus').textContent=persistent?'Profil kaydedildi.':'Tarayıcı kayda izin vermedi.'}
 function settingsHome(){
+ const controlsOpen=settingsTab===1&&!!document.querySelector('.settingsContent details[open]');
  stop();page=9;header();
  const tab=['Profil','Zaman Yolcusu','Ses ve erişim'];
  let content='';
  if(settingsTab===0){content='<form class="settingsProfile" onsubmit="settingsProfileSave(event)"><label>Profil adı<input id="settingsName" maxlength="40" required placeholder="Adın"></label><label>Yaş<input id="settingsAge" type="number" min="0" max="120" required placeholder="Yaşın"></label><button class="primary" type="submit">Profili kaydet</button><div id="settingsStatus" class="settingsStatus" role="status"></div></form><div class="settingsRow"><div><strong>Öğrenme ilerlemen</strong><small>'+xp()+' XP · '+streak()+' günlük seri</small></div><button onclick="go(3)">İlerle</button></div>'}
  if(settingsTab===1){content=settingToggle('Zaman Yolcusu sesi','Karşılama ve sesli geri bildirim',!state.guideMuted,"ea('guideVoice').click();settingsHome()")+settingToggle('Karakter hareketleri','Karakter animasyonlarını aç veya kapat',!state.still,"ea('motionBtn').click();settingsHome()")+settingToggle('Ekranda gezinme','Karakterin ekranda hareket etmesi',!!state.roam,"ea('roamBtn').click();settingsHome()")+settingSelect('Anlatım biçimi','Yaşına uygun hitap biçimi',[['auto','Otomatik'],['kid','Çocuk'],['teen','Genç'],['adult','Yetişkin']],state.coachAge||'auto',"settingUpdate('coachAge',this.value)")+'<div class="settingsRow"><div><strong>Karakter konumu</strong><small>Zaman Yolcusunu varsayılan konumuna getir.</small></div><button onclick="ea(\'resetGuide\').click();settingsHome()">Sıfırla</button></div>'}
  if(settingsTab===2){content=settingToggle('Sesle Erişim sesi','Dinleme çalışmalarında uygulama sesi',!state.mutedEar,"settingUpdate('mutedEar',"+!!state.mutedEar+")")+settingSelect('Dinleme hızı','Sesle Erişim derslerindeki konuşma hızı',[[.75,'0,75×'],[.9,'0,9×'],[1,'1×'],[1.15,'1,15×']],state.earRate||.9,"settingUpdate('earRate',this.value)")+settingToggle('Klavye kısayolları','Dinleme derslerinde 0–9 rakam tuşlarını kullan',!state.noKeys,"settingUpdate('noKeys',"+!!state.noKeys+")")+'<div class="settingsRow"><div><strong>Sesle Erişim</strong><small>Dinleme ve klavye destekli çalışma</small></div><button onclick="go(6)">Aç</button></div>'}
+ if(settingsTab===1)content='<div id="wardrobe"></div><details><summary style="cursor:pointer;padding:10px 0;font-weight:700">Ses, hareket ve rehber ayarları</summary>'+content+'</details>';
  app.innerHTML='<section class="settingsPage"><h1>⚙️ Ayarlar</h1><div class="settingsTabs" role="group" aria-label="Ayarlar">'+tab.map((x,i)=>'<button aria-pressed="'+(settingsTab===i)+'" onclick="settingsTab='+i+';settingsHome()">'+x+'</button>').join('')+'</div><div class="settingsContent">'+content+'</div><button class="outline" style="margin-top:10px" onclick="launchHome()">← Ana sayfa</button></section>';
+ if(settingsTab===1){
+ showGoods(state.wardrobe?.outfit??0);
+ document.querySelector('.settingsContent details').open=controlsOpen
+ }
  if(settingsTab===0){ea('settingsName').value=state.profileName||'';ea('settingsAge').value=Number.isInteger(state.profileAge)?state.profileAge:''}
  scrollTo(0,0);
 }
@@ -1504,7 +1606,7 @@ function readingResult(){let s=document.createElement('div');s.className='box';s
 function results(n){let a=Object.keys(state.answers).filter(k=>inMode(k)&&lv(+k.split('-')[0])===n);return [a.length,a.filter(k=>state.answers[k]).length]}
 function recommend(){let n=state.base;for(let l=5;l>=0;l--){let [a,b]=results(l);if(a>=(medContext?4:6)&&l>=n)return Math.max(0,Math.min(5,l+(b/a>=.8?1:b/a<.5?-1:0)))}return n}
 function choose(n){if(medContext){medLevel=n;medTerm=medType='';medSaved=false;activeList=medContext;go(medContext+3);return}level=n;term=category='';savedOnly=false;go(0)}
-function progress(){app.innerHTML=`<section id="progressPage"><div class="progressTop"><h2>İlerlemem</h2><div class="quickLinks"><button class="outline" onclick="go(7)">Lise · ${liseCompleted()}/24 test tamamlandı</button><button class="outline" onclick="go(6)">${icon('sound')} Sesle Erişim · ${earCount()}</button></div></div><div class="progressFilters">${domains()}${switcher("progress")}</div>${specialStats()}<div class="box progressOverview"><div class="row"><h2>${mascotEmoji()} ${mascotName()} · ${xp()} XP · ${streak()} gün seri</h2><button class="outline" onclick="testStart()">Seviyemi Bul</button></div><p>${doneIn(mode).length}/${medContext?12:60} metin tamamlandı · ${state.words.length} kelime kaydedildi · ${errors().filter(k=>inMode(k)).length} soru tekrarlanacak</p><details><summary>Seviye önerisi nasıl hesaplanıyor?</summary><p class="muted">XP ve günlük seri tüm kategorilerde ortaktır. Her farklı soruda ilk doğru yanıt 10 XP kazandırır. Her gün bir okuma sorusu yanıtlayarak serini koru. Öneri, test sonucuna ve en az ${medContext?4:6} soru çözdüğün seviyelerdeki başarına dayanır.</p></details><button class="primary" onclick="choose(recommend())">Önerilen seviye · ${levels[recommend()]} ${icon('arrow')}</button><p class="muted">${persistent?'İlerlemen bu tarayıcıda saklanır.':'Tarayıcı depolamaya izin vermiyor. İlerleme yalnızca bu oturumda geçerli.'}</p></div><div class="progressLevels">`+levels.map((l,n)=>{let [a,b]=results(n),d=doneIn(mode).filter(i=>lv(i)===n).length;return `<div class="box"><div class="row"><b class="levelLabel">${l}</b> <span>${d}/${medContext?2:10} metin · ${b}/${a} doğru</span><button aria-label="${l} metinlerine git" onclick="choose(${n})">Metinlere git ${icon('arrow')}</button></div><div class="progress"><i style="width:${d*(medContext?50:10)}%;background:#4269aa"></i></div></div>`}).join('')+'</div></section>'}
+function progress(){app.innerHTML=`<section id="progressPage"><div class="progressTop"><h2>İlerlemem</h2><div class="quickLinks"><button class="outline" onclick="go(7)">Lise · ${liseCompleted()}/24 test tamamlandı</button><button class="outline" onclick="go(6)">${icon('sound')} Sesle Erişim · ${earCount()}</button></div></div><div class="progressFilters">${domains()}${switcher("progress")}</div>${specialStats()}<div class="box progressOverview"><div class="row"><h2>${mascotEmoji()} ${mascotName()} · ${xp()} XP · ${streak()} gün seri</h2><button class="outline" onclick="testStart()">Seviyemi Bul</button></div><p>${doneIn(mode).length}/${medContext?12:60} metin tamamlandı · ${state.words.length} kelime kaydedildi · ${errors().filter(k=>inMode(k)).length} soru tekrarlanacak</p><details><summary>Seviye önerisi nasıl hesaplanıyor?</summary><p class="muted">XP ve günlük seri tüm kategorilerde ortaktır. Her farklı soruda ilk doğru yanıt 10 XP kazandırır. Her gün bir okuma sorusu yanıtlayarak serini koru. Öneri, test sonucuna ve en az ${medContext?4:6} soru çözdüğün seviyelerdeki başarına dayanır.</p></details><button class="primary" onclick="choose(recommend())">Önerilen seviye · ${levels[recommend()]} ${icon('arrow')}</button><p class="muted">${persistent?'İlerlemen bu tarayıcıda saklanır.':'Tarayıcı depolamaya izin vermiyor. İlerleme yalnızca bu oturumda geçerli.'}</p></div><div class="progressLevels">`+levels.map((l,n)=>{let [a,b]=results(n),d=doneIn(mode).filter(i=>lv(i)===n).length;return `<div class="box"><div class="row"><b class="levelLabel">${l}<span class="goHint"> ›</span></b> <span>${d}/${medContext?2:10} metin · ${b}/${a} doğru</span><button aria-label="${l} metinlerine git" onclick="choose(${n})">Metinlere git ${icon('arrow')}</button></div><div class="progress"><i style="width:${d*(medContext?50:10)}%;background:#4269aa"></i></div></div>`}).join('')+'</div></section>'}
 const test=[
 'She ___ a teacher.|is|are|am|She ile is kullanılır.',
 'We ___ lunch at noon every day.|have|has|having|Geniş zamanda we ile fiil yalın kalır.',
@@ -2184,7 +2286,11 @@ function dressVoyager(){
  const outfit=Math.min(state.outfit??rank,rank),pin=Math.min(state.pin??rank,rank),age=Math.min(state.era??rank,rank);
  const root=document.body;root.dataset.outfit=outfit;root.dataset.age=age;root.classList.toggle('restVoyager',!!state.still);
  root.style.setProperty('--eraTone',eras[age][5]);root.style.setProperty('--coat',eras[outfit][5]);
- ea('eraLabel').textContent=eras[age][0];ea('eraPin').textContent=ea('miniPin').textContent=eras[pin][3];return rank
+ ea('eraLabel').textContent=eras[age][0];const bag=state.wardrobe||{},cloak=travelGoods[bag.outfit];
+ root.toggleAttribute('data-cloak',!!cloak);
+ if(cloak){root.dataset.outfit='custom';root.style.setProperty('--coat',cloak.value)}
+ root.style.setProperty('--rim',travelGoods[bag.frame]?.value||'none');
+ ea('eraPin').textContent=ea('miniPin').textContent=travelGoods[bag.pin]?.icon||eras[pin][3];return rank
 }
 function voyageReview(r){
  const [type,a,b,c]=r;
@@ -2417,7 +2523,7 @@ function coach(tab=0){
  }else if(tab===2){
  line(mascotEmoji()+' '+mascotName()+' · '+journeyPoints()+' yolculuk puanı','b');
  line('XP ile yeni doğru cevaplarının 5 katından yüksek olanı geçerli. Her çağ yeni bir yetenek açar.');
- eras.forEach((e,i)=>{line((i<=rank?'✓ ':'🔒 ')+e[0]+' · '+e[4]+' puan · '+e[6]);if(i<=rank){for(let [key,label] of [['era','Çağa git'],['outfit',e[1]],['pin',e[3]+' '+e[2]]])act(((state[key]??rank)===i?'✓ ':'')+label,()=>{state[key]=i;save();coach(2)})}});
+ eras.forEach((e,i)=>{line((i<=rank?'✓ ':'🔒 ')+e[0]+' · '+e[4]+' puan · '+e[6]);if(i<=rank){for(let [key,label] of [['era','Çağa git'],['outfit',e[1]],['pin',e[3]+' '+e[2]]])act(((state[key]??rank)===i?'✓ ':'')+label,()=>{state[key]=i;if(state.wardrobe)delete state.wardrobe[key];save();coach(2)})}});
  const word=state.words[0]||'journey';
  if(rank>=1)act('Yavaş dinle',()=>{stop();if(!window.speechSynthesis)return line('Ses desteği bulunamadı.');let u=new SpeechSynthesisUtterance(word);u.lang='en-US';u.rate=.6;speechSynthesis.speak(u)});
  if(rank>=2)act('Kelime kartı',()=>{let w=state.words[Math.floor(Math.random()*state.words.length)]||'journey';line(w);act('Anlamını gör',()=>line(dict[w]||(w==='journey'?'yolculuk':'Kelime defterinde incele.')))});
