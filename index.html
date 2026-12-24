@@ -1018,6 +1018,11 @@ body.night[data-world="8"] #app .littleProgress{background:var(--night-track)}
 body.night #progressPage .progress i{background:#89b9ff!important}
 body.night #app #wardrobe button[aria-pressed=true]{border-color:#92bcff!important}
 body.night{transition:none}
+#app #speechOptions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;min-width:0}
+#app #speechOptions select{max-width:100%;width:100%;min-width:0;text-overflow:ellipsis}
+#app #speechOptions small{grid-column:1/-1}
+#app #speechOptions button{justify-self:end}
+@media(max-width:500px){#app #speechOptions select{padding:7px 3px;font-size:13px}#app #speechOptions button{padding:7px 9px}}
 </style>
 <button id="guideBtn" aria-label="Zaman Yolcusu’na sor" aria-haspopup="dialog"><img alt="" id="guideMini"><i aria-hidden="true" id="miniPin"></i><span>Zaman Yolcusu</span></button>
 <style>
@@ -1239,9 +1244,15 @@ function settingsHome(){
  let content='';
  if(settingsTab===0){content='<form class="settingsProfile" onsubmit="settingsProfileSave(event)"><label>Profil adı<input id="settingsName" maxlength="40" required placeholder="Adın"></label><label>Yaş<input id="settingsAge" type="number" min="0" max="120" required placeholder="Yaşın"></label><button class="primary" type="submit">Profili kaydet</button><div id="settingsStatus" class="settingsStatus" role="status"></div></form><div class="settingsRow"><div><strong>Öğrenme ilerlemen</strong><small>'+xp()+' XP · '+streak()+' günlük seri</small></div><button onclick="go(3)">İlerle</button></div>'}
  if(settingsTab===1){content=settingToggle('Zaman Yolcusu sesi','Karşılama ve sesli geri bildirim',!state.guideMuted,"ea('guideVoice').click();settingsHome()")+settingToggle('Karakter hareketleri','Karakter animasyonlarını aç veya kapat',!state.still,"ea('motionBtn').click();settingsHome()")+settingToggle('Ekranda gezinme','Karakterin ekranda hareket etmesi',!!state.roam,"ea('roamBtn').click();settingsHome()")+settingSelect('Anlatım biçimi','Yaşına uygun hitap biçimi',[['auto','Otomatik'],['kid','Çocuk'],['teen','Genç'],['adult','Yetişkin']],state.coachAge||'auto',"settingUpdate('coachAge',this.value)")+'<div class="settingsRow"><div><strong>Karakter konumu</strong><small>Zaman Yolcusunu varsayılan konumuna getir.</small></div><button onclick="ea(\'resetGuide\').click();settingsHome()">Sıfırla</button></div>'}
- if(settingsTab===2){content=settingToggle('Sesle Erişim sesi','Dinleme çalışmalarında uygulama sesi',!state.mutedEar,"settingUpdate('mutedEar',"+!!state.mutedEar+")")+settingSelect('Dinleme hızı','Sesle Erişim derslerindeki konuşma hızı',[[.75,'0,75×'],[.9,'0,9×'],[1,'1×'],[1.15,'1,15×']],state.earRate||.9,"settingUpdate('earRate',this.value)")+settingToggle('Klavye kısayolları','Dinleme derslerinde 0–9 rakam tuşlarını kullan',!state.noKeys,"settingUpdate('noKeys',"+!!state.noKeys+")")+'<div class="settingsRow"><div><strong>Sesle Erişim</strong><small>Dinleme ve klavye destekli çalışma</small></div><button onclick="go(6)">Aç</button></div>'}
+ if(settingsTab===2){content=`<div class="settingsRow" id="speechOptions">
+ <label for="englishVoice"><strong>İngilizce okuma sesi</strong></label>
+ <button id="voicePreview" onclick="readEnglish('Good morning! What would you like to learn today?')">Sesi dene</button>
+ <select id="englishVoice" onchange="stop();state.englishVoice=this.value;save();refreshEnglish()"></select>
+ <select aria-label="İngilizce okuma hızı" onchange="stop();state.englishRate=Number(this.value);save()">${[[.8,'Yavaş'],[.9,'Rahat'],[1,'Normal'],[1.1,'Hızlı']].map(([v,t])=>'<option value="'+v+'" '+((state.englishRate||1)===v?'selected':'')+'>'+t+' · '+String(v).replace('.',',')+'×</option>').join('')}</select>
+ <small id="voiceInfo"></small></div>`+settingToggle('Sesle Erişim sesi','Dinleme çalışmalarında uygulama sesi',!state.mutedEar,"settingUpdate('mutedEar',"+!!state.mutedEar+")")+settingSelect('Dinleme hızı','Sesle Erişim derslerindeki konuşma hızı',[[.75,'0,75×'],[.9,'0,9×'],[1,'1×'],[1.15,'1,15×']],state.earRate||.9,"settingUpdate('earRate',this.value)")+settingToggle('Klavye kısayolları','Dinleme derslerinde 0–9 rakam tuşlarını kullan',!state.noKeys,"settingUpdate('noKeys',"+!!state.noKeys+")")+'<div class="settingsRow"><div><strong>Sesle Erişim</strong><small>Dinleme ve klavye destekli çalışma</small></div><button onclick="go(6)">Aç</button></div>'}
  if(settingsTab===1)content='<div id="wardrobe"></div><details><summary style="cursor:pointer;padding:10px 0;font-weight:700">Ses, hareket ve rehber ayarları</summary>'+content+'</details>';
  app.innerHTML='<section class="settingsPage"><div class="themeHeading"><h1>⚙️ Ayarlar</h1><div id="themeSwitch" role="group" aria-label="Tema"><button id="dayMode" aria-pressed="'+(!state.nightMode)+'" onclick="changeTheme(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Gündüz</button><button id="nightMode" aria-pressed="'+!!state.nightMode+'" onclick="changeTheme(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a7.5 7.5 0 0 0 10 10Z"/></svg>Gece</button></div></div><div class="settingsTabs" role="group" aria-label="Ayarlar">'+tab.map((x,i)=>'<button aria-pressed="'+(settingsTab===i)+'" onclick="settingsTab='+i+';settingsHome()">'+x+'</button>').join('')+'</div><div class="settingsContent">'+content+'</div><button class="outline" style="margin-top:10px" onclick="launchHome()">← Ana sayfa</button></section>';
+ if(settingsTab===2)refreshEnglish();
  if(settingsTab===1){
  showGoods(state.wardrobe?.outfit??0);
  document.querySelector('.settingsContent details').open=controlsOpen
@@ -1365,7 +1376,73 @@ function grammarResult(){app.innerHTML='<section class="box"><div class="eyebrow
 function home(){app.innerHTML=`${switcher('home')}<section class="hero"></section><div class="row heading"><h2>Hikâye Kitaplığı <span class="count" id="total"></span></h2><button class="primary" onclick="grammarHome()">✦ Gramer Çalışmaları · A1–C2</button></div><div class="filters">${['Tümü',...levels].map((x,j)=>`<button style="--c:${colors[j-1]||'#b5a1ff'}" class="${level===j-1?'selected':''}" onclick="level=${j-1};home()">${x}</button>`).join('')}<button class="placeStart" style="--c:var(--v);flex:none;padding:10px 14px;border-color:var(--v)" onclick="testStart()">${icon('test')} Seviyemi Bul · 20 soru${state.placementResult?' · '+levels[state.placementResult.level]:''}</button><label class="search">${icon('search')}<input type="search" placeholder="Hikâye ara..." oninput="term=this.value;cards()"></label><select aria-label="Metin türü" onchange="category=this.value;cards()"><option value="">Tüm türler</option>${cats.map(x=>'<option>'+x+'</option>').join('')}</select><button title="Kaydedilenler" aria-label="Kaydedilenler" style="--c:var(--v)" class="${savedOnly?'selected':''}" onclick="savedOnly=!savedOnly;home()">${icon('save','currentColor',savedOnly)}</button></div><div class="grid" id="list"></div>`;document.querySelector('input').value=term;document.querySelector('select').value=category;banner(hero);cards()}
 function toggle(i){state.saved=state.saved.includes(i)?state.saved.filter(x=>x!==i):[...state.saved,i];save();i>=60?medCards():cards()}
 function cards(){let ids=rows.slice(0,60).map((_,i)=>i).filter(i=>(level<0||lv(i)===level)&&(!category||cat(i)===category)&&(!savedOnly||state.saved.includes(i))&&rows[i].slice(0,2).some(x=>x.toLowerCase().includes(term.trim().toLowerCase())||x.toLocaleLowerCase('tr').includes(term.trim().toLocaleLowerCase('tr'))));if(ids.length===60)ids.push(...ids.splice(featured[hero],1));document.querySelector('#total').textContent=' · '+ids.length+' metin';document.querySelector('#list').innerHTML=ids.map(i=>`<article tabindex="0" class="card" onclick="readStory(${i})" onkeydown="if(event.target===this&&event.key==='Enter')readStory(${i})"><div class="cover">${art(i)}${badge(i)}<button class="bookmark" aria-label="Hikâyeyi kaydet" aria-pressed="${state.saved.includes(i)}" onclick="event.stopPropagation();toggle(${i})">${icon('save',state.saved.includes(i)?'#c7acff':'white',state.saved.includes(i))}</button></div><div class="info"><h3>${rows[i][0]}</h3><p>${rows[i][1]}</p><div class="meta">${cat(i)} · ${icon('clock')} ${mins(i)} dk <span class="push"></span>${state.done.includes(i+60*mode)?icon('check','#68e5ba')+' Bitti':counts[mode]} ${icon('arrow')}</div></div></article>`).join('')||'<div class="empty">Bu filtrelerle eşleşen hikâye yok.<button class="outline" onclick="term=category=\'\';savedOnly=false;level=-1;home()">Filtreleri temizle</button></div>'}
-function sound(s){if(s===s.toUpperCase()&&s!=='CI'&&s!=='API')s=s.toLowerCase();if(!window.speechSynthesis){popup('Sesli okuma','Bu tarayıcı sesli okumayı desteklemiyor.');return}stop();let serial=playToken,parts=s.split(/(?<=[.!?])\s+(?=[A-Z“])/);function nextClip(){if(serial!==playToken||!parts.length)return;let u=new SpeechSynthesisUtterance(parts.shift());u.onend=nextClip;u.lang='en-US';u.rate=.88;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))popup('Ses kullanılamıyor','Cihazında İngilizce bir ses yüklü olduğunu kontrol et.')};speechSynthesis.speak(u)}nextClip()}
+function englishVoices(lang='en-US'){
+ const rank=v=>(/natural|neural|premium|enhanced|online.+natural/i.test(v.name)?100:/google|samantha|daniel|serena|ava\b/i.test(v.name)?45:0)
+  + (v.lang.replace('_','-').toLowerCase()===lang.toLowerCase()?20:/^en[-_](us|gb)$/i.test(v.lang)?10:0)
+  + (v.default?2:0) - (/compact|espeak|legacy|desktop/i.test(v.name)?30:0);
+ const voices=window.speechSynthesis?.getVoices()||[];
+ return voices.filter(v=>/^en([-_]|$)/i.test(v.lang)).sort((a,b)=>rank(b)-rank(a))
+}
+function voiceKey(v){return v.voiceURI||v.name+' '+v.lang}
+function refreshEnglish(){
+ const menu=ea('englishVoice');if(!menu)return;
+ const voices=englishVoices();
+ menu.replaceChildren(new Option('Otomatik'+(voices.length?' · '+voices[0].name:''),''));
+ for(const v of voices)menu.add(new Option(v.name+' · '+v.lang,voiceKey(v)));
+ menu.value=voices.some(v=>voiceKey(v)===state.englishVoice)?state.englishVoice:'';
+ menu.disabled=!voices.length;
+ ea('voicePreview').disabled=!window.speechSynthesis;
+ ea('voiceInfo').textContent=!window.speechSynthesis?'Bu tarayıcı sesli okumayı desteklemiyor.':!voices.length?'İngilizce ses listesi yok. Tarayıcı varsayılanı denenir.':state.englishVoice&&!menu.value?'Seçilen ses bulunamadı. Otomatik seçim etkin.':'Otomatik seçim, varsa doğal sesleri tercih eder.';
+}
+window.speechSynthesis?.addEventListener?.('voiceschanged',refreshEnglish);
+englishVoices();
+function englishParts(text){
+ const parts=[];
+ for(let paragraph of text.trim().split(/\n+/)){
+  let block='';
+  for(const sentence of paragraph.trim().split(/(?<!\b(?:Mr|Dr|Ms|Mrs|Prof|Sr|Jr|St)\.)(?<=[.!?])\s+(?=[A-Z“"])/)){
+   if(block&&block.length+sentence.length>190){parts.push(block);block=''}
+   block=(block+' '+sentence).trim();
+   while(block.length>210){
+    let cut=block.slice(0,196).lastIndexOf(', ');
+    if(cut<90)cut=block.lastIndexOf(' ',190);
+    if(cut<1)break;
+    parts.push(block.slice(0,cut+1).trim());block=block.slice(cut+1).trim()
+   }
+  }
+  if(block)parts.push(block)
+ }
+ return parts
+}
+function readEnglish(text,{lang='en-US',pace=1,fail}={}){
+ stop();
+ const engine=window.speechSynthesis,serial=playToken;
+ const error=()=>{if(fail)fail();else popup('Sesli okuma','İngilizce ses açılamadı. Cihazının ses ayarlarını kontrol et veya farklı bir ses seç.')};
+ if(!engine||!window.SpeechSynthesisUtterance){error();return}
+ const available=englishVoices(lang),chosen=available.find(v=>voiceKey(v)===state.englishVoice)||available[0];
+ const local=available.find(v=>v.localService&&v!==chosen);
+ const voices=chosen?[chosen,...(local?[local]:[]),null]:[null];
+ const parts=englishParts(text);
+ let index=0,attempt=0;
+ function next(){
+  if(serial!==playToken||index>=parts.length)return;
+  const v=voices[attempt],u=new SpeechSynthesisUtterance(parts[index]);
+  if(v)u.voice=v;
+  u.lang=v?.lang||lang;u.rate=Math.max(.6,Math.min(1.25,(Number(state.englishRate)||1)*pace));
+  u.onend=()=>{index++;next()};
+  u.onerror=e=>{
+   if(serial!==playToken||['interrupted','canceled'].includes(e.error))return;
+   if(e.error!=='not-allowed'&&++attempt<voices.length){next();return}
+   error()
+  };
+  engine.speak(u)
+ }
+ next()
+}
+function sound(s){
+ if(s===s.toUpperCase()&&!/^(CI|API|ECU|CPU|GPU|USB|HTML|CSS|AI|DNA|MRI|ICU|CT|UK|USA)$/.test(s))s=s.toLowerCase();
+ readEnglish(s)
+}
 function popup(t,b){modal.innerHTML=`<div class="row"><h2>${t}</h2><button aria-label="Kapat" onclick="modal.close()">${icon('close')}</button></div><p>${b}</p>`;if(!modal.open)modal.showModal()}
 function meaning(w){let found=state.words.includes(w);popup(w,`${dict[w]}<br><br><span class="tools"><button class="outline" onclick="sound('${w}')">${icon('sound')} Dinle</button><button class="primary" onclick="editWord('${w}')">${found?'Defterden çıkar':'Defterime ekle'}</button></span>`)}
 function editWord(w){if(state.words.includes(w))state.words=state.words.filter(x=>x!==w);else state.words.unshift(w);save();modal.close();if(page===1)words(state.vocabLevel||0)}
@@ -2277,7 +2354,7 @@ function liseHome(){
  stop();page=7;medContext=0;header();app.innerHTML=`<section class="box lise-intro"><p class="eyebrow">TÜRKİYE YÜZYILI MAARİF MODELİ · B1</p><h1>Lise İngilizcesi</h1><p>9, 10 ve 11. sınıfların sekiz temasına göre özgün okuma, kelime ve yazma çalışmaları.</p><div class="lise-grades" role="group" aria-label="Sınıf seç">${[9,10,11].map(g=>`<button class="${g===liseGrade?'primary':'outline'}" aria-pressed="${g===liseGrade}" onclick="liseGrade=${g};liseHome()">${g}. sınıf · ${liseLevel(g)}<small>${liseCompleted(g)}/8 test</small></button>`).join('')}</div></section>${schoolFeatured()}<div class="row heading"><h2>${liseGrade}. sınıf · 8 tema</h2><span class="badge" style="--c:#b5a1ff">${liseLevel(liseGrade)}</span></div><div class="grid lise-shelf">${liseContent.map((r,i)=>r[0]===liseGrade?`<article class="box lise-card"><span class="eyebrow">TEMA ${r[1]} · ${liseLevel(r[0])}</span><h3>${liseEsc(r[2])}</h3><p lang="en">${liseEsc(r[3])}</p><p class="muted">3 test sorusu + 1 yazma görevi${state.liseProgress?.[liseKey(r)]?.completed?' · Tamamlandı':''}</p><button class="primary" onclick="liseStart(${i})">Çalışmaya başla</button></article>`:'').join('')}</div><p class="muted lise-sources">Düzenli lise öğretim programının tema ve alt temalarına göre hazırlanan özgün destek etkinlikleridir; MEB sınavı veya kitap sorularının kopyası değildir. <a href="https://tymm.meb.gov.tr/ogretim-programlari/ingilizce-dersi-9-12/${liseGrade+2}" target="_blank" rel="noopener">MEB ${liseGrade}. sınıf programı</a> · <a href="https://www.oup.es/oxford-discover-futures/" target="_blank" rel="noopener">Oxford Discover Futures araştırma yaklaşımı</a>.</p>`;scrollTo(0,0)
 }
 function liseStart(i){if(!liseContent[i])return;if(!state.levelNotes?.[2])return beforeLesson(2,liseContent[i][2]+' temalı metni oku ve soruları yanıtla.',()=>liseStart(i));liseLessonIndex=i;liseGrade=liseContent[i][0];liseQuestionIndex=0;liseAnswers=[];liseQuestion();}
-function liseSpeak(){stop();if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){const note=document.getElementById('liseAudioNote');if(note)note.textContent='Bu tarayıcı sesli okumayı desteklemiyor.';return;}const u=new SpeechSynthesisUtterance(liseContent[liseLessonIndex][4]);u.lang='en-GB';u.rate=.9;speechSynthesis.speak(u);}
+function liseSpeak(){readEnglish(liseContent[liseLessonIndex][4],{lang:'en-GB',fail:()=>{const note=ea('liseAudioNote');if(note)note.textContent='İngilizce ses açılamadı. Ses ayarlarını kontrol et.'}})}
 function liseQuestion(){
  stop();liseLocked=false;const r=liseContent[liseLessonIndex],q=r[5][liseQuestionIndex],opts=q[1].split('|'),order=opts.map((_,i)=>(i+(r[1]+r[0]+liseQuestionIndex)%opts.length)%opts.length);app.innerHTML=`<div class="row heading lise-row"><button class="outline" onclick="liseHome()">Temalara dön</button><span class="badge" style="--c:#b5a1ff">${r[0]}. sınıf · ${liseLevel(r[0])} · Tema ${r[1]}</span></div><section class="reader"><div class="box lise-intro"><span class="eyebrow">${liseEsc(r[2])}</span><h2 lang="en">${liseEsc(r[3])}</h2><p class="lise-reading" lang="en">${liseEsc(r[4])}</p><div class="lise-grades"><button class="outline" onclick="liseSpeak()">${icon('sound')} Metni dinle</button><button class="outline" onclick="stop()">Sesi durdur</button></div><small id="liseAudioNote" aria-live="polite"></small><p><a href="${liseSource(r)}" target="_blank" rel="noopener">MEB tema ve öğrenme çıktıları</a></p></div><div class="progress" aria-label="Soru ${liseQuestionIndex+1} / ${r[5].length}"><i style="width:${liseQuestionIndex/r[5].length*100}%"></i></div><div class="box"><span class="eyebrow">SORU ${liseQuestionIndex+1} / ${r[5].length} · ${['Okuma: ayrıntı','Okuma: anlam çıkarma','Kelime / dil kullanımı'][liseQuestionIndex]}</span><h3 lang="en" style="font-size:21px">${liseEsc(q[0])}</h3><div id="liseChoices">${order.map((k,i)=>`<button class="answer" lang="en" data-key="${k}" onclick="liseAnswer(${k})">${String.fromCharCode(65+i)}. ${liseEsc(opts[k])}</button>`).join('')}</div><div id="liseFeedback" role="status" aria-live="polite"></div><div id="liseContinue"></div></div></section>`;scrollTo(0,0)
 }
@@ -2548,7 +2625,7 @@ function coach(tab=0){
  line('XP ile yeni doğru cevaplarının 5 katından yüksek olanı geçerli. Her çağ yeni bir yetenek açar.');
  eras.forEach((e,i)=>{line((i<=rank?'✓ ':'🔒 ')+e[0]+' · '+e[4]+' puan · '+e[6]);if(i<=rank){for(let [key,label] of [['era','Çağa git'],['outfit',e[1]],['pin',e[3]+' '+e[2]]])act(((state[key]??rank)===i?'✓ ':'')+label,()=>{state[key]=i;if(state.wardrobe)delete state.wardrobe[key];save();coach(2)})}});
  const word=state.words[0]||'journey';
- if(rank>=1)act('Yavaş dinle',()=>{stop();if(!window.speechSynthesis)return line('Ses desteği bulunamadı.');let u=new SpeechSynthesisUtterance(word);u.lang='en-US';u.rate=.6;speechSynthesis.speak(u)});
+ if(rank>=1)act('Yavaş dinle',()=>readEnglish(word,{pace:.72,fail:()=>line('Ses açılamadı.')}));
  if(rank>=2)act('Kelime kartı',()=>{let w=state.words[Math.floor(Math.random()*state.words.length)]||'journey';line(w);act('Anlamını gör',()=>line(dict[w]||(w==='journey'?'yolculuk':'Kelime defterinde incele.')))});
  if(rank>=3)act('Zaman kapsülü',()=>{let old=state.capsule;if(old)line(old.day+' · '+old.count+' doğru. O günden bu yana '+(hits(log)-old.count)+' doğru daha.');state.capsule={day:date(),count:hits(log)};save();line('Bugünkü sonuçların kaydedildi.')});
  }else aiPane(line,act);
@@ -2741,10 +2818,7 @@ const openRepeat=(()=>{
  function replay(){
   if(!dlg.open)return
   if(!window.speechSynthesis){hint.textContent='Sesli örnek bu cihazda kullanılamıyor.';return}
-  stop()
-  const u=new SpeechSynthesisUtterance(sample);u.lang='en-US';u.rate=kid?.70:.84
-  u.onerror=e=>{if(dlg.open&&!['canceled','interrupted'].includes(e.error))hint.textContent='İngilizce ses açılamadı. Cihazının ses ayarlarını kontrol et.'}
-  speechSynthesis.speak(u)
+  readEnglish(sample,{pace:kid?.8:.92,fail:()=>{if(dlg.open)hint.textContent='İngilizce ses açılamadı. Cihazının ses ayarlarını kontrol et.'}})
  }
  const words=t=>t.toLowerCase().replace(/[’']/g,'').replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/g,x=>String('zero one two three four five six seven eight nine ten eleven twelve'.split(' ').indexOf(x))).replace(/\b(colour|favourite|neighbour|centre|theatre|traveller|realise|organise)(s?)\b/g,(_,x,s)=>({colour:'color',favourite:'favorite',neighbour:'neighbor',centre:'center',theatre:'theater',traveller:'traveler',realise:'realize',organise:'organize'})[x]+s).match(/[a-z0-9é]+/g)||[]
  function compare(t){
