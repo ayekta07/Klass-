@@ -628,6 +628,22 @@ body[data-world="8"] #app :is(.littleIntro,.littleGame){background:#e4dfd8;color
 body[data-world="8"] #app .littleLevel{background:#f0eae0;color:#39343c;border-color:#b8ada1;box-shadow:none;}
 body[data-world="8"] #app .littleChoices button:not(.good,.bad){background:#f0eae0;border-color:#c5bcb0;box-shadow:none;}
 body[data-world="8"] #app .littleProgress{background:#cbc4be;}
+/* Daha kısa öne çıkan hikâye: içerik kırpılmadan kompakt yerleşim. */
+body[data-world="0"] #app > .hero{height:auto;min-height:0;border-radius:16px;}
+body[data-world="0"] #app > .hero .heroText{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:16px;row-gap:4px;max-width:none;padding:12px 20px 14px;}
+body[data-world="0"] #app > .hero .eyebrow{grid-column:1/-1;padding-right:90px;font-size:11px;letter-spacing:1px;}
+body[data-world="0"] #app > .hero h1{grid-column:1;font-size:clamp(20px,2.5vw,30px);line-height:1.15;letter-spacing:-.5px;margin:0;overflow-wrap:anywhere;}
+body[data-world="0"] #app > .hero .sub{grid-column:1;font-size:14px;line-height:1.3;}
+body[data-world="0"] #app > .hero .meta{grid-column:1;margin:2px 0 0;gap:5px;flex-wrap:wrap;font-size:12px;}
+body[data-world="0"] #app > .hero .primary{grid-column:2;grid-row:2/5;align-self:center;justify-content:center;padding:10px 14px;white-space:nowrap;}
+body[data-world="0"] #app > .hero .dots{top:14px;bottom:auto;right:16px;gap:5px;}
+@media(max-width:600px){
+body[data-world="0"] #app > .hero .heroText{padding:10px 12px;column-gap:8px;}
+body[data-world="0"] #app > .hero h1,body[data-world="0"] #app > .hero .sub{grid-column:1/-1;}
+body[data-world="0"] #app > .hero .meta{grid-row:4;}
+body[data-world="0"] #app > .hero .primary{grid-row:4;font-size:12px;padding:8px;white-space:normal;}
+body[data-world="0"] #app > .hero .dots{top:12px;right:12px;}
+}
 </style>
 <button id="guideBtn" aria-label="Zaman Yolcusu’na sor" aria-haspopup="dialog"><img alt="" id="guideMini"><i aria-hidden="true" id="miniPin"></i><span>Zaman Yolcusu</span></button>
 <style>
