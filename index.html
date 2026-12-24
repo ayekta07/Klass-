@@ -677,6 +677,57 @@ body[data-world="0"] #app > .hero .dots{top:12px;right:12px;}
 #app .littleIntro .littleLevel strong{font-size:14px;}
 #app .littleIntro .littleLevel small{font-size:12px;}
 }
+/* Ekrana göre sıkı ve okunabilir ders yerleşimi. */
+body:not(:has(.launch)) #bar{width:min(1320px,96%);height:auto;min-height:52px;gap:8px;flex-wrap:wrap;padding:6px 0;}
+body:not(:has(.launch)) #bar .logo{font-size:21px;flex:none;}
+body:not(:has(.launch)) #bar .stats{margin-left:auto;gap:5px;flex:none;}
+body:not(:has(.launch)) #bar .stats button:not(.viewSettings){display:none;}
+body:not(:has(.launch)) #bar .navKey{display:flex;order:3;padding:7px 11px;border:1px solid #475064;border-radius:10px;}
+body:not(:has(.launch)) #bar nav{display:none;order:4;flex-basis:100%;min-width:0;}
+body:not(:has(.launch)) #bar .navKey[aria-expanded=true]+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;height:auto;}
+body:not(:has(.launch)) #bar nav button{min-width:0;justify-content:center;}
+#app:has(#list,.lise-shelf){padding-bottom:12px;}
+#app .shelfNav{padding:4px;gap:8px;}
+#app #list,#app .lise-shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+#app #list .card .cover{height:clamp(45px,8svh,80px);}
+#app #list .card .info{padding:8px 10px;}
+#app #list .card .info h3{font-size:15px;}
+#app #list .card .info p{margin:3px 0;}
+#app #list .medopen{padding:10px 12px;}
+#app #list .medopen h3{margin:5px 0;}
+#app .lise-card{padding:12px;gap:6px;}
+#app .lise-card p{font-size:13px;}
+#app .lise-card .primary{padding:8px 12px;}
+#app .reader{min-width:0;}
+#app .reader :is(.answer,.choices) button,#app .answer{min-width:0;overflow-wrap:anywhere;}
+@media(max-width:760px),(max-height:760px){
+#app #list,#app .lise-shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}
+#app:has(#list,.lise-shelf) .heading{margin:5px 0;}
+#app:has(#list,.lise-shelf) .heading h2{font-size:17px;}
+#app:has(#list) .modes button{padding:7px 5px;gap:4px;min-height:36px;}
+#app:has(#list) .modes small{display:none;}
+#app:has(#list) .filters{margin:5px 0;gap:4px;}
+#app:has(#list) .filters button:not(.placeStart){padding:5px 3px;}
+#app:has(#list) .filters .placeStart{padding:6px!important;}
+#app:has(#list) .extras{margin:5px 0;}
+#app:has(#list) .extras button{padding:8px;}
+#app:has(#list) .extras small{font-size:12px;}
+#app:has(#list)>.muted{margin:5px 0;font-size:12px;line-height:1.35;}
+#app #list .card .cover{height:42px;}
+#app #list .card .info{padding:7px;}
+#app #list .card .info h3{font-size:14px;}
+#app #list .card .info p,#app #list .card .info .meta{font-size:12px;}
+#app #list .medopen{padding:9px;}
+#app .lise-card{padding:10px;}
+}
+@media(max-width:430px){
+body:not(:has(.launch)) #bar .logo{font-size:18px;}
+body:not(:has(.launch)) #bar .navKey{font-size:12px;padding:6px;}
+body:not(:has(.launch)) #bar .viewSettings{font-size:12px;padding:6px;}
+#app .reader .parallel{grid-template-columns:1fr;}
+#app .reader .choices:not(.medopts){grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;}
+#app .reader .choices .answer{font-size:14px;padding:8px;}
+}
 </style>
 <button id="guideBtn" aria-label="Zaman Yolcusu’na sor" aria-haspopup="dialog"><img alt="" id="guideMini"><i aria-hidden="true" id="miniPin"></i><span>Zaman Yolcusu</span></button>
 <style>
@@ -1870,7 +1921,7 @@ const liseSource=row=>'https://tymm.meb.gov.tr/ingilizce-dersi-9-12/unite/'+(533
 function liseRecord(row){state.liseProgress=state.liseProgress||{};return state.liseProgress[liseKey(row)]||(state.liseProgress[liseKey(row)]={earned:[],completed:false,best:0,attempts:0,written:false});}
 function liseCompleted(g){return liseContent.filter(r=>(g===undefined||r[0]===g)&&state.liseProgress?.[liseKey(r)]?.completed).length;}
 function liseHome(){
- stop();page=7;medContext=0;header();app.innerHTML=`<section class="box lise-intro"><p class="eyebrow">TÜRKİYE YÜZYILI MAARİF MODELİ · B1</p><h1>Lise İngilizcesi</h1><p>9, 10 ve 11. sınıfların sekiz temasına göre özgün okuma, kelime ve yazma çalışmaları.</p><div class="lise-grades" role="group" aria-label="Sınıf seç">${[9,10,11].map(g=>`<button class="${g===liseGrade?'primary':'outline'}" aria-pressed="${g===liseGrade}" onclick="liseGrade=${g};liseHome()">${g}. sınıf · ${liseLevel(g)}<small>${liseCompleted(g)}/8 test</small></button>`).join('')}</div></section>${schoolFeatured()}<div class="row heading"><h2>${liseGrade}. sınıf · 8 tema</h2><span class="badge" style="--c:#b5a1ff">${liseLevel(liseGrade)}</span></div><div class="grid">${liseContent.map((r,i)=>r[0]===liseGrade?`<article class="box lise-card"><span class="eyebrow">TEMA ${r[1]} · ${liseLevel(r[0])}</span><h3>${liseEsc(r[2])}</h3><p lang="en">${liseEsc(r[3])}</p><p class="muted">3 test sorusu + 1 yazma görevi${state.liseProgress?.[liseKey(r)]?.completed?' · Tamamlandı':''}</p><button class="primary" onclick="liseStart(${i})">Çalışmaya başla</button></article>`:'').join('')}</div><p class="muted lise-sources">Düzenli lise öğretim programının tema ve alt temalarına göre hazırlanan özgün destek etkinlikleridir; MEB sınavı veya kitap sorularının kopyası değildir. <a href="https://tymm.meb.gov.tr/ogretim-programlari/ingilizce-dersi-9-12/${liseGrade+2}" target="_blank" rel="noopener">MEB ${liseGrade}. sınıf programı</a> · <a href="https://www.oup.es/oxford-discover-futures/" target="_blank" rel="noopener">Oxford Discover Futures araştırma yaklaşımı</a>.</p>`;scrollTo(0,0)
+ stop();page=7;medContext=0;header();app.innerHTML=`<section class="box lise-intro"><p class="eyebrow">TÜRKİYE YÜZYILI MAARİF MODELİ · B1</p><h1>Lise İngilizcesi</h1><p>9, 10 ve 11. sınıfların sekiz temasına göre özgün okuma, kelime ve yazma çalışmaları.</p><div class="lise-grades" role="group" aria-label="Sınıf seç">${[9,10,11].map(g=>`<button class="${g===liseGrade?'primary':'outline'}" aria-pressed="${g===liseGrade}" onclick="liseGrade=${g};liseHome()">${g}. sınıf · ${liseLevel(g)}<small>${liseCompleted(g)}/8 test</small></button>`).join('')}</div></section>${schoolFeatured()}<div class="row heading"><h2>${liseGrade}. sınıf · 8 tema</h2><span class="badge" style="--c:#b5a1ff">${liseLevel(liseGrade)}</span></div><div class="grid lise-shelf">${liseContent.map((r,i)=>r[0]===liseGrade?`<article class="box lise-card"><span class="eyebrow">TEMA ${r[1]} · ${liseLevel(r[0])}</span><h3>${liseEsc(r[2])}</h3><p lang="en">${liseEsc(r[3])}</p><p class="muted">3 test sorusu + 1 yazma görevi${state.liseProgress?.[liseKey(r)]?.completed?' · Tamamlandı':''}</p><button class="primary" onclick="liseStart(${i})">Çalışmaya başla</button></article>`:'').join('')}</div><p class="muted lise-sources">Düzenli lise öğretim programının tema ve alt temalarına göre hazırlanan özgün destek etkinlikleridir; MEB sınavı veya kitap sorularının kopyası değildir. <a href="https://tymm.meb.gov.tr/ogretim-programlari/ingilizce-dersi-9-12/${liseGrade+2}" target="_blank" rel="noopener">MEB ${liseGrade}. sınıf programı</a> · <a href="https://www.oup.es/oxford-discover-futures/" target="_blank" rel="noopener">Oxford Discover Futures araştırma yaklaşımı</a>.</p>`;scrollTo(0,0)
 }
 function liseStart(i){if(!liseContent[i])return;if(!state.levelNotes?.[2])return beforeLesson(2,liseContent[i][2]+' temalı metni oku ve soruları yanıtla.',()=>liseStart(i));liseLessonIndex=i;liseGrade=liseContent[i][0];liseQuestionIndex=0;liseAnswers=[];liseQuestion();}
 function liseSpeak(){stop();if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){const note=document.getElementById('liseAudioNote');if(note)note.textContent='Bu tarayıcı sesli okumayı desteklemiyor.';return;}const u=new SpeechSynthesisUtterance(liseContent[liseLessonIndex][4]);u.lang='en-GB';u.rate=.9;speechSynthesis.speak(u);}
@@ -2245,16 +2296,16 @@ homeKey.onclick=()=>launchHome()
 let stops=[],shelf=0,frame=0
 function refresh(){
  frame=0
- const list=root.querySelector('#list')
+ const list=root.querySelector('#list,.lise-shelf')
  if(list&&list.querySelector('article')){
- const cards=[...list.querySelectorAll('article')],size=innerWidth<=760?4:6
+ const cards=[...list.querySelectorAll('article')],cols=Math.max(1,getComputedStyle(list).gridTemplateColumns.trim().split(/\s+/).length),size=cols
  let nav=root.querySelector('.shelfNav')
  if(!nav){
  nav=document.createElement('div');nav.className='shelfNav'
  nav.innerHTML='<button>‹ Geri</button><span></span><button>İleri ›</button>'
  list.before(nav);shelf=0
- nav.firstChild.onclick=()=>{shelf--;refresh();nav.scrollIntoView({block:'start'})}
- nav.lastChild.onclick=()=>{shelf++;refresh();nav.scrollIntoView({block:'start'})}
+ nav.firstChild.onclick=()=>{shelf--;refresh();scrollTo(0,0)}
+ nav.lastChild.onclick=()=>{shelf++;refresh();scrollTo(0,0)}
  }
  const pages=Math.ceil(cards.length/size)
  shelf=Math.max(0,Math.min(pages-1,shelf))
