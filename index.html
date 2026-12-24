@@ -822,77 +822,77 @@ body #leafDock button,body #app .shelfNav button{background:#47534b;color:#e1e7d
 body #travelNote:not(.win){background:#343d37;box-shadow:0 8px 20px #0005;}
 @media(prefers-reduced-motion:reduce){body #app button{transition:none;}}
 /* Doğal renkler: kırık beyaz sayfa, beyaz kart, klasik mavi düğmeler. */
-body{color:#263244;color-scheme:light;--quiet-bg:#f1f3f5;--panel-tone:#ffffff;--control-tone:#e7edf5;--panel-edge:#c6d0dd;--accent-tone:#4269aa;--accent-ink:#fff;--glow:#4269aa;--m:#596779;--muted:#596779;--v:#4269aa;--b:#c6d0dd;}
-body[data-world="0"],body[data-world="4"],body[data-world="5"],body[data-world="6"],body[data-world="7"],body[data-world="8"]{--quiet-bg:#f1f3f5;--panel-tone:#ffffff;--control-tone:#e7edf5;--panel-edge:#c6d0dd;--accent-tone:#4269aa;--accent-ink:#fff;--glow:#4269aa;--m:#596779;--muted:#596779;--v:#4269aa;--b:#c6d0dd;}
-body.streak-fire,body.streak-fire[data-world]{--quiet-bg:#f5efeb;}
-body>header{background:#fff;border-color:#d3dae3;}
-body #bar .logo{color:#263244;}
-body #bar button:not(.logo,.avatar){background:#e6edf6;color:#354760;border:1px solid #c6d0dd;}
+body{color:var(--night-ink,#263244);color-scheme:light;--quiet-bg:var(--night-bg,#f1f3f5);--panel-tone:var(--night-surface,#ffffff);--control-tone:var(--night-button,#e7edf5);--panel-edge:var(--night-edge,#c6d0dd);--accent-tone:#4269aa;--accent-ink:var(--night-surface,#fff);--glow:#4269aa;--m:var(--night-soft,#596779);--muted:var(--night-soft,#596779);--v:#4269aa;--b:var(--night-edge,#c6d0dd);}
+body[data-world="0"],body[data-world="4"],body[data-world="5"],body[data-world="6"],body[data-world="7"],body[data-world="8"]{--quiet-bg:var(--night-bg,#f1f3f5);--panel-tone:var(--night-surface,#ffffff);--control-tone:var(--night-button,#e7edf5);--panel-edge:var(--night-edge,#c6d0dd);--accent-tone:#4269aa;--accent-ink:var(--night-surface,#fff);--glow:#4269aa;--m:var(--night-soft,#596779);--muted:var(--night-soft,#596779);--v:#4269aa;--b:var(--night-edge,#c6d0dd);}
+body.streak-fire,body.streak-fire[data-world]{--quiet-bg:var(--night-bg,#f5efeb);}
+body>header{background:var(--night-surface,#fff);border-color:var(--night-edge,#d3dae3);}
+body #bar .logo{color:var(--night-ink,#263244);}
+body #bar button:not(.logo,.avatar){background:var(--night-button,#e6edf6);color:var(--night-label,#354760);border:1px solid var(--night-edge,#c6d0dd);}
 body #bar nav .on{background:#4269aa;color:#fff;}
-body .launch .welcomeStrip{background:#e5eaf2;border-color:#c7d1df;box-shadow:none;}
-body .launch .welcomeStrip h1{color:#263244;}
-body .launch .welcomeStrip em{color:#626779;}
+body .launch .welcomeStrip{background:var(--night-strip,#e5eaf2);border-color:var(--night-edge,#c7d1df);box-shadow:none;}
+body .launch .welcomeStrip h1{color:var(--night-ink,#263244);}
+body .launch .welcomeStrip em{color:var(--night-soft,#626779);}
 body .launch .welcomeStrip button,body .launch .welcomeStrip button:hover{background:#4269aa;color:#fff;border-color:#4269aa;}
-body .launch .categoryTile{background:#fff;border-color:#cad3df;border-left:4px solid color-mix(in srgb,var(--cat) 65%,#526987);}
-body .launch .categoryTile strong{color:#263244;}
-body .launch .categoryTile small{color:#536173;}
-body .launch .categoryTile .catIcon,body .launch .categoryTile:before,body .launch .categoryTile .catAction{color:#48648b;}
-body .launch .categoryTile:is(:hover,:focus-visible){background:#e7edf5;}
-body .launch .utilityTile,body .launch .utilityTile:first-child,body .launchLinks button{background:#fff;color:#2c415e;border-color:#c6d0dd;}
-body .launch .utilityTile small,body .launch .utilityTile:first-child small{color:#596779;}
-body #app :is(.box,.card,.reader,.medhero,.devhero,.earHead,.category-feature,.filters,.viewCard,.empty):not(.good,.bad){background:#fff;border-color:#cad3df;color:#263244;box-shadow:none;}
-body[data-world]:not([data-world="8"]) #app :is(.box,.card,.reader,.medhero,.devhero,.earHead,.category-feature,.filters):not(.good,.bad){background:#fff;border-color:#cad3df;color:#263244;}
-body[data-world]:not([data-world="8"]) #app .reader .box:not(.good,.bad){background:#fff;border-color:#cad3df;}
-body[data-world]:not([data-world="8"]) #app .reader{background:#f7f8fa;}
+body .launch .categoryTile{background:var(--night-surface,#fff);border-color:var(--night-edge,#cad3df);border-left:4px solid color-mix(in srgb,var(--cat) 65%,#526987);}
+body .launch .categoryTile strong{color:var(--night-ink,#263244);}
+body .launch .categoryTile small{color:var(--night-soft,#536173);}
+body .launch .categoryTile .catIcon,body .launch .categoryTile:before,body .launch .categoryTile .catAction{color:var(--night-link,#48648b);}
+body .launch .categoryTile:is(:hover,:focus-visible){background:var(--night-button,#e7edf5);}
+body .launch .utilityTile,body .launch .utilityTile:first-child,body .launchLinks button{background:var(--night-surface,#fff);color:var(--night-label,#2c415e);border-color:var(--night-edge,#c6d0dd);}
+body .launch .utilityTile small,body .launch .utilityTile:first-child small{color:var(--night-soft,#596779);}
+body #app :is(.box,.card,.reader,.medhero,.devhero,.earHead,.category-feature,.filters,.viewCard,.empty):not(.good,.bad){background:var(--night-surface,#fff);border-color:var(--night-edge,#cad3df);color:var(--night-ink,#263244);box-shadow:none;}
+body[data-world]:not([data-world="8"]) #app :is(.box,.card,.reader,.medhero,.devhero,.earHead,.category-feature,.filters):not(.good,.bad){background:var(--night-surface,#fff);border-color:var(--night-edge,#cad3df);color:var(--night-ink,#263244);}
+body[data-world]:not([data-world="8"]) #app .reader .box:not(.good,.bad){background:var(--night-surface,#fff);border-color:var(--night-edge,#cad3df);}
+body[data-world]:not([data-world="8"]) #app .reader{background:var(--night-strip,#f7f8fa);}
 body[data-world]:not([data-world="8"]) #app .medcard{border-left:4px solid #779db0;}
 body[data-world="5"] #app .medcard{border-left-color:#7b98c3;}
-body[data-world]:not([data-world="8"]) #app #list .medopen{background:transparent;color:#263244;}
-body[data-world]:not([data-world="8"]) #app #list .medopen:hover{background:#eef3fa;}
-body[data-world]:not([data-world="8"]) #app .medcard .bookmark{background:#eef3fa;border-color:#cad3df;color:#4269aa;}
-body #app :is(.sub,.muted,.meta,.info p,.category-feature p,.settingsRow small,small,.ear .box p,#earState,.parallel>div+div,.pairBox p,.pairBoard strong,.pairStatus){color:#596779;}
-body[data-world]:not([data-world="8"]) #app :is(.card .muted,.card .meta,.category-feature p,.reader .muted,.box .muted,.reader .parallel>div+div){color:#596779;}
-body #app :is(.eyebrow,.query,.medhero .eyebrow,.ear .eyebrow,.category-feature .eyebrow){color:#4269aa;}
-body[data-world]:not([data-world="8"]) #app :is(.eyebrow,.category-feature .eyebrow,.medopen .meta,.reader .query){color:#4269aa;}
-body[data-world]:not([data-world="8"]) #app .hero{background:#e9eff7;}
-body[data-world]:not([data-world="8"]) #app .hero:after{background:linear-gradient(90deg,#e9eff7,transparent);}
+body[data-world]:not([data-world="8"]) #app #list .medopen{background:transparent;color:var(--night-ink,#263244);}
+body[data-world]:not([data-world="8"]) #app #list .medopen:hover{background:var(--night-button,#eef3fa);}
+body[data-world]:not([data-world="8"]) #app .medcard .bookmark{background:var(--night-button,#eef3fa);border-color:var(--night-edge,#cad3df);color:var(--night-link,#4269aa);}
+body #app :is(.sub,.muted,.meta,.info p,.category-feature p,.settingsRow small,small,.ear .box p,#earState,.parallel>div+div,.pairBox p,.pairBoard strong,.pairStatus){color:var(--night-soft,#596779);}
+body[data-world]:not([data-world="8"]) #app :is(.card .muted,.card .meta,.category-feature p,.reader .muted,.box .muted,.reader .parallel>div+div){color:var(--night-soft,#596779);}
+body #app :is(.eyebrow,.query,.medhero .eyebrow,.ear .eyebrow,.category-feature .eyebrow){color:var(--night-link,#4269aa);}
+body[data-world]:not([data-world="8"]) #app :is(.eyebrow,.category-feature .eyebrow,.medopen .meta,.reader .query){color:var(--night-link,#4269aa);}
+body[data-world]:not([data-world="8"]) #app .hero{background:var(--night-strip,#e9eff7);}
+body[data-world]:not([data-world="8"]) #app .hero:after{background:linear-gradient(90deg,var(--night-strip,#e9eff7),transparent);}
 body[data-world]:not([data-world="8"]) #app .hero .art{opacity:.12;}
-body #app .hero .meta{color:#536173;}
-body #app :is(button,select,input:not([type=checkbox]):not([type=radio])):not(.good,.bad,.primary,.selected,.categoryTile,.littleLevel,.littleChoices button,.bookmark,.dots button,[aria-pressed=true]){background-color:#e7edf5;color:#2d405d;border-color:#b9c8db;}
-body[data-world]:not([data-world="8"]) #app :is(.extras button,.outline,.answer,select,input:not([type=checkbox]):not([type=radio])):not(.good,.bad,.selected,[aria-pressed=true],.primary){background:#e7edf5;color:#2d405d;border-color:#b9c8db;}
-body[data-world]:not([data-world="8"]) #app .reader .answer:not(.good,.bad){background:#e7edf5;color:#2d405d;border-color:#b9c8db;}
+body #app .hero .meta{color:var(--night-soft,#536173);}
+body #app :is(button,select,input:not([type=checkbox]):not([type=radio])):not(.good,.bad,.primary,.selected,.categoryTile,.littleLevel,.littleChoices button,.bookmark,.dots button,[aria-pressed=true]){background-color:var(--night-button,#e7edf5);color:var(--night-label,#2d405d);border-color:var(--night-edge,#b9c8db);}
+body[data-world]:not([data-world="8"]) #app :is(.extras button,.outline,.answer,select,input:not([type=checkbox]):not([type=radio])):not(.good,.bad,.selected,[aria-pressed=true],.primary){background:var(--night-button,#e7edf5);color:var(--night-label,#2d405d);border-color:var(--night-edge,#b9c8db);}
+body[data-world]:not([data-world="8"]) #app .reader .answer:not(.good,.bad){background:var(--night-button,#e7edf5);color:var(--night-label,#2d405d);border-color:var(--night-edge,#b9c8db);}
 body #app .primary:not(.bad,.good),body[data-world]:not([data-world="8"]) #app .primary:not(.good,.bad){background:#4269aa;color:#fff;border-color:#4269aa;box-shadow:none;}
-body[data-world]:not([data-world="8"]) #app .modes button{background:#e7edf5;color:#2d405d;border-color:#b9c8db;}
-body[data-world]:not([data-world="8"]) #app .modes button[aria-pressed=true]{background:#d4e1f4;color:#244778;outline:2px solid #4269aa;}
-body #app .modes button small{color:#536173;}
-body #app .filters button:not(.selected){color:#354760;}
+body[data-world]:not([data-world="8"]) #app .modes button{background:var(--night-button,#e7edf5);color:var(--night-label,#2d405d);border-color:var(--night-edge,#b9c8db);}
+body[data-world]:not([data-world="8"]) #app .modes button[aria-pressed=true]{background:var(--night-highlight,#d4e1f4);color:var(--night-link,#244778);outline:2px solid #4269aa;}
+body #app .modes button small{color:var(--night-soft,#536173);}
+body #app .filters button:not(.selected){color:var(--night-label,#354760);}
 body[data-world]:not([data-world="8"]) #app .filters button.selected{background:#4269aa;color:#fff;border-color:#4269aa;}
-body #app .search{background:#fff;color:#354760;border-color:#c6d0dd;}
-body #app input::placeholder{color:#697687;}
-body[data-world]:not([data-world="8"]) #app .reader :is(.prompt,.parallel){color:#263244;}
-body[data-world]:not([data-world="8"]) #app .reader .gap:not(.good,.bad){background:#e1e9f5;color:#244778;}
-body[data-world]:not([data-world="8"]) #app .badge{background:#e7edf5;color:#35547a;}
-body #app .answer.good,body #app .reader .answer.good,body #app .feedback.good,body #app .pairBoard .good{background:#e1f2e8;color:#226642;border-color:#68a881;}
-body #app .answer.bad,body #app .reader .answer.bad,body #app .feedback.bad,body #app .pairBoard .bad{background:#fbe6e5;color:#a22c30;border-color:#d28c91;}
-body #app .progress{background:#dce3ed;}
-body #app a{color:#315e9c;}
-body #app .settingsPage{background:#fff;color:#263244;border-color:#cad3df;}
-body #app .settingsRow{background:#f0f3f7;border-color:#cad3df;}
-body #app .settingsRow button,body #app .settingsTabs button:not([aria-pressed=true]){background:#e7edf5;color:#2d405d;border-color:#b9c8db;}
+body #app .search{background:var(--night-surface,#fff);color:var(--night-label,#354760);border-color:var(--night-edge,#c6d0dd);}
+body #app input::placeholder{color:var(--night-soft,#697687);}
+body[data-world]:not([data-world="8"]) #app .reader :is(.prompt,.parallel){color:var(--night-ink,#263244);}
+body[data-world]:not([data-world="8"]) #app .reader .gap:not(.good,.bad){background:var(--night-highlight,#e1e9f5);color:var(--night-link,#244778);}
+body[data-world]:not([data-world="8"]) #app .badge{background:var(--night-button,#e7edf5);color:var(--night-link,#35547a);}
+body #app .answer.good,body #app .reader .answer.good,body #app .feedback.good,body #app .pairBoard .good{background:var(--night-right,#e1f2e8);color:var(--night-yes,#226642);border-color:#68a881;}
+body #app .answer.bad,body #app .reader .answer.bad,body #app .feedback.bad,body #app .pairBoard .bad{background:var(--night-wrong,#fbe6e5);color:var(--night-no,#a22c30);border-color:#d28c91;}
+body #app .progress{background:var(--night-track,#dce3ed);}
+body #app a{color:var(--night-link,#315e9c);}
+body #app .settingsPage{background:var(--night-surface,#fff);color:var(--night-ink,#263244);border-color:var(--night-edge,#cad3df);}
+body #app .settingsRow{background:var(--night-strip,#f0f3f7);border-color:var(--night-edge,#cad3df);}
+body #app .settingsRow button,body #app .settingsTabs button:not([aria-pressed=true]){background:var(--night-button,#e7edf5);color:var(--night-label,#2d405d);border-color:var(--night-edge,#b9c8db);}
 body #app .settingsRow button[aria-pressed=true],body #app .settingsTabs button[aria-pressed=true]{background:#4269aa;color:#fff;}
-body #app .settingsStatus{color:#226642;}
-body #app .littleIntro,body #app .littleGame{background:#fff8e9;color:#39343c;border:1px solid #e0d6c5;}
-body #app .littleIntro .category-feature{background:#f3ead7;color:#39343c;border-color:#d7c9ad;}
-body #guideBtn,body #leafDock{background:#fff;color:#2d405d;border-color:#bdc9d8;}
-body #leafDock button,body #app .shelfNav button{background:#e7edf5;color:#2d405d;border-color:#b9c8db;}
-body #app .selfChoices button[aria-pressed=true]{background:#d4e1f4;color:#244778;border-color:#4269aa;}
+body #app .settingsStatus{color:var(--night-yes,#226642);}
+body #app .littleIntro,body #app .littleGame{background:var(--night-surface,#fff8e9);color:var(--night-ink,#39343c);border:1px solid var(--night-edge,#e0d6c5);}
+body #app .littleIntro .category-feature{background:var(--night-strip,#f3ead7);color:var(--night-ink,#39343c);border-color:var(--night-edge,#d7c9ad);}
+body #guideBtn,body #leafDock{background:var(--night-surface,#fff);color:var(--night-label,#2d405d);border-color:var(--night-edge,#bdc9d8);}
+body #leafDock button,body #app .shelfNav button{background:var(--night-button,#e7edf5);color:var(--night-label,#2d405d);border-color:var(--night-edge,#b9c8db);}
+body #app .selfChoices button[aria-pressed=true]{background:var(--night-highlight,#d4e1f4);color:var(--night-link,#244778);border-color:#4269aa;}
 body #app .pairBoard button[aria-pressed=true]{background:#4269aa;color:#fff;}
-body #app .ear label{color:#354760;}
+body #app .ear label{color:var(--night-label,#354760);}
 body #app button:not(:disabled):focus-visible,#bar button:not(:disabled):focus-visible{outline:2px solid #4269aa;outline-offset:2px;}
 body dialog,body #travelNote,body #accountOverlay{color-scheme:dark;color:#f5f5fc;}
 #bar .stats .progressSummary{gap:9px;min-height:36px;white-space:nowrap;font-variant-numeric:tabular-nums}
 #bar .progressSummary span{display:flex;align-items:center;gap:4px}
-#bar .progressSummary span+span{border-left:1px solid #a9bad1;padding-left:9px}
-#bar .stats .progressSummary:hover{background:#d6e4f6}
+#bar .progressSummary span+span{border-left:1px solid var(--night-edge,#a9bad1);padding-left:9px}
+#bar .stats .progressSummary:hover{background:var(--night-highlight,#d6e4f6)}
 @media(max-width:560px){
 body:has(.launch) #bar .stats{gap:5px}
 body:has(.launch) #bar .viewSettings span{display:none}
@@ -905,31 +905,31 @@ body:has(.launch) #bar .logo svg{width:24px}
 body:has(.launch) #bar{gap:4px;flex-wrap:wrap;height:auto;min-height:48px}
 }
 main#app:has(#progressPage){padding-block:16px}
-#progressPage{display:grid;gap:14px;max-width:1120px;margin:auto;color:#24354c}
+#progressPage{display:grid;gap:14px;max-width:1120px;margin:auto;color:var(--night-ink,#24354c)}
 #progressPage :is(.progressTop,.quickLinks,.progressFilters,.domains,.modes){display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0}
 #progressPage :is(.progressTop,.progressFilters){justify-content:space-between}
 #progressPage :is(h2,h3,p,.tools,.extras){margin:0}
 #progressPage h2{font-size:24px}
 #progressPage .progressOverview h2{font-size:19px}
 #progressPage .modes button{flex:auto;width:auto}
-#app #progressPage button{min-height:38px;padding:8px 12px;font-size:14px;border:1px solid #c4d3e6;border-radius:10px;background:#edf3fb;color:#254570;box-shadow:none;justify-content:center}
+#app #progressPage button{min-height:38px;padding:8px 12px;font-size:14px;border:1px solid var(--night-edge,#c4d3e6);border-radius:10px;background:var(--night-button,#edf3fb);color:var(--night-label,#254570);box-shadow:none;justify-content:center}
 #app #progressPage button:is(.primary,[aria-pressed=true]){background:#365e9c;color:white;border-color:#365e9c}
 #app #progressPage button:hover{filter:none;border-color:#4269aa}
-#app #progressPage .box{margin:0;padding:16px;background:#fff;color:#24354c;border:1px solid #d1dbe8;box-shadow:none;min-width:0;border-radius:15px}
+#app #progressPage .box{margin:0;padding:16px;background:var(--night-surface,#fff);color:var(--night-ink,#24354c);border:1px solid var(--night-edge,#d1dbe8);box-shadow:none;min-width:0;border-radius:15px}
 #progressPage .progressOverview{display:grid;grid-template-columns:1fr auto;gap:9px 16px;align-items:center}
 #progressPage .progressOverview>.row{grid-column:1/-1;flex-wrap:wrap}
 #progressPage .progressOverview>.primary{grid-column:2;grid-row:2/4}
 #progressPage .progressOverview>.muted{grid-column:1/-1;font-size:13px}
-#progressPage summary{cursor:pointer;color:#35578d;font-size:14px}
+#progressPage summary{cursor:pointer;color:var(--night-link,#35578d);font-size:14px}
 #progressPage details p{max-width:68ch;padding-top:6px}
 #progressPage .progressLevels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 #progressPage .progressLevels .row{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;font-size:14px}
-#progressPage .levelLabel{background:#e9f0fc;color:#284f87;padding:6px 10px;border-radius:8px;font-size:16px}
+#progressPage .levelLabel{background:var(--night-button,#e9f0fc);color:var(--night-link,#284f87);padding:6px 10px;border-radius:8px;font-size:16px}
 #progressPage .progressLevels .row button{grid-column:1/-1}
-#progressPage .progress{margin:12px 0 0;background:#e1e8f2}
+#progressPage .progress{margin:12px 0 0;background:var(--night-track,#e1e8f2)}
 #progressPage>.box:not(.progressOverview){display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #progressPage>.box>.tools{margin-left:auto}
-#progressPage .extras small{color:#465975}
+#progressPage .extras small{color:var(--night-soft,#465975)}
 @media(max-width:960px){#progressPage .progressLevels{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){
 #progressPage{gap:9px}
@@ -975,7 +975,7 @@ body:has(#progressPage) #guideBtn{position:absolute!important;top:60px!important
 #wardrobe{display:grid;gap:12px;min-width:0}
 #wardrobe .wallet,#wardrobe .shopTabs,#wardrobe .purchase{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 #wardrobe .wallet{justify-content:space-between;font-size:14px}
-#wardrobe .wallet strong{background:#fff1ce;color:#724805;padding:7px 12px;border-radius:15px}
+#wardrobe .wallet strong{background:var(--night-gold,#fff1ce);color:var(--night-goldtext,#724805);padding:7px 12px;border-radius:15px}
 #wardrobe .displayCase{display:grid;grid-template-columns:32% 1fr;gap:16px;align-items:center}
 #wardrobe .dummy{position:relative;isolation:isolate;width:min(95%,202px);margin:auto;aspect-ratio:1}
 #wardrobe .dummy img{display:block;width:100%;border-radius:50%}
@@ -985,8 +985,8 @@ body:has(#progressPage) #guideBtn{position:absolute!important;top:60px!important
 body[data-cloak] #guide #voyagePortrait:before,#wardrobe .dummy[data-cloak]:before{content:"";position:absolute;inset:0;z-index:1;border-radius:50%;clip-path:polygon(0 73%,33% 56%,50% 75%,67% 59%,100% 73%,100% 100%,73% 100%,66% 77%,50% 85%,34% 77%,27% 100%,0 100%);background:linear-gradient(110deg,#15122799,transparent 32%,#ffdb89 33% 34%,transparent 35%,#130b2877 48%,transparent 63%,#ffdb89 64% 65%,transparent 66%,#130b2888),var(--coat)}
 #guide #voyagePortrait img,#guideMini,#travelFace,#wardrobe .dummy img{box-shadow:var(--rim,none)!important}
 #wardrobe .wares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
-body #app #wardrobe button{min-width:0;font-size:14px;line-height:1.3;padding:9px;border-radius:12px;background:#f2f5fb!important;color:#263e61!important;border:1px solid #c8d5e8!important}
-body #app #wardrobe button[aria-pressed=true]{background:#e1ebff!important;border-color:#3964a6!important;box-shadow:inset 0 0 0 1px #3964a6!important}
+body #app #wardrobe button{min-width:0;font-size:14px;line-height:1.3;padding:9px;border-radius:12px;background:var(--night-button,#f2f5fb)!important;color:var(--night-label,#263e61)!important;border:1px solid var(--night-edge,#c8d5e8)!important}
+body #app #wardrobe button[aria-pressed=true]{background:var(--night-highlight,#e1ebff)!important;border-color:#3964a6!important;box-shadow:inset 0 0 0 1px #3964a6!important}
 body #app #wardrobe .purchase button{background:#345b98!important;color:white!important}
 #wardrobe .wares b,#wardrobe .wares small{display:block;margin:4px auto}
 #wardrobe .wares b{font-size:23px}
@@ -1001,6 +1001,23 @@ body #app #wardrobe button{padding:7px 3px;font-size:13px;min-height:38px}
 #wardrobe .wallet{font-size:12px}
 #wardrobe .purchase{justify-content:center}
 }
+
+body.night{color-scheme:dark;--night-bg:#101826;--night-surface:#1b2739;--night-strip:#21324b;--night-button:#2b3c55;--night-highlight:#344f76;--night-edge:#40546f;--night-track:#364961;--night-ink:#edf3fc;--night-label:#d8e7fa;--night-soft:#b7c7df;--night-link:#a4caff;--night-right:#163f37;--night-wrong:#492633;--night-yes:#99efc5;--night-no:#ffb8be;--night-gold:#503f23;--night-goldtext:#ffdc92;}
+html:has(body.night){background:#101826}
+#app .themeHeading{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+#app .themeHeading h1{margin:0}
+#app #themeSwitch{display:flex;gap:3px;background:var(--night-bg,#edf1f7);border:1px solid var(--panel-edge);padding:3px;border-radius:14px}
+body #app #themeSwitch button{display:flex;gap:6px;align-items:center;justify-content:center;font-size:14px;padding:7px 11px;min-height:36px;line-height:1.2;border:0;border-radius:10px;background:transparent;color:var(--night-label,#384f70);box-shadow:none}
+body #app #themeSwitch button[aria-pressed=true]{background:var(--night-highlight,#fff);color:var(--night-ink,#254579);box-shadow:0 1px 4px #0002}
+body #app #themeSwitch svg{width:17px;height:17px}
+@media(max-width:480px){#app .themeHeading h1{font-size:18px}body #app #themeSwitch button{font-size:12px;padding:6px;gap:3px}}
+
+body.night[data-world="8"] #app :is(.littleIntro,.littleGame){background:var(--night-surface);color:var(--night-ink)}
+body.night[data-world="8"] #app :is(.littleLevel,.littleChoices button:not(.good,.bad)){background:var(--night-button);color:var(--night-ink);border-color:var(--night-edge)}
+body.night[data-world="8"] #app .littleProgress{background:var(--night-track)}
+body.night #progressPage .progress i{background:#89b9ff!important}
+body.night #app #wardrobe button[aria-pressed=true]{border-color:#92bcff!important}
+body.night{transition:none}
 </style>
 <button id="guideBtn" aria-label="Zaman Yolcusu’na sor" aria-haspopup="dialog"><img alt="" id="guideMini"><i aria-hidden="true" id="miniPin"></i><span>Zaman Yolcusu</span></button>
 <style>
@@ -1159,7 +1176,13 @@ const app=document.querySelector('main'),bar=document.querySelector('#bar'),moda
 let state={answers:{},earned:{},words:[],saved:[],dates:[],done:[],base:0},persistent=true;
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)))}catch{persistent=false}
 let page=0,level=-1,category='',term='',hero=0,savedOnly=false,current=0,ans={},review=false,step=0,score=0;
-function applyView(){state.viewMode='auto';document.body.classList.toggle('mobile-layout',innerWidth<=700);document.body.classList.remove('desktop-layout')}
+function changeTheme(night){
+ state.nightMode=night;
+ save();
+ ea('dayMode').setAttribute('aria-pressed',String(!night));
+ ea('nightMode').setAttribute('aria-pressed',String(night));
+}
+function applyView(){document.body.classList.toggle('night',state.nightMode===true);state.viewMode='auto';document.body.classList.toggle('mobile-layout',innerWidth<=700);document.body.classList.remove('desktop-layout')}
 function save(){applyView();try{localStorage.setItem(key,JSON.stringify(state))}catch{persistent=false}header()}
 function date(n=0){let d=new Date();d.setDate(d.getDate()-n);return d.toDateString()}
 function streak(){let n=0;while(state.dates.includes(date(n)))n++;return n}
@@ -1218,7 +1241,7 @@ function settingsHome(){
  if(settingsTab===1){content=settingToggle('Zaman Yolcusu sesi','Karşılama ve sesli geri bildirim',!state.guideMuted,"ea('guideVoice').click();settingsHome()")+settingToggle('Karakter hareketleri','Karakter animasyonlarını aç veya kapat',!state.still,"ea('motionBtn').click();settingsHome()")+settingToggle('Ekranda gezinme','Karakterin ekranda hareket etmesi',!!state.roam,"ea('roamBtn').click();settingsHome()")+settingSelect('Anlatım biçimi','Yaşına uygun hitap biçimi',[['auto','Otomatik'],['kid','Çocuk'],['teen','Genç'],['adult','Yetişkin']],state.coachAge||'auto',"settingUpdate('coachAge',this.value)")+'<div class="settingsRow"><div><strong>Karakter konumu</strong><small>Zaman Yolcusunu varsayılan konumuna getir.</small></div><button onclick="ea(\'resetGuide\').click();settingsHome()">Sıfırla</button></div>'}
  if(settingsTab===2){content=settingToggle('Sesle Erişim sesi','Dinleme çalışmalarında uygulama sesi',!state.mutedEar,"settingUpdate('mutedEar',"+!!state.mutedEar+")")+settingSelect('Dinleme hızı','Sesle Erişim derslerindeki konuşma hızı',[[.75,'0,75×'],[.9,'0,9×'],[1,'1×'],[1.15,'1,15×']],state.earRate||.9,"settingUpdate('earRate',this.value)")+settingToggle('Klavye kısayolları','Dinleme derslerinde 0–9 rakam tuşlarını kullan',!state.noKeys,"settingUpdate('noKeys',"+!!state.noKeys+")")+'<div class="settingsRow"><div><strong>Sesle Erişim</strong><small>Dinleme ve klavye destekli çalışma</small></div><button onclick="go(6)">Aç</button></div>'}
  if(settingsTab===1)content='<div id="wardrobe"></div><details><summary style="cursor:pointer;padding:10px 0;font-weight:700">Ses, hareket ve rehber ayarları</summary>'+content+'</details>';
- app.innerHTML='<section class="settingsPage"><h1>⚙️ Ayarlar</h1><div class="settingsTabs" role="group" aria-label="Ayarlar">'+tab.map((x,i)=>'<button aria-pressed="'+(settingsTab===i)+'" onclick="settingsTab='+i+';settingsHome()">'+x+'</button>').join('')+'</div><div class="settingsContent">'+content+'</div><button class="outline" style="margin-top:10px" onclick="launchHome()">← Ana sayfa</button></section>';
+ app.innerHTML='<section class="settingsPage"><div class="themeHeading"><h1>⚙️ Ayarlar</h1><div id="themeSwitch" role="group" aria-label="Tema"><button id="dayMode" aria-pressed="'+(!state.nightMode)+'" onclick="changeTheme(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Gündüz</button><button id="nightMode" aria-pressed="'+!!state.nightMode+'" onclick="changeTheme(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a7.5 7.5 0 0 0 10 10Z"/></svg>Gece</button></div></div><div class="settingsTabs" role="group" aria-label="Ayarlar">'+tab.map((x,i)=>'<button aria-pressed="'+(settingsTab===i)+'" onclick="settingsTab='+i+';settingsHome()">'+x+'</button>').join('')+'</div><div class="settingsContent">'+content+'</div><button class="outline" style="margin-top:10px" onclick="launchHome()">← Ana sayfa</button></section>';
  if(settingsTab===1){
  showGoods(state.wardrobe?.outfit??0);
  document.querySelector('.settingsContent details').open=controlsOpen
