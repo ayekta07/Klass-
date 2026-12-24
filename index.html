@@ -821,6 +821,74 @@ body #guideBtn,body #leafDock{background:#343c37;border-color:#65736a;}
 body #leafDock button,body #app .shelfNav button{background:#47534b;color:#e1e7df;border-color:#708076;}
 body #travelNote:not(.win){background:#343d37;box-shadow:0 8px 20px #0005;}
 @media(prefers-reduced-motion:reduce){body #app button{transition:none;}}
+/* Doğal renkler: kırık beyaz sayfa, beyaz kart, klasik mavi düğmeler. */
+body{color:#263244;color-scheme:light;--quiet-bg:#f1f3f5;--panel-tone:#ffffff;--control-tone:#e7edf5;--panel-edge:#c6d0dd;--accent-tone:#4269aa;--accent-ink:#fff;--glow:#4269aa;--m:#596779;--muted:#596779;--v:#4269aa;--b:#c6d0dd;}
+body[data-world="0"],body[data-world="4"],body[data-world="5"],body[data-world="6"],body[data-world="7"],body[data-world="8"]{--quiet-bg:#f1f3f5;--panel-tone:#ffffff;--control-tone:#e7edf5;--panel-edge:#c6d0dd;--accent-tone:#4269aa;--accent-ink:#fff;--glow:#4269aa;--m:#596779;--muted:#596779;--v:#4269aa;--b:#c6d0dd;}
+body.streak-fire,body.streak-fire[data-world]{--quiet-bg:#f5efeb;}
+body>header{background:#fff;border-color:#d3dae3;}
+body #bar .logo{color:#263244;}
+body #bar button:not(.logo,.avatar){background:#e6edf6;color:#354760;border:1px solid #c6d0dd;}
+body #bar nav .on{background:#4269aa;color:#fff;}
+body .launch .welcomeStrip{background:#e5eaf2;border-color:#c7d1df;box-shadow:none;}
+body .launch .welcomeStrip h1{color:#263244;}
+body .launch .welcomeStrip em{color:#626779;}
+body .launch .welcomeStrip button,body .launch .welcomeStrip button:hover{background:#4269aa;color:#fff;border-color:#4269aa;}
+body .launch .categoryTile{background:#fff;border-color:#cad3df;border-left:4px solid color-mix(in srgb,var(--cat) 65%,#526987);}
+body .launch .categoryTile strong{color:#263244;}
+body .launch .categoryTile small{color:#536173;}
+body .launch .categoryTile .catIcon,body .launch .categoryTile:before,body .launch .categoryTile .catAction{color:#48648b;}
+body .launch .categoryTile:is(:hover,:focus-visible){background:#e7edf5;}
+body .launch .utilityTile,body .launch .utilityTile:first-child,body .launchLinks button{background:#fff;color:#2c415e;border-color:#c6d0dd;}
+body .launch .utilityTile small,body .launch .utilityTile:first-child small{color:#596779;}
+body #app :is(.box,.card,.reader,.medhero,.devhero,.earHead,.category-feature,.filters,.viewCard,.empty):not(.good,.bad){background:#fff;border-color:#cad3df;color:#263244;box-shadow:none;}
+body[data-world]:not([data-world="8"]) #app :is(.box,.card,.reader,.medhero,.devhero,.earHead,.category-feature,.filters):not(.good,.bad){background:#fff;border-color:#cad3df;color:#263244;}
+body[data-world]:not([data-world="8"]) #app .reader .box:not(.good,.bad){background:#fff;border-color:#cad3df;}
+body[data-world]:not([data-world="8"]) #app .reader{background:#f7f8fa;}
+body[data-world]:not([data-world="8"]) #app .medcard{border-left:4px solid #779db0;}
+body[data-world="5"] #app .medcard{border-left-color:#7b98c3;}
+body[data-world]:not([data-world="8"]) #app #list .medopen{background:transparent;color:#263244;}
+body[data-world]:not([data-world="8"]) #app #list .medopen:hover{background:#eef3fa;}
+body[data-world]:not([data-world="8"]) #app .medcard .bookmark{background:#eef3fa;border-color:#cad3df;color:#4269aa;}
+body #app :is(.sub,.muted,.meta,.info p,.category-feature p,.settingsRow small,small,.ear .box p,#earState,.parallel>div+div,.pairBox p,.pairBoard strong,.pairStatus){color:#596779;}
+body[data-world]:not([data-world="8"]) #app :is(.card .muted,.card .meta,.category-feature p,.reader .muted,.box .muted,.reader .parallel>div+div){color:#596779;}
+body #app :is(.eyebrow,.query,.medhero .eyebrow,.ear .eyebrow,.category-feature .eyebrow){color:#4269aa;}
+body[data-world]:not([data-world="8"]) #app :is(.eyebrow,.category-feature .eyebrow,.medopen .meta,.reader .query){color:#4269aa;}
+body[data-world]:not([data-world="8"]) #app .hero{background:#e9eff7;}
+body[data-world]:not([data-world="8"]) #app .hero:after{background:linear-gradient(90deg,#e9eff7,transparent);}
+body[data-world]:not([data-world="8"]) #app .hero .art{opacity:.12;}
+body #app .hero .meta{color:#536173;}
+body #app :is(button,select,input:not([type=checkbox]):not([type=radio])):not(.good,.bad,.primary,.selected,.categoryTile,.littleLevel,.littleChoices button,.bookmark,.dots button,[aria-pressed=true]){background-color:#e7edf5;color:#2d405d;border-color:#b9c8db;}
+body[data-world]:not([data-world="8"]) #app :is(.extras button,.outline,.answer,select,input:not([type=checkbox]):not([type=radio])):not(.good,.bad,.selected,[aria-pressed=true],.primary){background:#e7edf5;color:#2d405d;border-color:#b9c8db;}
+body[data-world]:not([data-world="8"]) #app .reader .answer:not(.good,.bad){background:#e7edf5;color:#2d405d;border-color:#b9c8db;}
+body #app .primary:not(.bad,.good),body[data-world]:not([data-world="8"]) #app .primary:not(.good,.bad){background:#4269aa;color:#fff;border-color:#4269aa;box-shadow:none;}
+body[data-world]:not([data-world="8"]) #app .modes button{background:#e7edf5;color:#2d405d;border-color:#b9c8db;}
+body[data-world]:not([data-world="8"]) #app .modes button[aria-pressed=true]{background:#d4e1f4;color:#244778;outline:2px solid #4269aa;}
+body #app .modes button small{color:#536173;}
+body #app .filters button:not(.selected){color:#354760;}
+body[data-world]:not([data-world="8"]) #app .filters button.selected{background:#4269aa;color:#fff;border-color:#4269aa;}
+body #app .search{background:#fff;color:#354760;border-color:#c6d0dd;}
+body #app input::placeholder{color:#697687;}
+body[data-world]:not([data-world="8"]) #app .reader :is(.prompt,.parallel){color:#263244;}
+body[data-world]:not([data-world="8"]) #app .reader .gap:not(.good,.bad){background:#e1e9f5;color:#244778;}
+body[data-world]:not([data-world="8"]) #app .badge{background:#e7edf5;color:#35547a;}
+body #app .answer.good,body #app .reader .answer.good,body #app .feedback.good,body #app .pairBoard .good{background:#e1f2e8;color:#226642;border-color:#68a881;}
+body #app .answer.bad,body #app .reader .answer.bad,body #app .feedback.bad,body #app .pairBoard .bad{background:#fbe6e5;color:#a22c30;border-color:#d28c91;}
+body #app .progress{background:#dce3ed;}
+body #app a{color:#315e9c;}
+body #app .settingsPage{background:#fff;color:#263244;border-color:#cad3df;}
+body #app .settingsRow{background:#f0f3f7;border-color:#cad3df;}
+body #app .settingsRow button,body #app .settingsTabs button:not([aria-pressed=true]){background:#e7edf5;color:#2d405d;border-color:#b9c8db;}
+body #app .settingsRow button[aria-pressed=true],body #app .settingsTabs button[aria-pressed=true]{background:#4269aa;color:#fff;}
+body #app .settingsStatus{color:#226642;}
+body #app .littleIntro,body #app .littleGame{background:#fff8e9;color:#39343c;border:1px solid #e0d6c5;}
+body #app .littleIntro .category-feature{background:#f3ead7;color:#39343c;border-color:#d7c9ad;}
+body #guideBtn,body #leafDock{background:#fff;color:#2d405d;border-color:#bdc9d8;}
+body #leafDock button,body #app .shelfNav button{background:#e7edf5;color:#2d405d;border-color:#b9c8db;}
+body #app .selfChoices button[aria-pressed=true]{background:#d4e1f4;color:#244778;border-color:#4269aa;}
+body #app .pairBoard button[aria-pressed=true]{background:#4269aa;color:#fff;}
+body #app .ear label{color:#354760;}
+body #app button:not(:disabled):focus-visible,#bar button:not(:disabled):focus-visible{outline:2px solid #4269aa;outline-offset:2px;}
+body dialog,body #travelNote,body #accountOverlay{color-scheme:dark;color:#f5f5fc;}
 </style>
 <button id="guideBtn" aria-label="Zaman Yolcusu’na sor" aria-haspopup="dialog"><img alt="" id="guideMini"><i aria-hidden="true" id="miniPin"></i><span>Zaman Yolcusu</span></button>
 <style>
