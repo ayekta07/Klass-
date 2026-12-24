@@ -777,6 +777,50 @@ body[data-world]:not([data-world="8"]) #app .reader .box:not(.good,.bad){backgro
 body[data-world]:not([data-world="8"]) #app .reader{background:var(--quiet-bg);}
 body[data-world]:not([data-world="8"]) #app .medcard .bookmark{background:var(--quiet-bg);border:1px solid var(--panel-edge);color:var(--accent-tone);}
 body[data-world]:not([data-world="8"]) #app .modes button[aria-pressed=true]{outline:2px solid var(--accent-tone);outline-offset:-2px;}
+/* Sakin okuma teması: sıcak füme taban, mat düğmeler, küçük kategori vurguları. */
+body{--quiet-bg:#202322;--panel-tone:#2c302e;--control-tone:#414845;--panel-edge:#626d66;--accent-tone:#baccc0;--accent-ink:#242e28;--glow:#baccc0;--m:#bfc6c0;--muted:#bfc6c0;--v:#baccc0;--b:#535c56;color:#e3e7e1;}
+body[data-world="0"]{--quiet-bg:#202322;--panel-tone:#2e3331;--control-tone:#444d48;--panel-edge:#68756d;--accent-tone:#c2d0c2;--accent-ink:#263128;}
+body[data-world="4"]{--quiet-bg:#202724;--panel-tone:#303a35;--control-tone:#4a5b51;--panel-edge:#6e8274;--accent-tone:#b8d0bd;--accent-ink:#26352b;}
+body[data-world="5"]{--quiet-bg:#22262b;--panel-tone:#303841;--control-tone:#485563;--panel-edge:#72808c;--accent-tone:#bccbd8;--accent-ink:#27343f;}
+body[data-world="7"]{--quiet-bg:#26242a;--panel-tone:#37343c;--control-tone:#504b58;--panel-edge:#807589;--accent-tone:#cec1d6;--accent-ink:#372e42;}
+body[data-world="6"]{--quiet-bg:#22282a;--panel-tone:#303a3d;--control-tone:#495a5e;--panel-edge:#74878a;--accent-tone:#bbd0d0;--accent-ink:#293a3c;}
+body[data-world="8"]{--quiet-bg:#2b2926;}
+body.streak-fire[data-world],body.streak-fire{--quiet-bg:#302724;}
+body>header{background:#2a2e2c;border-color:#555e58;}
+body #bar button:not(.logo,.avatar){background:#414845;border-color:#68736c;color:#e0e6df;}
+body .launch .welcomeStrip{background:#303633;border-color:#606c63;}
+body .launch .welcomeStrip h1{color:#e7e8de;}body .launch .welcomeStrip em{color:#c9c2a8;}
+body .launch .welcomeStrip button{background:#c2b79b;color:#2e3028;border-color:#c2b79b;}
+body .launch .categoryTile{background:#343b37;border-color:#626d66;border-left:3px solid color-mix(in srgb,var(--cat) 38%,#a0aaa1);}
+body .launch .categoryTile strong{color:#e0e6df;}
+body .launch .categoryTile .catIcon,body .launch .categoryTile:before{color:color-mix(in srgb,var(--cat) 32%,#bfc8bf);}
+body .launch .utilityTile,body .launch .utilityTile:first-child,body .launchLinks button{background:#414845;color:#e0e6df;border-color:#626d66;}
+body[data-world]:not([data-world="8"]) #app :is(.card,.box,.reader,.medhero,.devhero,.earHead,.category-feature):not(.good,.bad){color:#e0e6df;border-color:var(--panel-edge);}
+body[data-world]:not([data-world="8"]) #app :is(.card .muted,.card .meta,.category-feature p,.reader .muted,.box .muted){color:#c4cdc6;}
+body[data-world]:not([data-world="8"]) #app .primary:not(.good,.bad){background:var(--accent-tone);color:var(--accent-ink);border-color:var(--accent-tone);}
+body[data-world]:not([data-world="8"]) #app .hero{background:var(--panel-tone);}
+body[data-world]:not([data-world="8"]) #app .hero .art{opacity:.08;}
+body[data-world]:not([data-world="8"]) #app .hero:after{background:linear-gradient(90deg,var(--panel-tone),transparent);}
+body[data-world]:not([data-world="8"]) #app .modes button{background:var(--control-tone);border-color:var(--panel-edge);color:#e4e9e2;}
+body[data-world]:not([data-world="8"]) #app .modes button:nth-child(1){border-left:4px solid #9bafbe;}
+body[data-world]:not([data-world="8"]) #app .modes button:nth-child(2){border-left:4px solid #9db9a8;}
+body[data-world]:not([data-world="8"]) #app .modes button:nth-child(3){border-left:4px solid #b5a3c2;}
+body[data-world]:not([data-world="8"]) #app .modes button:nth-child(4){border-left:4px solid #c3b093;}
+body[data-world]:not([data-world="8"]) #app .modes button[aria-pressed=true]{background:var(--panel-tone);outline:2px solid var(--accent-tone);box-shadow:none;}
+body[data-world]:not([data-world="8"]) #app .reader .prompt,body[data-world]:not([data-world="8"]) #app .reader .parallel{color:#e0e6df;}
+body[data-world]:not([data-world="8"]) #app .reader .parallel>div+div{color:#c3cdc4;border-color:var(--panel-edge);}
+body[data-world]:not([data-world="8"]) #app .reader .query{color:var(--accent-tone);}
+body[data-world]:not([data-world="8"]) #app .reader .gap:not(.good,.bad){background:var(--control-tone);color:#e0e6df;}
+body[data-world]:not([data-world="8"]) #app .badge{color:color-mix(in srgb,var(--c) 52%,#d1d8cf);background:var(--quiet-bg);}
+body[data-world]:not([data-world="8"]) #app .progress>i{background:var(--accent-tone);}
+#app .settingsPage{background:#303633;border-color:#626d66;}
+#app .settingsRow{background:#3c4540;border-color:#69776e;}
+#app .settingsRow button,#app .settingsTabs button:not([aria-pressed=true]){background:#4c5950;border-color:#77867a;color:#e7ebe5;}
+body #app .settingsTabs button[aria-pressed=true]{background:#bbcabe;color:#263229;}
+body #guideBtn,body #leafDock{background:#343c37;border-color:#65736a;}
+body #leafDock button,body #app .shelfNav button{background:#47534b;color:#e1e7df;border-color:#708076;}
+body #travelNote:not(.win){background:#343d37;box-shadow:0 8px 20px #0005;}
+@media(prefers-reduced-motion:reduce){body #app button{transition:none;}}
 </style>
 <button id="guideBtn" aria-label="Zaman Yolcusu’na sor" aria-haspopup="dialog"><img alt="" id="guideMini"><i aria-hidden="true" id="miniPin"></i><span>Zaman Yolcusu</span></button>
 <style>
