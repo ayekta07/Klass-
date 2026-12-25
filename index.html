@@ -1137,6 +1137,78 @@ body #app #wardrobe .stockNav button{font-size:22px;line-height:1;padding:2px 12
  #wardrobe .stockNav:before{content:attr(data-credit);font-size:12px}
 }
 body[data-crowned] #guide #voyagePortrait:is(#voyagePortrait)::before,body[data-crowned] #guide #voyagePortrait::after,body[data-crowned] :is(#eraPin,#miniPin){display:none!important}
+#guide:not(.touring){width:min(1020px,96vw);max-height:95dvh}
+#guide:not(.touring) section{padding:clamp(14px,1.6vw,22px)}
+#guide:not(.touring) #guideTitle{margin:10px 0 4px}
+#guide:not(.touring) #guideIntro{line-height:1.4;margin:9px 0;font-size:15px}
+#guide:not(.touring) .shortcuts{margin:8px 0;gap:5px}
+#guide:not(.touring) :is(.outline,.shortcuts button,#voyage button):not([aria-pressed=true]){color:#e6e2ff;border-color:#716598}
+#guide:not(.touring) #voyage{margin:10px 0;padding:10px}
+#guide:not(.touring) #voyageTabs{margin-bottom:6px}
+#guide:not(.touring) #voyageBody p{margin:4px 0}
+#guide:not(.touring) #voyage details{margin-top:7px;padding-top:7px}
+#guide:not(.touring) #guideForm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}
+#guideForm label{grid-column:1/-1}
+#guide #guideForm textarea{margin:0;padding:8px;font-size:14px;min-height:50px}
+#guide:not(.touring) #guideTopics{margin-bottom:0}
+#guide:not(.touring) aside strong{padding:0 0 8px}
+#guide:not(.touring) #eraLabel{font-size:17px;margin:6px 0}
+#guide:not(.touring) #guideVoiceInfo:empty{display:none}
+@media(min-width:801px){
+ #guide:not(.touring) .travelLayout{grid-template-columns:39% minmax(0,1fr);align-items:start;background:linear-gradient(145deg,#271c37,#694a77) left top/39% 100% no-repeat}
+ #guide:not(.touring) aside{position:sticky;top:0;align-items:center;padding:15px;background:none;min-height:min(590px,91dvh)}
+ #guide:not(.touring) #voyagePortrait{max-width:min(365px,49dvh);margin:auto 0 0}
+ #guide:not(.touring) aside :is(button,#guideProfile){width:100%;max-width:335px;margin:3px auto;padding:9px 7px;border-radius:12px;font-size:14px;background:#251f3b;border:1px solid #87749e;color:#f5eeff}
+ #guide:not(.touring) aside #guideProfile[open]{max-height:31dvh;overflow:auto}
+ #guide:not(.touring) aside #repeatTour{margin-bottom:auto}
+ #guide:not(.touring) aside #guideVoiceInfo{color:#f3edfc}
+}
+@media(max-width:800px){
+ #guide:not(.touring) .travelLayout{display:block}
+ #guide:not(.touring) aside{display:grid;grid-template-columns:auto 1fr;gap:0 10px;text-align:left;padding:6px 14px;align-items:center}
+ #guide:not(.touring) #voyagePortrait{grid-row:1/3;width:clamp(95px,29vw,130px)}
+ #guide:not(.touring) #voyagePortrait img{width:100%;height:auto}
+ #guide:not(.touring) #eraLabel{align-self:end}
+ #guide:not(.touring) aside strong{align-self:start;font-size:20px}
+ #guide:not(.touring) section>.row>.eyebrow{display:none}
+ #guide:not(.touring) section{padding:10px}
+ #guide:not(.touring) #guideProfile{margin:4px 0}
+ #guide:not(.touring) #guideForm{display:flex;flex-direction:column;align-items:stretch}
+ #guide:not(.touring) #voyageTabs{display:grid;grid-template-columns:repeat(4,1fr)}
+ #guide:not(.touring) #voyageTabs button{margin:0;padding:7px 2px;font-size:12px}
+}
+@media(min-width:701px){
+ #app .settingsPage:has(#wardrobe){max-width:1050px;padding:12px 16px}
+ #app .settingsPage:has(#wardrobe) .settingsContent{grid-template-columns:1fr 1fr;align-items:start}
+ #app #wardrobe{grid-column:1/-1}
+ #wardrobe .closet{grid-template-columns:1.5fr 1fr;gap:12px}
+ #wardrobe .figure{height:clamp(330px,calc(100svh - 355px),555px)}
+ #wardrobe .wallet{margin-bottom:8px}
+ #app #wardrobe .wares canvas{height:clamp(85px,calc(100svh - 615px),220px)}
+ #wardrobe .catalog{align-self:center}
+ #app .settingsPage:has(#wardrobe) .settingsTabs{margin:7px 0}
+ #app .settingsPage:has(#wardrobe) summary{padding:10px!important}
+}
+@media(max-width:700px){
+ #wardrobe .closet{grid-template-columns:1fr 1.12fr}
+ #wardrobe .figure{height:clamp(180px,calc(100svh - 459px),335px)}
+ #app #wardrobe .wares canvas{height:clamp(47px,9svh,78px)}
+}
+#wardrobe .studio{overflow:hidden}
+#wardrobe .figure{transform:translateY(-2.9%) scale(1.085)}
+#wardrobe .studio:has(.figure[data-crown]) .figure{transform:none}
+#wardrobe .resetLook{z-index:1}
+
+#guide:not(.touring) #guideMotto{margin:0 0 6px}
+#guide:not(.touring) #guideMotto:after{margin-top:6px}
+@media(max-width:800px){
+ #guide:not(.touring) #guideDaily button{padding:7px 6px;font-size:12px}
+ #guide:not(.touring) #guideDaily{gap:3px}
+ #guide:not(.touring) #guideTitle{margin-top:6px}
+ #guide:not(.touring) #guideIntro{font-size:14px}
+ #guide:not(.touring) #guideVoice{max-width:68%;white-space:normal}
+}
+@media(max-width:700px){#app #wardrobe .wares button{grid-template-columns:43% 1fr}}
 </style>
 <button id="guideBtn" aria-label="Zaman Yolcusu’na sor" aria-haspopup="dialog"><img alt="" id="guideMini"><i aria-hidden="true" id="miniPin"></i><span>Zaman Yolcusu</span></button>
 <style>
@@ -1423,8 +1495,8 @@ async function refreshCrown(){
   const ctx=c.getContext('2d'),gradient=ctx.createRadialGradient(180,190,30,180,190,230);
   gradient.addColorStop(0,'#80568a');gradient.addColorStop(1,'#211c45');
   ctx.fillStyle=gradient;ctx.fillRect(0,0,360,360);
-  const side=[334,310,280,257,260,269][i];
-  ctx.drawImage(box.firstChild,240-side/2,0,side,side,0,0,360,360);
+  const side=[285,263,238,218,221,225][i];
+  ctx.drawImage(box.firstChild,240-side/2,[8,6,11,22,22,28][i],side,side,0,0,360,360);
   src=c.toDataURL('image/webp',.94)
  }
  document.querySelectorAll('#guideArt,#guideMini,.welcomeStrip img,#travelFace').forEach(img=>img.src=src)
@@ -1458,7 +1530,7 @@ function showGoods(i){
  <div class="stockNav" data-credit="${left} XP"><button aria-label="Önceki ürünler" onclick="showGoods(${pages[(pageNo+pages.length-1)%pages.length][0]})">‹</button><span>${pageNo+1} / ${pages.length}</span><button aria-label="Sonraki ürünler" onclick="showGoods(${pages[(pageNo+1)%pages.length][0]})">›</button></div>
  <div class="purchase" role="status">${action}</div>
  </div>
- <div class="studio"><canvas class="figure" width="480" height="714" role="img" aria-label="${guideName()} · ${summary||'Standart kıyafet'}"></canvas>
+ <div class="studio"><canvas class="figure" ${fitting.crown!=null?'data-crown':''} width="480" height="714" role="img" aria-label="${guideName()} · ${summary||'Standart kıyafet'}"></canvas>
  ${preview?'<button class="resetLook" onclick="openCloset()">↺ Geri al</button>':''}</div>
  </div>`;
  renderLook(ea('wardrobe').firstElementChild,guideIndex(),{...fitting})
@@ -2793,7 +2865,7 @@ let touring=false;
 function tourMode(on){
  box.classList.remove('libraryStart');
  el('routeBack')?.remove();
- touring=on;box.classList.toggle('touring',on);
+ touring=on;arrangeGuide();box.classList.toggle('touring',on);
  el('guideTour').hidden=!on;
  for(const id of ['voyage','guideDaily','guideForm','guideReply','guideTopics','guideProfile'])el(id).hidden=on;
  el('guideClose').textContent=on?'Turu geç':'Kapat ✕';
@@ -2968,6 +3040,15 @@ el('guideAge').oninput=previewAge;
 el('guideNameForm').onsubmit=e=>{e.preventDefault();let name=el('guideName').value.trim();if(!name)return;const age=el('guideAge').valueAsNumber;if(companionIndex(age)<0)return;state.profileName=name;state.profileAge=age;setCompanion();save();showGuide();voiceLabel();welcomeGuide();if(!persistent)out.textContent='Tarayıcı kayda izin vermedi. Profil yalnızca bu oturumda kullanılabilir.'};
 el('guideForm').onsubmit=e=>{e.preventDefault();if(input.value.trim())answer(input.value)};
 button(el('guideTopics').parentElement,'Tanıtımı tekrar izle',()=>tourStep(0),false);
+el('guideTopics').nextElementSibling.id='repeatTour';
+const wideGuide=matchMedia('(min-width:801px)');
+function arrangeGuide(){
+ const aside=box.querySelector('aside'),title=el('guideTitle'),again=el('repeatTour');
+ const controls=[el('wiseReplay'),el('guideVoiceInfo'),el('guideProfile')];
+ if(wideGuide.matches&&!touring)aside.append(...controls,again);
+ else{if(touring)title.before(...controls);else el('voyage').after(...controls);el('guideTopics').after(again)}
+}
+wideGuide.addEventListener('change',arrangeGuide);
 el('guideBtn').onclick=showGuide;el('guideClose').onclick=()=>{if(touring&&el('guideClose').textContent==='Turu geç')interestStep();else box.close()};
 box.addEventListener('keydown',e=>e.stopPropagation());
 setupAccountUI();
