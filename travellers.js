@@ -70,19 +70,54 @@ function crownSource(icons,id){
  return rect
 }
 
+// Measurements in a common 120-unit head crop. The line follows the hair under the brim.
+// x, y, crown width, tilt, hair depth, then the lower edge of the removable hat.
+const headFits=[
+[[80,33,86,-14,76,[34,115,42,76,75,52,114,39,133,49]],[84,34,83,-13,75,[37,115,49,74,81,52,118,41,134,52]],[79,40,80,-18,72,[37,120,65,82,100,55,126,46]],[63,42,89,-12,72,[15,110,48,118,99,102,127,69]],[68,40,94,0,76,[9,104,40,118,95,118,129,97]]],
+[[98,31,78,-12,73,[55,109,65,74,97,54,132,40,150,50]],[99,33,78,-12,70,[55,107,66,74,99,53,133,42,151,51]],[97,36,77,-16,70,[62,111,86,76,121,52,151,43]],[91,39,86,-9,69,[41,97,85,109,128,95,153,73]],[96,39,92,0,70,[47,93,76,108,123,108,154,88]]],
+[[72,20,61,-11,41,[30,68,44,51,62,33,93,22,116,35]],[72,22,61,-11,43,[36,77,51,50,82,29,101,27,120,40]],[59,26,57,-15,53,[37,89,53,60,76,39,98,30]],[57,31,62,-6,58,[17,70,46,89,79,86,103,66]],[65,30,64,0,59,[24,72,55,91,92,83,114,60]]],
+[[114,20,54,-9,44,[87,64,94,43,125,27,146,30]],[108,22,55,-10,44,[85,65,97,42,128,28,145,34]],[81,23,55,-15,48,[65,78,85,51,116,29]],[70,29,57,-10,45,[36,65,63,75,95,64,113,48]],[65,28,57,0,46,[34,68,61,76,94,67,111,50]]],
+[[77,21,56,-11,45,[53,70,60,49,93,27,116,30]],[73,22,55,-10,46,[47,77,54,48,93,29,113,32]],[61,26,54,-14,49,[39,83,68,57,94,34]],[74,29,60,-11,48,[40,73,63,81,93,65,119,39]],[80,28,61,0,51,[42,72,71,82,111,75,126,55]]],
+[[90,21,56,-10,48,[66,76,76,47,111,26,133,28]],[84,21,55,-10,47,[56,77,68,47,105,26,123,30]],[73,25,54,-15,50,[46,85,71,56,98,33]],[75,30,56,-12,45,[42,74,64,81,92,67,110,47]],[94,30,61,0,48,[59,73,86,81,120,72,134,49]]]
+];
+function bareFigure(src,age,side){
+ const [cx,cy,width,tilt,depth,line]=headFits[age][side],unit=120/(src.height*.36);
+ const out=canvasOf(src.width,src.height),c=out.getContext('2d');
+ c.scale(1/unit,1/unit);
+ const [dark,mid,light]=[['#542115','#a94c25','#e7974f'],['#542315','#a75428','#f0a658'],['#461d14','#803b21','#cf7843'],['#421a10','#8d4223','#de8848'],['#46302a','#907263','#dcc7ac'],['#69554d','#c4b4a6','#fff8df']][age];
+ c.save();c.translate(cx,cy);c.rotate(tilt*Math.PI/180);
+ const rx=width*.56,ry=depth*.55;
+ function curl(x,y,r){
+  const g=c.createRadialGradient(x-r*.4,y-r*.5,0,x,y,r);
+  g.addColorStop(0,light);g.addColorStop(.38,mid);g.addColorStop(1,dark);
+  c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();
+  c.strokeStyle=light;c.globalAlpha=.48;c.lineWidth=r*.09;
+  for(let k=0;k<3;k++){c.beginPath();c.arc(x,y,r*(.46+.15*k),3.1,5.5);c.stroke()}c.globalAlpha=1
+ }
+ c.fillStyle=dark;c.beginPath();c.ellipse(0,ry*.74,rx,ry,0,0,Math.PI*2);c.fill();
+ for(let j=0;j<9;j++)for(let i=-5;i<=5;i++){
+  const u=(i+.36*Math.sin(j*16+i*3))*.19,v=(j-4)*.22;
+  if(u*u+v*v<.97)curl(u*rx,(.74+v)*ry,width*(.125+.025*Math.sin(i*37+j*13)))
+ }
+ c.restore();
+ // Retain the original face, hands, hairline and clothes outside the hat.
+ c.beginPath();c.rect(0,0,out.width*unit,out.height*unit);
+ const start=age===5&&side>=3?39:0;
+ c.moveTo(start,0);c.lineTo(start,line[1]);
+ for(let i=0;i<line.length;i+=2)c.lineTo(line[i],line[i+1]);
+ c.lineTo(line.at(-2)+5,line.at(-1)-10);c.lineTo(line.at(-2)+5,0);c.closePath();c.clip('evenodd');
+ c.drawImage(src,0,0,out.width*unit,out.height*unit);return out
+}
 function seatCrown(ctx,icons,id,frame,age,side){
- const [sx,sy,,,cx,cy,angle]=frame;
+ const [cx,cy,width,angle]=headFits[age][side];
  const [img,l,t,w,h]=crownSource(icons,id);
- const width=[.248,.238,.218,.177,.182,.182][age]*frame[3]*(side===2?.87:1);
- const height=Math.min(frame[3]*.118,width*h/w*.86);
- ctx.save();
- ctx.translate(cx-sx,cy-sy);
- ctx.rotate(angle*Math.PI/180);
- ctx.shadowColor='#26132aa0';ctx.shadowBlur=4;ctx.shadowOffsetY=2;
- ctx.drawImage(img,l,t,w,h,-width/2,-height*.85,width,height);
+ const unit=frame[3]*.36/120;
+ const height=Math.min(width*.66,width*h/w);
+ ctx.save();ctx.scale(unit,unit);ctx.translate(cx,cy);ctx.rotate(angle*Math.PI/180);
+ ctx.shadowColor='#30190070';ctx.shadowBlur=3;ctx.shadowOffsetY=2;
+ ctx.drawImage(img,l,t,w,h,-width/2,-height*.87,width,height);
  ctx.restore()
 }
-
 // Render each angle directly from native pixels for both studio and zoom.
 function travellerPainter(age,look,icons,front,turns){
  const cache=[];
@@ -95,7 +130,7 @@ function travellerPainter(age,look,icons,front,turns){
    const pic=pen.getImageData(0,0,copy.width,copy.height);
    dyeCloak(pic,look);pen.putImageData(pic,0,0);src=copy
   }
-  return src
+  return look.crown==null?src:bareFigure(src,age,side)
  }
  function paint(ctx,step){
   const side=Math.min(step,8-step),f=travellerFrames[age][side];
