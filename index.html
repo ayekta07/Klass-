@@ -10,7 +10,7 @@ document.documentElement.classList.add('starting');
 try{if(localStorage.getItem('tikTheme')==='night')document.documentElement.classList.add('dim')}catch{}
 function showTik(){document.documentElement.classList.remove('starting','dim')}
 window.addEventListener('DOMContentLoaded',()=>setTimeout(showTik,20000),{once:true})
-</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="app-version" content="1.14.1"><title>TikLiona | Ücretsiz İngilizce Öğren · A1–C2 Hikâyeler</title>
+</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="app-version" content="1.15.0"><title>TikLiona | Ücretsiz İngilizce Öğren · A1–C2 Hikâyeler</title>
 <meta name="description" content="İngilizce seviyeni bul, Türkçe çevirili hikâyeler oku ve kelime eşleştir. A1’den C2’ye dinleme, gramer, tıp ve yazılım İngilizcesi derslerini ücretsiz dene.">
 <link rel="canonical" href="https://tikliona.site/">
 <!-- discovery:head -->
@@ -2052,6 +2052,41 @@ body.sageTalking:not(.restVoyager) :is(#mentorRoom img,#guideArt,#travelFace,#gu
 @keyframes mentorRest{50%{translate:0 -2px;scale:1.02}}
 @keyframes mentorSay{to{translate:0 -2px;rotate:2deg;scale:1.035}}
 }
+</style><style>
+#app .launch>.studyBar:has(#timeKey){grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#app .launch>.studyBar #timeKey{background:linear-gradient(120deg,#33396e,#5b4695)!important;color:#fff!important;border:1px solid #888ad0!important}
+#clockTrip{box-sizing:border-box;width:min(650px,96vw);max-width:96vw;max-height:95dvh;padding:clamp(12px,2.3vw,22px);border-radius:23px;border:1px solid #a3b4cc;background:#f5f8ff;color:#1b3155;overflow:auto;box-shadow:0 18px 55px #0a183652;font:15px/1.45 system-ui}
+#clockTrip::backdrop{background:#10192dc4}
+#clockTrip *{box-sizing:border-box}
+#clockTrip :is(h2,p,small,strong){color:inherit;margin:0;line-height:1.4}
+#clockTrip h2{font-size:clamp(18px,3vw,23px)}
+#clockTrip button{min-height:43px;padding:9px 12px;white-space:normal;line-height:1.25;font-size:14px;border:1px solid #bccce4;border-radius:13px;color:#233c68;background:#e2ecfc;justify-content:center}
+#clockTrip .ctTop{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#clockTrip .ctTop strong{flex:1;font-size:18px}
+#clockTrip .ctTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:12px}
+#clockTrip .ctTabs button{padding:5px 1px;font-size:13px}
+#clockTrip .ctCard{display:grid;gap:10px;background:white;padding:14px;border-radius:16px;border:1px solid #d3deef}
+#clockTrip .ctRoute{background:radial-gradient(ellipse at 5% 20%,#464985,transparent 60%),linear-gradient(135deg,#19254c,#27234e);display:grid;grid-template-columns:repeat(3,1fr);padding:12px;gap:12px 9px;border-radius:17px;position:relative;isolation:isolate}
+#clockTrip .ctRoute svg{position:absolute;width:100%;height:100%;z-index:-1;inset:0}
+#clockTrip .ctRoute button{display:grid;gap:2px;background:#242f57;color:#ebefff;border:1px solid #7885b5;padding:7px 2px;font-size:12px}
+#clockTrip .ctRoute b{font:23px Georgia;color:#f7d591}
+#clockTrip .ctRoute button[aria-pressed=true]{border:2px solid #fcd897;background:#4d4878;color:white}
+#clockTrip .ctRoute button:nth-of-type(4){grid-area:2/3}
+#clockTrip .ctRoute button:nth-of-type(5){grid-area:2/2}
+#clockTrip .ctRoute button:nth-of-type(6){grid-area:2/1}
+#clockTrip .ctBody{display:grid;gap:10px}
+#clockTrip .ctActions{display:flex;gap:7px;flex-wrap:wrap}
+#clockTrip .ctActions button{flex:1}
+#clockTrip button.ctMain,#clockTrip .ctTabs [aria-pressed=true]{background:#415ea7;color:white;border-color:#415ea7}
+#clockTrip button:disabled{opacity:.68;cursor:default}
+#clockTrip .ctGood{color:#146142;background:#def8ec}
+#clockTrip .ctBad{color:#8d2e2c;background:#ffe1de}
+#clockTrip audio,#clockTrip progress{width:100%;max-width:100%;accent-color:#476ab6}
+#clockTrip audio{height:40px}
+body.night #clockTrip,body.night #clockTrip .ctCard{background:#18273e;border-color:#475b7a;color:#ecf3ff}
+body.night #clockTrip button:not(.ctMain,.ctGood,.ctBad,[aria-pressed=true],.ctRoute button){background:#2d4263;color:white;border-color:#5e789e}
+@media(max-width:500px){#app .launch>.studyBar:has(#timeKey) button{font-size:11.5px;padding:5px 2px}#clockTrip .ctCard{padding:11px}#clockTrip .ctRoute{padding:9px;gap:9px 6px}}
+@media(max-height:660px){#clockTrip .ctBody,#clockTrip .ctCard{gap:6px}#clockTrip .ctRoute b{display:none}}
 </style><script src="listening-data.js?v=1.6.0"></script>
 <script src="travellers.js?v=1.9.0"></script>
 <link rel="stylesheet" href="academy.css?v=1.13.0">
@@ -4192,8 +4227,194 @@ function rememberSage(pair,ok){
  const n=ok?Math.min(4,(old?.n||0)+1):0;
  state.mentorWords=[...mem.filter(x=>x.w!==w),{w,tr,n,due:ok?Date.now()+[0,1,3,7,14][n]*86400000:0}].slice(-100)
 }
+const journeys=[
+['Antik Mısır','Ancient Egypt','☀','Kahire · Kayıp valiz','Cairo · Lost luggage',
+'Bir sabah saatim geri işlemeye başladı. Nil kıyısında bulduğum ilk ipucunda senin el yazın vardı.','One morning my watch began to run backwards. The first clue I found by the Nile was in your handwriting.',
+'At the airport, your bag is missing. Where do you go?',
+['I need the lost luggage desk.','The agent asks about your bag.','It is blue with a red tag.','It is under tomorrow.','Describe the colour and the tag.','The agent finds your bag.'],
+['Can I call my hotel?','The receptionist asks for your name.','My name is Alex.','I name Alex.','Use “My name is” to introduce yourself.','The hotel sends a driver to help.'],
+'You see a clock on the bag. Ask who owns it.','Whose clock is this?','Who clock this is?','“Whose” asks about ownership.'],
+['Orta Çağ','Middle Ages','♜','York · Otelde bir gece','York · A night at the inn',
+'Saatin içinde küçücük bir anahtar buldum. Açtığı kapının ardında yüzlerce insan aynı dakikayı tekrar yaşıyordu.','I found a tiny key inside the watch. Behind the door it opened, hundreds of people were living the same minute over and over.',
+'The hotel has lost your booking. What would you prefer?',
+['Could you check my email confirmation?','The clerk asks when you booked.','I booked it last Friday.','I book it last Friday.','Use past simple with “last Friday”.','The clerk finds your original room.'],
+['Do you have a different room?','There is a room upstairs. Ask about the price.','How much does it cost?','How many does it cost?','Use “how much” for prices.','You get a quieter room upstairs.'],
+'The clock in your room has stopped. Ask for help.','Could you fix it, please?','Could you to fix it, please?','Use the base verb after “could”.'],
+['Rönesans','Renaissance','✒','Floransa · Restoranda','Florence · At a restaurant',
+'Floransa’da bir ressam, zamanı durduran şeyin korku olduğunu söyledi. Resminde yarım kalmış bir cümle vardı.','In Florence, a painter said that fear had stopped time. His painting contained an unfinished sentence.',
+'You have twenty minutes before the gallery closes. How will you get lunch?',
+['Could I get a sandwich to go?','The waiter asks why you are in a hurry.','The gallery closes in twenty minutes.','The gallery closes since twenty minutes.','“In” describes the time until a future event.','You leave with a packed lunch.'],
+['Which dish can you serve quickly?','The soup is ready. Order it politely.','I would like the soup, please.','I would liking the soup, please.','Use “would like” for a polite order.','You enjoy a quick bowl of soup.'],
+'Ask for directions to the gallery.','Could you tell me where the gallery is?','Could you tell me where is the gallery?','Indirect questions use statement word order.'],
+['Viktorya Dönemi','Victorian era','⚙','Londra · Tren istasyonu','London · Railway station',
+'Londra’da bir makinist cümlenin ilk kelimesini okudu. Her yanlış denemede saatin yelkovanı biraz daha ilerledi.','In London, an engineer read the first word of the sentence. With each failed attempt the minute hand moved a little further.',
+'Your train has been cancelled. How will you handle the delay?',
+['I would like to request a refund.','Explain how the cancellation affected your plans.','Had I known, I would have taken the bus.','Had I knew, I would take the bus yesterday.','An inverted third conditional begins with “Had I known”.','Your refund is approved.'],
+['Could I transfer to the next train?','The clerk wants to see your ticket.','Here is the ticket I was issued this morning.','Here is the ticket I was issue this morning.','The passive requires a past participle.','Your ticket is transferred.'],
+'Report the announcement to a friend.','They said the line would reopen by noon.','They said the line would reopened by noon.','Use the base form after “would”.'],
+['Gelecek','The future','✦','2050 · Hastanede','2050 · Hospital reception',
+'Gelecekteki arşivde sesini duydum. Kaydı tamamlamadan önce gülüp yeniden denemiştin. Saatin neden seni seçtiğini o an anladım.','In a future archive I heard your voice. You laughed and tried again before finishing the recording. Then I understood why the watch had chosen you.',
+'You are helping a visitor at a hospital. Choose how to clarify an appointment mix-up.',
+['Could we verify the referral details?','Explain that the date appears to be inaccurate.','There appears to have been a scheduling error.','There appears to having been a scheduling error.','Use a perfect infinitive to refer to an earlier event.','The receptionist corrects the record.'],
+['Could an interpreter join us?','Explain why the visitor needs assistance.','The instructions are open to interpretation.','The instructions are opened to interpret.','“Open to interpretation” describes ambiguity.','An interpreter clarifies the instructions.'],
+'Ask for written confirmation tactfully.','I would appreciate it if you could confirm this in writing.','I would appreciate you to confirm this in writing.','The conventional polite request is “I would appreciate it if…”.'],
+['Galaksiler Arası','Interstellar age','☄','3026 · Uzay limanı','3026 · Spaceport',
+'Sonunda cümleyi tamamladın. “I am ready to try again.” Zaman yeniden akmaya başladı. Şimdi saatin yeni sahibi sensin.','At last you completed the sentence. “I am ready to try again.” Time began to flow once more. The watch is yours now.',
+'A translation glitch has stalled negotiations at the spaceport. Choose your strategy.',
+['Let us establish what both crews agree on.','Acknowledge their reservations without conceding the point.','Valid though your concerns are, the evidence remains inconclusive.','Valid as though your concerns, the evidence remains inconclusive.','“Adjective + though + subject + verb” expresses concession.','Both crews agree on a joint review.'],
+['I suggest we draft a neutral statement.','Avoid implying that the dispute has already been settled.','The proposal is subject to further review.','The proposal is beyond dispute and final.','“Subject to” leaves the outcome conditional.','The crews accept a provisional statement.'],
+'Emphasise that the translation alone caused the delay.','It was the translation alone that held up the talks.','Even the translation held up the talks.','The cleft sentence isolates the sole cause.']
+];
+function trackQuest(ok,route){
+ if(state.tripDay!==date()){state.tripDay=date();state.tripHits=[0,0,0];state.tripClaim=false}
+ const h=state.tripHits;h[0]++;if(ok)h[1]++;if(route[0]==='trip'&&ok&&route[2]===2)h[2]++
+}
+function tripLevel(){
+ const l=Number(state.learning?.level??state.placementResult?.level??state.base)||0;
+ const lessons=Object.keys(state.learning?.completed||{}).length+Object.keys(state.learning?.readScores||{}).length;
+ return Math.min(5,Math.max(0,l,Math.floor(lessons/3),...(state.tripWins||[]).map((x,i)=>x?i+1:0)))
+}
+function openTrip(initial=0,chosen=tripLevel()){
+ stop();const en=englishMode,t=(tr,eng)=>en?eng:tr;
+ const dialog=document.createElement('dialog');dialog.id='clockTrip';dialog.setAttribute('aria-label',t('Zaman yolculuğu','Time travel'));dialog.dataset.language='trip';document.body.append(dialog);
+ const make=(parent,tag,txt='',cls='')=>{const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;parent.append(e);return e};
+ const btn=(p,txt,fn,cls='')=>{const b=make(p,'button',txt,cls);b.type='button';b.onclick=fn;return b};
+ const head=make(dialog,'div','','ctTop');make(head,'strong',t('Zaman yolculuğu','Time travel'));const close=btn(head,'✕',()=>dialog.close());close.setAttribute('aria-label',t('Kapat','Close'));
+ const tabs=make(dialog,'div','','ctTabs'),body=make(dialog,'div','','ctBody');
+ let generation=0,release=()=>{},current=chosen;
+ const card=()=>make(body,'div','','ctCard'),wins=state.tripWins??=Array(6).fill(false);
+ const label=i=>journeys[i][+en],place=i=>journeys[i][3+Number(en)];
+ const listen=(p,text)=>btn(p,'▷ '+t('Dinle','Listen'),()=>readEnglish(text,{fail:()=>make(p,'small',t('Ses açılamadı.','Audio unavailable.'))}));
+ function clear(){generation++;release();release=()=>{};stop();body.replaceChildren();dialog.scrollTop=0}
+ dialog.onclose=()=>{clear();dialog.remove()};
+ dialog.onkeydown=e=>e.stopPropagation();
+ function show(n){
+ clear();tabs.replaceChildren();
+ [t('Harita','Map'),t('Görevler','Quests'),t('Hikâye','Story'),t('Kapsül','Capsule')].forEach((v,i)=>btn(tabs,v,()=>show(i)).setAttribute('aria-pressed',n===i));
+ [map,quests,chapter,capsule][n]()
+ }
+ function map(){
+ const route=make(body,'div','','ctRoute');
+ route.innerHTML='<svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true"><path d="M100 50 H500 V150 H100" stroke="#f8ce87" stroke-width="3" stroke-dasharray="6 4" fill="none"/></svg>';
+ journeys.forEach((j,i)=>{
+ const b=btn(route,'',()=>{current=i;show(0)});
+ make(b,'b',i>tripLevel()?'🔒':wins[i]?'✓':j[2]);make(b,'strong',levels[i]);make(b,'span',label(i));b.setAttribute('aria-pressed',i===current)
+ });
+ const p=card();make(p,'small',guideName()+' · '+wins.filter(Boolean).length+' / 6');make(p,'h2',place(current));
+ if(current>tripLevel()){make(p,'p',t('Önce bir önceki dönemin görevini tamamla. Her 3 farklı ders de yeni bir dönem açar.','Finish the previous mission. Every 3 different lessons also open an era.'));btn(p,t('Açık döneme git','Go to current era'),()=>{current=tripLevel();show(0)});return}
+ make(p,'p',journeys[current][7]);
+ btn(p,wins[current]?t('Başka bir yol dene','Try another path'):t('Maceraya başla →','Start adventure →'),()=>play(current),'ctMain')
+ }
+ function play(i,branch=-1,step=0){
+ clear();const p=card(),j=journeys[i],path=j[8+Math.max(branch,0)];
+ make(p,'small',levels[i]+' · '+place(i)+' · '+(step+1)+'/3');
+ const q=step===0?j[7]:step===1?path[1]:path[5]+' '+j[10];make(p,'h2',q);listen(p,q);
+ if(!step){[0,1].forEach(k=>btn(p,j[8+k][0],()=>play(i,k,1)));return}
+ const pair=step===1?path.slice(2,5):j.slice(11,14),options=make(p,'div','','ctBody');let locked=false;
+ for(const k of Math.random()<.5?[0,1]:[1,0]){
+ const b=btn(options,pair[k],()=>{
+ if(locked)return;locked=true;for(const option of options.children){option.disabled=true;if(option.textContent===pair[0])option.className='ctGood'}
+ if(k)b.className='ctBad';
+ const first=!k&&step===2&&!wins[i];if(first){wins[i]=true;state.xpPoints=xp()+(i+1)*10}
+ voyageLog('Time travel',levels[i]+' · '+journeys[i][1],!k,['trip',i,step,branch]);
+ make(p,'p',pair[2]);if(first)make(p,'strong','+'+(i+1)*10+' XP · '+t('Yeni bölüm açıldı','New chapter unlocked'));
+ btn(p,k?t('Tekrar dene','Retry'):step===1?t('Devam →','Continue →'):t('Hikâyeyi oku →','Read story →'),()=>{if(k)play(i,branch,step);else if(step===1)play(i,branch,2);else{current=i;show(2)}},'ctMain')
+ })
+ }
+ }
+ function chapter(){
+ const p=card(),j=journeys[current];make(p,'small',guideName()+' · '+(current+1)+'/6');make(p,'h2',label(current));
+ if(wins[current]){make(p,'p',j[6]);if(!en)make(p,'p',j[5]);listen(p,j[6])}
+ else make(p,'p',t('Bu bölümü okumak için dönemin macerasını bitir.','Finish this era’s adventure to reveal the chapter.'));
+ const actions=make(p,'div','','ctActions');
+ btn(actions,'‹ '+t('Önceki','Previous'),()=>{current--;show(2)}).disabled=current===0;
+ btn(actions,t('Sonraki','Next')+' ›',()=>{current++;show(2)}).disabled=current===5;
+ btn(p,wins[current]&&current<5?t('Sonraki döneme git','Next era'):t('Haritada gör','View on map'),()=>{if(wins[current]&&current<5)current++;show(0)},'ctMain')
+ }
+ function quests(){
+ const day=date(),n=new Date().getDay(),goals=[3+n%3,2+n%2,1],h=state.tripDay===day?state.tripHits:[0,0,0],claimed=state.tripDay===day&&state.tripClaim;
+ const p=card();make(p,'h2',t('Günün sandığı','Daily chest')+' · 25 XP');
+ [t('Soru yanıtla','Answer questions'),t('Doğru cevap ver','Answer correctly'),t('Bir macera bitir','Finish an adventure')].forEach((title,i)=>{
+ make(p,'strong',title+' · '+Math.min(goals[i],h[i])+'/'+goals[i]);const m=make(p,'progress');m.max=goals[i];m.value=h[i]});
+ const ready=goals.every((x,i)=>h[i]>=x);
+ if(ready)btn(p,claimed?t('✓ Sandık açıldı','✓ Reward claimed'):t('Sandığı aç','Open chest'),()=>{
+ if(date()!==day||state.tripClaim)return show(1);
+ state.tripClaim=true;state.xpPoints=xp()+25;save();dressVoyager();show(1)
+ },'ctMain').disabled=claimed;
+ else btn(p,t('Maceraya git →','Start adventure →'),()=>{current=n%(tripLevel()+1);show(0)},'ctMain');
+ make(p,'small',t('Her gece yarısı yenilenir. Derslerdeki kayıtlı yanıtlar da sayılır.','Resets at local midnight. Logged lesson answers count too.'))
+ }
+ async function capsule(){
+ const id=generation,active=()=>id===generation&&dialog.open;
+ const p=card(),title=make(p,'h2',t('30 günlük ses kapsülü','30-day voice capsule'));
+ const status=make(p,'small',t('Kayıtlar bu tarayıcıda tutulur. Site verilerini temizlersen silinir.','Recordings stay in this browser. Clearing site data erases them.'));
+ let db,stream,rec,timer,discard=false,urls=[],busy=false;
+ function stopTracks(){clearTimeout(timer);stream?.getTracks().forEach(x=>x.stop())}
+ release=()=>{discard=true;if(rec?.state==='recording')rec.stop();stopTracks();for(const audio of p.querySelectorAll('audio'))audio.pause();urls.forEach(url=>URL.revokeObjectURL(url));db?.close()};
+ function transact(mode,fn){
+ return new Promise((resolve,reject)=>{
+ const tx=db.transaction('voices',mode),request=fn(tx.objectStore('voices'));
+ tx.oncomplete=()=>resolve(request.result);tx.onabort=tx.onerror=()=>reject(tx.error)
+ })
+ }
+ try{
+ db=await new Promise((resolve,reject)=>{const r=indexedDB.open('tikliona-capsules',1);r.onupgradeneeded=()=>r.result.createObjectStore('voices');r.onsuccess=()=>resolve(r.result);r.onerror=r.onblocked=()=>reject()});
+ if(!active()){db.close();return}
+ const data=await transact('readonly',s=>s.get(key))||{};
+ if(!active())return;
+ const prompt=data.prompt||['I like mornings. I open my window and listen to the birds.','Yesterday I walked to the park and watched the sun go down.','If I could visit another century, I would take my camera with me.','By the time I returned, the city had changed beyond recognition.','Despite the uncertainty, I gradually grew confident enough to speak in public.','Had I been less willing to make mistakes, I might never have discovered my own voice.'][tripLevel()];
+ make(p,'p',prompt);
+ const due=new Date(data.time||Date.now());due.setDate(due.getDate()+30);
+ function audio(blob,label){
+ make(p,'strong',label);const a=make(p,'audio');a.controls=true;const url=URL.createObjectURL(blob);urls.push(url);a.src=url;
+ a.onplay=()=>{stop();for(const b of p.querySelectorAll('audio'))if(a!==b)b.pause()}
+ }
+ if(data.first)audio(data.first,t('İlk gün','Day one')+' · '+new Date(data.time).toLocaleDateString(en?'en-GB':'tr-TR'));
+ if(data.last)audio(data.last,t('İkinci kayıt','Second recording')+' · '+new Date(data.end).toLocaleDateString(en?'en-GB':'tr-TR'));
+ const eligible=!data.first||Date.now()>=due.getTime();
+ const info=make(p,'small','');info.setAttribute('role','status');
+ if(!eligible)info.textContent=t('İkinci kayıt tarihi · ','Record again on ')+due.toLocaleString(en?'en-GB':'tr-TR',{dateStyle:'short',timeStyle:'short'});
+ let del;
+ if(eligible&&!data.last){
+ if(typeof MediaRecorder==='undefined'||!navigator.mediaDevices?.getUserMedia)info.textContent=t('Mikrofon kaydı bu tarayıcıda desteklenmiyor.','Recording is unavailable in this browser.');
+ else{
+ const promptLabel=t('● Kayda başla · 30 sn','● Record · 30 s');
+ const record=btn(p,promptLabel,async()=>{
+ if(rec?.state==='recording'){rec.stop();return}
+ if(busy)return;busy=true;record.disabled=true;if(del)del.disabled=true;
+ const reset=()=>{if(active()){busy=false;record.disabled=false;record.textContent=promptLabel;if(del)del.disabled=false}};
+ const fail=()=>{stopTracks();reset();info.textContent=t('Kayıt alınamadı. Mikrofon iznini ve boş alanı kontrol et.','Recording failed. Check microphone access and storage.')};
+ try{
+ stop();p.querySelectorAll('audio').forEach(a=>a.pause());
+ stream=await navigator.mediaDevices.getUserMedia({audio:true});
+ if(!active()){stopTracks();return}
+ const chunks=[];rec=new MediaRecorder(stream);
+ rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ rec.onerror=()=>{discard=true;fail()};
+ rec.onstop=async()=>{
+ stopTracks();record.disabled=true;
+ if(discard||!active())return;
+ const blob=new Blob(chunks,{type:rec.mimeType||chunks[0]?.type});
+ if(!blob.size)return fail();
+ const update=data.first?{...data,last:blob,end:Date.now()}:{first:blob,time:Date.now(),prompt};
+ try{await transact('readwrite',s=>s.put(update,key));if(active())show(3)}catch{fail()}
+ };
+ discard=false;rec.start();record.disabled=false;record.textContent=t('■ Durdur ve kaydet','■ Stop and save');info.textContent=t('Kayıt sürüyor…','Recording…');timer=setTimeout(()=>{if(rec.state==='recording')rec.stop()},30000)
+ }catch{fail()}
+ },'ctMain')
+ }
+ }
+ if(data.first)del=btn(p,t('Kapsülü sil','Delete capsule'),async()=>{
+ if(busy||!confirm(t('Bu kapsüldeki ses kayıtları kalıcı olarak silinsin mi?','Permanently delete recordings in this capsule?')))return;
+ try{await transact('readwrite',s=>s.delete(key));if(active())show(3)}catch{info.textContent=t('Silinemedi.','Could not delete.')}
+ })
+ }catch{if(active())status.textContent=t('Bu tarayıcı kayıt saklamaya izin vermiyor.','This browser blocked local recording storage.')}
+ }
+ dialog.showModal();show(initial)
+}
+
 function voyageLog(area,topic,ok,route,pair=null,part=''){
- let log=state.voyageLog||=[];log.push({day:date(),area,topic,ok:!!ok,route});
+ trackQuest(ok,route);let log=state.voyageLog||=[];log.push({day:date(),area,topic,ok:!!ok,route});
  if(pair)rememberSage(pair,ok);
  const token=JSON.stringify([area,topic,route,part,pair?.[0]]);
  const seen=state.friendSeen??=[];
@@ -4222,7 +4443,7 @@ function dressVoyager(){
 }
 function voyageReview(r){
  const [type,a,b,c]=r;
- if(type==='academy')Academy.revisit(a,b,c);
+ if(type==='trip')openTrip(0,a);else if(type==='academy')Academy.revisit(a,b,c);
  else if(type==='fable')Academy.fables('',false,a);
  else if(type==='memory')window.sageMemory();
  else if(type==='dialogue')window.sageDialogue(a);
@@ -4287,6 +4508,7 @@ ${Academy.shortcuts()}<section class="categoryHub" aria-label="Kategoriler"><div
  wrap.className='dailyTile';tile.replaceWith(wrap);wrap.append(tile,daily);
  daily.className='dailyTag';daily.textContent=(englishMode?'Daily lesson':'Günün dersi')+' · '+title;daily.title=daily.textContent;daily.setAttribute('aria-label',tile.querySelector('strong').textContent+' · '+daily.textContent);daily.onclick=open
  });
+ const timeKey=document.createElement('button');timeKey.id='timeKey';timeKey.textContent=englishMode?'Time travel':'Zaman yolculuğu';timeKey.onclick=()=>openTrip();app.querySelector('.launch>.studyBar').append(timeKey);
  Academy.reminder();
  ea('hereHello').textContent=state.profileName?'Hoş geldin, '+state.profileName+'!':'TikLiona’ya hoş geldin!'
 }
