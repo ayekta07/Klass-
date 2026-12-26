@@ -54,7 +54,7 @@ html = html.replace(app[0], f'<link rel="preload" as="script" href="{jsfile}">')
 html = html.replace(loader, f"script.src='{jsfile}';")
 html = html.replace('<script>startTikLiona()</script>', "<script>document.addEventListener('DOMContentLoaded',startTikLiona,{once:true})</script>")
 html = html.replace('<script src=', '<script defer src=')
-for path in ['robots.txt','travellers.js','listening-data.js','tikliona/index.html']:
+for path in ['robots.txt','academy.js','lessons.js','academy.css','anthology.js','travellers.js','listening-data.js','tikliona/index.html']:
     write(path, Path(path).read_bytes())
 shutil.copytree('mascots', out/'mascots', dirs_exist_ok=True)
 write('catalog.css', (here/'catalog.css').read_text())
@@ -252,7 +252,7 @@ for i,(grade,unit,title,q,passage,quiz,task,_) in enumerate(school):
 overview.extend([
  collection('tip-ingilizcesi/','Tıp İngilizcesi','36 kurgusal hasta anlatımında İngilizce sözcükleri bağlamıyla öğren. A1’den C2’ye her seviyede altı okuma etkinliği var.',medical,1),
  collection('yazilim-ingilizcesi/','Yazılım İngilizcesi','İş kayıtlarını ve ekip yazışmalarını İngilizce oku. Kod alıştırmalarıyla teknik terimleri pekiştir.',tech+[collection('yazilim-ingilizcesi/laboratuvar/','İngilizce kod laboratuvarı','C++ ve JavaScript örneklerindeki açıklamaları oku ve program çıktısını tahmin et.',coding,2)],2),
- collection('lise-ingilizcesi/','Lise İngilizcesi','9, 10 ve 11. sınıflar için üniteye göre okuma, anlama ve yazma çalışmaları.',highschool,3),
+ collection('lise-ingilizcesi/','Lise İngilizcesi','9–12. sınıflar için üniteye göre okuma, anlama ve yazma çalışmaları.',highschool,3),
  collection('ingilizce-dinleme/','İngilizce dinleme dersleri','A1–C2 seviyelerinde 12 kısa dinleme dersiyle işittiğin ayrıntıları bul. Sesle Erişim ekranında hızını ayarlayabilirsin.',listening_cards,5),
 ])
 kidcards=[]

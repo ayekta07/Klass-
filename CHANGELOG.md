@@ -1,5 +1,12 @@
 # TikLiona sürüm geçmişi
 
+## 1.12.0
+
+- Altı düzeyde 30 günlük plan, beceri seçimi, kelime kartları, açıklamalı dil bilgisi ve cümle kurma çalışmaları eklendi.
+- Kitaplarım bölümüne 100 Moral Stories derlemesinin ayrı okunabilen metinleri, arama, okuma kaydı ve açık kaynaklı okuma önerileri geldi.
+- İş, sosyal medya, günlük iletişim, tıp ve yazılım için konu anlatımları eklendi. Lise bölümü 12. sınıfı, dört sınıfta tema derslerini ve ayrı sınav tekrarını kapsıyor.
+- Sesle Erişim kayıtlarında cümle durakları, düzeye göre hız ve daha düşük ses seviyesi kullanılıyor. Ertelenen telaffuz sonraki girişte hatırlatılıyor. Renkli Yol artık boya paletiyle görünüyor.
+
 ## 1.11.0
 
 - Dersler, seviyeler ve kategoriler için paylaşılabilir sayfalar eklendi. Hikâyeleri ve çevirileri JavaScript olmadan okuyabilir, uygulamada doğru etkinliğe geçebilirsin.
