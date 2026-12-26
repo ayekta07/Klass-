@@ -1443,6 +1443,24 @@ body #app #wardrobe .stockNav button{min-width:44px;min-height:40px}
 @media(max-width:410px){.littleSpeak button{font-size:15px;padding:8px}.littleGame:has(.littleSpeak) h1{display:none}}
 @media(max-height:690px){#oral.kids p,#oral.kids blockquote,#oral.kids small{margin:5px 0}#oral.kids button{min-height:40px;padding:6px 10px;font-size:16px}#oral.kids #sayTarget{padding:7px}}
 </style>
+<style>
+#app #clinic{max-width:820px;margin:1dvh auto;display:grid;gap:clamp(7px,1.6dvh,18px);padding:clamp(10px,2.2dvh,24px);border:1px solid var(--night-edge);background:var(--night-surface,#fff);border-radius:20px;font-size:clamp(15px,2dvh,18px);line-height:1.4}
+#clinic :is(p,h2){margin:0}
+#clinic :is(.ctabs,.ccards,#canswers){display:grid;gap:8px}
+#clinic .ctabs{grid-template-columns:repeat(6,1fr)}
+#clinic .ccards{grid-template-columns:1fr 1fr}
+#app #clinic button{padding:10px;min-width:0;border:1px solid var(--night-edge);background:var(--night-button);color:var(--night-label);border-radius:12px;min-height:42px}
+#app #clinic button:is([aria-pressed=true],.primary){background:#21665f!important;color:white!important}
+#app #clinic .ccards button{display:grid;text-align:left;justify-content:start;gap:10px;padding:18px}
+#clinic strong{font-size:1.35em}
+#clinic .cquote{border-left:4px solid #55ac9e;padding:8px 12px;background:#62b7ad14}
+#app #clinic #canswers button:not(.primary){justify-content:flex-start;text-align:left}
+#oral #sayContinue:disabled{opacity:.48}
+@media(max-width:600px){#clinic .ccards{grid-template-columns:1fr}#app #clinic .ccards button{gap:4px;padding:12px}#app #clinic .ctabs button{padding:3px}#clinic .ctabs{gap:4px}}
+@media(max-height:760px){body #app:has(#clinic){padding-block:3px}#app #clinic{gap:6px;margin:0 auto;font-size:14px;line-height:1.26;padding:9px}#app #clinic button{min-height:36px;padding:6px;font-size:13px}#clinic #canswers{gap:5px}#clinic .feedback{padding:7px;line-height:1.3}#oral :is(p,blockquote,small){margin:4px 0}#oral{padding:12px}#oral #sayTarget{padding:8px;font-size:18px}#oral #sayMessage{min-height:0}}
+@media(max-height:590px){#clinic #canswers,#clinic .ccards{grid-template-columns:1fr 1fr}#clinic .feedback{grid-column:1/-1}#oral #sayIntro{display:none}}
+</style>
+
 <dialog id="oral"  aria-labelledby="sayTitle">
 <div class="row"><h2 id="sayTitle">Telaffuz çalışması</h2><button id="sayClose" aria-label="Kapat">✕</button></div>
 <p id="sayIntro">Örneği dinle ve İngilizce tekrarla.</p>
@@ -1910,6 +1928,46 @@ function stopGuide(){
  wisePlayer.onended=wisePlayer.onerror=null;wisePlayer.pause()
 }
 let playToken=0;function stop(){stopGuide();hush();playToken++;if(window.speechSynthesis)speechSynthesis.cancel()}
+const clinics=[["After school","My nose is blocked. I have a sore throat and a mild cough. It started slowly two days ago.","A common cold","Hay fever","Migraine","Rest and drink water","Use an antifungal cream","Wear a wrist splint","Yavaş başlayan boğaz ağrısı ve öksürük nezleyi düşündürür. Dinlenme ve sıvı alımı rahatlatır.","a sore throat","a common cold","Drink plenty of water"],["At the beach","My shoulders are hot and red. They hurt after a day in the sun. I have no blisters.","Sunburn","A cold","A sprain","Cool the skin with a cool shower","Apply an ankle support","Take a lactase tablet","Güneş sonrası sıcak, ağrılı cilt hafif güneş yanığıyla uyumlu. Serin duş cildi rahatlatır.","red skin","sunburn","Take a cool shower"],["In the garden","Every spring my eyes itch and water. I sneeze when I go outside. I have no fever.","Hay fever","A common cold","Acid reflux","Consider an antihistamine","Use an antifungal cream","Take an antacid","Mevsimsel göz kaşıntısı polen alerjisini destekler. Antihistaminik belirtileri azaltabilir.","itchy eyes","hay fever","Try an antihistamine"],["After a walk","I walked in the heat without water. Now I feel thirsty. My mouth is dry and my urine is dark. I can drink normally.","Mild dehydration","Hay fever","A cold","Drink water in small sips","Use a nasal spray","Apply a skin cream","Susama ve koyu idrar sıvı kaybına işaret eder. Hafif vakada ağızdan sıvı uygundur.","a dry mouth","dehydration","Take small sips of water"],["On the pitch","I twisted my ankle yesterday. I can walk, but the outside is swollen. Examination shows mild ligament tenderness without bone tenderness or deformity.","An ankle sprain","A calf strain","Gout","Protect and elevate the ankle","Stretch the calf only","Use a wrist brace","Dönme sonrası bağ hassasiyeti burkulmayı destekler. İlk aşamada koruma ve yükseltme şişliği azaltabilir.","a swollen ankle","an ankle sprain","Keep your ankle raised"],["After dinner","I get a burning feeling behind my breastbone after large meals. I taste acid when I lie down. Exercise never brings it on.","Acid reflux","Lactose intolerance","Food poisoning","Eat smaller meals and avoid late dinners","Switch to lactose-free milk only","Try an antihistamine","Yatınca ağza asit gelmesi reflüyü destekler. Küçük ve erken öğünler yakınmayı azaltabilir.","a sour taste","acid reflux","Avoid eating just before bed"],["At the pool","The skin between my toes has been itching and peeling since I started using shared showers. Examination reveals white, cracked skin without spreading redness.","Athlete’s foot","Plantar warts","A pressure ulcer","Use a topical antifungal and dry the feet","Use a wart treatment","Apply a pressure dressing","Parmak arası kaşıntı ve soyulma mantarı düşündürür. Bölgeyi kuru tutmak ve topikal antifungal uygundur.","peeling skin","a fungal infection","Keep your feet dry"],["A missed shift","My usual one-sided, throbbing headache is back. Light makes it worse and I feel sick. The pattern has been unchanged for years and my neurological examination is normal.","Migraine","Tension headache","Sinusitis","Rest in a dark, quiet room","Start a course of antibiotics","Take a decongestant for congestion","Tek taraflı zonklama, bulantı ve ışık hassasiyeti migreni destekler. Sessiz ve karanlık ortam rahatlatabilir.","sensitivity to light","a migraine attack","Rest in a quiet room"],["Night shifts","Tingling in my thumb, index and middle fingers wakes me at night. Shaking my hand helps. My little finger is unaffected and grip strength is preserved.","Carpal tunnel syndrome","Ulnar nerve entrapment","Trigger finger","Try a neutral wrist splint at night","Pad the elbow at night","Splint the little finger","Serçe parmağın korunması ve ilk üç parmağın etkilenmesi median sinir basısını destekler. Gece ateli bileği nötr tutar.","intermittent tingling","median nerve compression","Wear the splint at night"],["An afternoon review","I become bloated and pass loose stools after drinking milk, yet tolerate lactose-free milk. I have never had hives or wheezing. A lactose breath test reproduces symptoms with a rise in hydrogen.","Lactose intolerance","Milk protein allergy","Coeliac disease","Tailor lactose intake to tolerance","Eliminate gluten indefinitely","Avoid all milk proteins for life","Laktozsuz sütle yakınma olmaması ve nefes testi laktoz intoleransını destekler. Kısıtlama toleransa göre ayarlanır.","abdominal bloating","lactose intolerance","Try lactose free alternatives"],["A referral letter","Exertional fatigue has progressively limited my usual activities. Blood tests reveal microcytosis, low haemoglobin and depleted ferritin. I am clinically stable and report no overt bleeding.","Iron deficiency anaemia","Isolated folate deficiency","Anaemia of inflammation alone","Investigate the cause and offer oral iron","Offer folate alone","Reassure without further investigation","Düşük ferritin demir depolarının tükendiğini gösterir. Demir replasmanıyla birlikte kaybın nedeni araştırılır.","depleted iron stores","iron deficiency anaemia","We should investigate the underlying cause"],["Beyond the symptoms","Despite adequate intake, I have lost weight and developed persistent diarrhoea. While consuming gluten, I tested positive for tissue transglutaminase antibodies. Duodenal biopsies confirm villous atrophy.","Coeliac disease","Irritable bowel syndrome","Primary lactose intolerance","Arrange lifelong gluten avoidance with dietetic support","Restrict lactose as the sole intervention","Reduce fibre without dietary follow-up","Seroloji ve villus atrofisi çölyak tanısını destekler. Diyetisyen eşliğinde ömür boyu glutensiz beslenme gerekir.","persistent diarrhoea","villous atrophy","You need a lifelong gluten free diet"]],clinicalExam=[[11,"Repeated ---- to toxic fumes may damage the lungs.",["Opposition","Solution","Exposure","Obstacle","Superiority"],"Exposure to, bir etkene maruz kalmak demektir."],[0,"With age, the skin ---- becomes thinner over many years.",["prolifically","implicitly","appropriately","progressively","constructively"],"Progressively zaman içinde giderek anlamını verir."],[3,"Persistent sneezing may ---- an allergy.",["obtain","alleviate","signify","handle","enhance"],"Signify bir duruma işaret etmek anlamındadır."],[2,"Heat-related risks can be ---- by regular water breaks.",["retained","examined","mitigated","induced","substituted"],"Mitigated riskin azaltıldığını ifade eder."],[6,"The ankle had healed ---- well to allow a return to training.",["sufficiently","vaguely","reluctantly","devastatingly","coincidentally"],"Sufficiently well to, bir şeyi yapacak kadar iyi demektir."],[5,"The herb owes its popularity to its ---- as a digestive aid.",["contradiction","reputation","separation","adequacy","diversity"],"Reputation as, belli bir özelliğiyle tanınmayı ifade eder."],[7,"Researchers measured the ---- of fungal infections among swimmers.",["implementation","convenience","prevalence","validity","requirement"],"Prevalence bir toplulukta hastalığın görülme sıklığıdır."],[8,"Family history can indicate a genetic ---- to migraine.",["inferiority","predisposition","variance","anticipation","conformity"],"Predisposition to bir duruma yatkınlık anlamına gelir."],[1,"Before surgery, the team must ---- inspect each instrument for defects.",["detrimentally","intuitively","adversely","restrictively","thoroughly"],"Thoroughly ayrıntılı ve eksiksiz biçimde demektir."],[13,"The dietitian helped the patient ---- practical alternatives to milk.",["come up with","get along with","cut down on","run out of","fall behind with"],"Come up with yeni bir çözüm bulmak anlamına gelir."],[12,"Long-term occupational ---- to lead may contribute to anaemia.",["restriction","subscription","exposure","inconvenience","progression"],"Exposure to lead kurşuna maruz kalmak demektir."],[9,"Patients who consistently ---- a gluten-free diet reduce their risk of complications.",["hand over","call off","interfere with","break down","adhere to"],"Adhere to bir programa veya diyete uymak demektir."]];
+let clinicLevel=0;
+function clinicList(l=clinicLevel){
+ stop();clinicLevel=l;page=4;medContext=1;header();
+ const count=clinics.filter((_,i)=>state.clinical?.[i]).length;
+ app.innerHTML='<section id="clinic"><div class="row"><b>✚ Tıp İngilizcesi</b><span>'+count+' / 12 vaka</span></div><h2>Klinik vizit</h2><div class="ctabs">'+levels.map((x,i)=>'<button aria-pressed="'+(i===l)+'" onclick="clinicList('+i+')">'+x+'</button>').join('')+'</div><div class="ccards">'+[2*l,2*l+1].map((i,j)=>'<button onclick="caseStart('+i+')"><span>VAKA 0'+(j+1)+' · '+levels[l]+'</span><strong>'+clinics[i][0]+'</strong><span>'+(state.clinical?.[i]?'✓ '+state.clinical[i].score+'/3 · Tekrarla':'Hastayı dinle')+' →</span></button>').join('')+'</div><p>Tanı → Tedavi → 1 YÖKDİL uyarlaması → 3 sesli tekrar</p><small>Kurgusal vakalarla İngilizce pratiği</small></section>';
+ scrollTo(0,0)
+}
+function caseStart(i){
+ clinicLevel=i>>1;let step=0,score=0;const c=clinics[i],[s,stem,options,why]=clinicalExam[i],right=exams[s][2][0][1].charCodeAt(0)-65;
+ function draw(){
+ stop();clearTravel();const exam=step===2,choices=exam?options:step?c.slice(5,8):c.slice(2,5),correct=exam?right:0,order=exam?[0,1,2,3,4]:shufflePlacement([0,1,2]);
+ app.innerHTML='<section id="clinic"><div class="row"><button onclick="clinicList()">← Vakalar</button><b>'+levels[i>>1]+' · '+(step+1)+' / 3</b><button id="cplay">▷ Dinle</button></div><small>'+(exam?'YÖKDİL Sağlık · '+exams[s][0]+' · Uyarlama':c[0]+' · Patient history')+'</small><div class="cquote" lang="en">'+(exam?stem:'“'+c[1]+'”')+'</div><b lang="en">'+['What is the most likely diagnosis?','Which management plan is most appropriate?','Choose the best completion.'][step]+'</b><div id="canswers">'+order.map((k,j)=>'<button lang="en">'+String.fromCharCode(65+j)+' · '+choices[k]+'</button>').join('')+'</div></section>';
+ scrollTo(0,0);ea('cplay').onclick=()=>sound(exam?stem.replace('----','blank'):c[1]);
+ const area=ea('canswers');
+ Array.from(area.children).forEach((btn,j)=>btn.onclick=()=>{
+ const ok=order[j]===correct;if(ok)score++;stop();voyageLog('Tıp',c[0],ok,['case',i]);categoryAnswer('med',ok);
+ area.innerHTML='<div role="status" class="feedback '+(ok?'good':'bad')+'">'+(ok?'✓ Doğru':'✕ '+choices[order[j]]+' · Doğrusu')+' · <b>'+choices[correct]+'</b><br>'+(exam?why:step?c[8]:c[8].split('. ')[0]+'.')+'</div><button class="primary">'+['Tedaviye geç','YÖKDİL sorusu','Telaffuza geç · 3 tekrar'][step]+' →</button>';
+ area.lastChild.onclick=()=>{if(exam)oralFinal(c.slice(9),finish,'med');else{step++;draw()}}
+ })
+ }
+ function finish(){
+ state.clinical??={};const gain=state.clinical[i]?0:10*((i>>1)+1);state.xpPoints=xp()+gain;state.clinical[i]={score};if(!state.dates.includes(date()))state.dates.push(date());save();
+ app.innerHTML='<section id="clinic"><small>'+levels[i>>1]+' · '+c[0]+'</small><h2>Vaka tamamlandı</h2><p>'+score+' / 3 doğru · 3 sesli tekrar · +'+gain+' XP</p><button class="primary" onclick="caseStart('+((i+1)%12)+')">Sonraki vaka →</button><button onclick="clinicList()">Vakalara dön</button></section>';travelFinish(true,score===3?3:0,undefined,'med')
+ }
+ draw()
+}
+function oralFinal(items,finish,area='book'){
+ const list=items.slice(0,3);let at=0;
+ function show(){
+ const item=list[at],child=area==='kid'?{item}:null;
+ openRepeat(null,null,child,{sample:item,area,at,next(){if(++at===list.length)finish();else show()}})
+ }
+ show()
+}
+function quizOral(grammar){
+ const quiz=grammar?grammarQuiz[grammarLevel]:equalQuiz[balancedLevel],score=grammar?grammarScore:balancedScore;
+ oralFinal([0,2,4].map(k=>{const [q,a,n]=quiz[k];return q.replace(/_+/,a.split('|')[n])}),()=>{(grammar?grammarResult:balancedResult)();travelFinish(true,score===5?5:0)})
+}
+
 function go(p){stop();if(p===0||p===4||p===5||p===7)medContext=p===4||p===5?p-3:0;page=p;header();[home,words,mistakes,progress,medicine,medicine,earHome,liseHome,littleHome,settingsHome][p]();scrollTo(0,0)}
 const featured=[0,13,32];
 function banner(n){hero=n;let i=featured[n];document.querySelector('.hero').innerHTML=`${art(i,true)}<div class="heroText"><div class="eyebrow">${icon('star')} ÖNE ÇIKAN HİKÂYE</div><h1>${rows[i][0]}</h1><div class="sub">${rows[i][1]}</div><div class="meta">${badge(i)} ${cat(i)} · ${icon('clock')} ${mins(i)} dk · ${counts[mode]}</div><button class="primary" onclick="readStory(${i})">Okumaya başla ${icon('arrow')}</button></div><div class="dots">${featured.map((v,j)=>`<button aria-label="${rows[v][0]}" class="${n===j?'active':''}" onclick="banner(${j});cards()"></button>`).join('')}</div>`}
@@ -1929,8 +1987,8 @@ function balancedQuestion(){
 function balancedAnswer(i){
  const row=equalQuiz[balancedLevel][balancedIndex];if(i===row[2])balancedScore++;
  document.querySelectorAll('#balancedChoices button').forEach((b,k)=>{b.disabled=true;if(k===row[2])b.classList.add('good');else if(k===i)b.classList.add('bad')});
- voyageLog('Alıştırma',levels[balancedLevel],i===row[2],['quiz',balancedLevel]);let last=balancedIndex===4;last?travelFinish(i===row[2],balancedScore===5?5:0):travelCheer(i===row[2]);
- document.querySelector('#balancedFeedback').innerHTML='<p class="feedback '+(i===row[2]?'good':'bad')+'">'+(i===row[2]?'Doğru!':'Yanlış. Doğru cevap: '+row[1].split('|')[row[2]])+'<br>'+row[3]+'</p><button class="primary" onclick="'+(last?'balancedResult()':'balancedIndex++;balancedQuestion()')+'">'+(last?'Sonucu gör':'Sonraki soru')+'</button>'
+ voyageLog('Alıştırma',levels[balancedLevel],i===row[2],['quiz',balancedLevel]);let last=balancedIndex===4;travelCheer(i===row[2]);
+ document.querySelector('#balancedFeedback').innerHTML='<p class="feedback '+(i===row[2]?'good':'bad')+'">'+(i===row[2]?'Doğru!':'Yanlış. Doğru cevap: '+row[1].split('|')[row[2]])+'<br>'+row[3]+'</p><button class="primary" onclick="'+(last?'quizOral(false)':'balancedIndex++;balancedQuestion()')+'">'+(last?'Telaffuza geç':'Sonraki soru')+'</button>'
 }
 function balancedResult(){
  const score=balancedScore;
@@ -1966,11 +2024,11 @@ function littleAnswer(pick,answer){
  const item=littleSets[(littleAt+littleLevel*2)%littleSets.length]
  const controls=document.createElement('div')
  controls.className='littleSpeak'
- controls.innerHTML='<button class="speakStart">🎤 Birlikte söyle</button><button class="speakNext">'+(littleAt===5?'Bitir':'Sıradaki')+' →</button>'
+ controls.innerHTML='<button class="speakNext">'+(littleAt===5?'🎤 Birlikte söyle':'Sıradaki')+' →</button>'
  f.after(controls)
  const next=()=>{if(!controls.isConnected)return;stop();clearTravel();littleAt++;if(littleAt>=6){app.innerHTML='<section class="littleGame"><span class="littleEmoji">🎉</span><h1>Harika bir keşif!</h1><p>Bugün '+littleScore+' yıldız topladın. Yeniden oyna veya başka bir maceraya katıl!</p><button class="primary littleHear" onclick="littleAt=0;littleScore=0;littleQuestion()">🔁 Yeniden oyna</button><button class="outline littleHear" onclick="littleHome()">🧸 Macera seç</button></section>';travelFinish(true,littleScore===6?6:0) }else littleQuestion()}
- controls.firstChild.onclick=()=>openRepeat(null,null,{item,next})
- controls.lastChild.onclick=next
+
+ controls.lastChild.onclick=()=>littleAt===5?oralFinal([0,1,2].map(j=>littleSets[(littleLevel*2+j)%6]),next,'kid'):next()
 }
 const grammarQuiz=[[["She ___ a doctor.", "am|is|are", 1, "She ile be fiilinin is biçimi kullanılır."], ["I ___ coffee every morning.", "drink|drinks|drinking", 0, "I öznesinde geniş zamanda fiilin yalın biçimi kullanılır."], ["___ they live here?", "Does|Do|Are", 1, "They ile geniş zaman sorusu do ile kurulur."], ["He ___ like milk.", "don’t|doesn’t|isn’t", 1, "He ile geniş zamanda doesn’t kullanılır."], ["There ___ two books on the table.", "is|are|am", 1, "İki kitap çoğul olduğu için there are kullanılır."]], [["Yesterday we ___ to the museum.", "go|went|going", 1, "Yesterday geçmiş zamana işaret eder. Go fiilinin ikinci hâli went olur."], ["Look at those clouds! It ___ rain.", "is going to|was|has", 0, "Görülen bir işarete dayalı tahminde going to kullanılabilir."], ["This bag is ___ than mine.", "heavy|heavier|heaviest", 1, "İki şey karşılaştırılırken heavier kullanılır."], ["She ___ her homework last night.", "did|does|has done", 0, "Last night bitmiş geçmiş zamanı gösterir."], ["I have lived here ___ 2020.", "for|since|during", 1, "Başlangıç noktası olan 2020 ile since kullanılır."]], [["I ___ that film three times.", "have seen|saw yesterday|am seeing", 0, "Deneyim ve sayı belirtilirken present perfect kullanılabilir."], ["If it rains, we ___ at home.", "stay|will stay|stayed", 1, "Birinci koşulda if bölümünde geniş zaman, sonuçta will kullanılır."], ["If I had more time, I ___ French.", "learn|would learn|will learn", 1, "İkinci koşulda hayali durum için would ve fiilin yalın hâli kullanılır."], ["She has worked here ___ five years.", "since|for|from", 1, "Süre belirten five years ile for kullanılır."], ["The letter ___ yesterday.", "sent|was sent|is sending", 1, "Geçmişte yapılan eylem edilgen biçimde was sent olur."]], [["By the time I arrived, they ___.", "have left|had left|leave", 1, "Daha önce biten geçmiş eylem past perfect ile anlatılır."], ["If I had known, I ___ you.", "would call|would have called|will call", 1, "Üçüncü koşulda sonuç would have ve üçüncü hâl ile kurulur."], ["The report ___ by Friday.", "will be completed|will completing|completes", 0, "Gelecek zaman edilgeni will be ve üçüncü hâlden oluşur."], ["She asked me where I ___.", "live|lived|living", 1, "Geçmişte aktarılan soruda zaman genellikle geçmişe kayar."], ["The book, ___ was published in 2020, won an award.", "who|which|whose", 1, "Ek bilgi veren ilgi cümlesinde nesne için which kullanılır."]], [["Rarely ___ such a convincing argument.", "I have heard|have I heard|I heard have", 1, "Rarely cümle başında vurgulandığında yardımcı fiil öne gelir."], ["Not only ___ late, but he also forgot the report.", "he arrived|did he arrive|arrived he", 1, "Not only cümle başındayken devrik soru sırası kullanılır."], ["The proposal is believed ___ effective.", "to be|being|that be", 0, "Be believed to be yapısı görüşü edilgen biçimde aktarır."], ["___ the difficulties, the team completed the project.", "Although|Despite|Because", 1, "Despite ardından isim veya isim grubu gelir."], ["I would rather you ___ me earlier.", "tell|told|will tell", 1, "Would rather sonrası başka bir kişiye dair tercihte geçmiş biçim kullanılır."]], [["If she had accepted the offer, she ___ in London now.", "would live|would have lived|will live", 0, "Geçmiş koşulun bugünkü sonucunu karma koşul anlatır."], ["Had I known about the delay, I ___ earlier.", "would leave|would have left|leave", 1, "Had ile devrik üçüncü koşulda sonuç would have ile kurulur."], ["He ___ the message; his phone was switched off.", "cannot have received|must receive|will receive", 0, "Cannot have geçmişte bir olayın gerçekleşmiş olmasını güçlü biçimde reddeder."], ["What she values most ___ honesty.", "is|are|being", 0, "What ile başlayan özne burada tekil bir bütün olarak is alır."], ["Much as I ___ the proposal, I cannot support it.", "admire|admired to|am admire", 0, "Much as yapısı rağmen anlamında zıtlık kurar."]]];
 let grammarLevel=0,grammarIndex=0,grammarScore=0;
@@ -1978,7 +2036,7 @@ let grammarLevel=0,grammarIndex=0,grammarScore=0;
 function grammarHome(){stop();app.innerHTML='<div class="row heading"><div><div class="eyebrow">HİKÂYE KÜTÜPHANESİ</div><h1>Gramer Çalışmaları</h1><p>Seviyeni seç ve beş soruyla öğrendiklerini pekiştir.</p></div><button class="outline" onclick="go(0)">← Kütüphane</button></div><div class="grid">'+levels.map((v,i)=>'<article class="box" style="padding:20px;border-color:'+colors[i]+'"><span class="eyebrow">'+v+' · 5 SORU</span><h2>'+v+' Gramer</h2><p>'+lessonNotes[i][1]+'</p><button class="primary" onclick="grammarStart('+i+')">Çalışmaya başla</button></article>').join('')+'</div>';scrollTo(0,0)}
 function grammarStart(l){if(!state.levelNotes?.[l])return beforeLesson(l,'Beş soruda bu seviyenin gramer konularını pekiştir.',()=>grammarStart(l));grammarLevel=l;grammarIndex=grammarScore=0;grammarQuestion()}
 function grammarQuestion(){stop();let q=grammarQuiz[grammarLevel][grammarIndex];app.innerHTML='<div class="row heading"><button class="outline" onclick="grammarHome()">← Seviyeler</button><span class="badge">'+levels[grammarLevel]+' · '+(grammarIndex+1)+' / 5</span></div><div class="progress"><i style="width:'+(grammarIndex*20)+'%"></i></div><section class="box reader" style="padding:25px"><div class="eyebrow">GRAMER · '+levels[grammarLevel]+'</div><h2 lang="en">'+q[0]+'</h2><div id="grammarChoices">'+q[1].split('|').map((v,i)=>'<button class="answer" onclick="grammarAnswer('+i+')">'+String.fromCharCode(65+i)+'. '+v+'</button>').join('')+'</div><div id="grammarFeedback" aria-live="polite"></div></section>';scrollTo(0,0)}
-function grammarAnswer(i){let q=grammarQuiz[grammarLevel][grammarIndex],ok=i===q[2];if(ok)grammarScore++;document.querySelectorAll('#grammarChoices button').forEach((b,k)=>{b.disabled=true;if(k===q[2])b.classList.add('good');else if(k===i)b.classList.add('bad')});voyageLog('Gramer',levels[grammarLevel],ok,['quiz',grammarLevel]);let last=grammarIndex===4;last?travelFinish(ok,grammarScore===5?5:0):travelCheer(ok);document.querySelector('#grammarFeedback').innerHTML='<p class="feedback '+(ok?'good':'bad')+'">'+(ok?'Doğru!':'Yanlış. Doğru cevap: '+q[1].split('|')[q[2]])+'<br>'+q[3]+'</p><button class="primary" onclick="'+(last?'grammarResult()':'grammarIndex++;grammarQuestion()')+'">'+(last?'Sonucu gör':'Sonraki soru')+'</button>'}
+function grammarAnswer(i){let q=grammarQuiz[grammarLevel][grammarIndex],ok=i===q[2];if(ok)grammarScore++;document.querySelectorAll('#grammarChoices button').forEach((b,k)=>{b.disabled=true;if(k===q[2])b.classList.add('good');else if(k===i)b.classList.add('bad')});voyageLog('Gramer',levels[grammarLevel],ok,['quiz',grammarLevel]);let last=grammarIndex===4;travelCheer(ok);document.querySelector('#grammarFeedback').innerHTML='<p class="feedback '+(ok?'good':'bad')+'">'+(ok?'Doğru!':'Yanlış. Doğru cevap: '+q[1].split('|')[q[2]])+'<br>'+q[3]+'</p><button class="primary" onclick="'+(last?'quizOral(true)':'grammarIndex++;grammarQuestion()')+'">'+(last?'Telaffuza geç':'Sonraki soru')+'</button>'}
 function grammarResult(){app.innerHTML='<section class="box"><div class="eyebrow">'+levels[grammarLevel]+' · GRAMER</div><h1>Çalışma tamamlandı!</h1><p>'+grammarScore+' / 5 doğru cevap</p><button class="primary" onclick="grammarStart(grammarLevel)">Tekrar çöz</button> <button class="outline" onclick="grammarHome()">Diğer seviyeler</button> <button class="outline" onclick="go(0)">Kütüphaneye dön</button></section>'}
 function home(){app.innerHTML=`${switcher('home')}<section class="hero"></section><div class="row heading"><h2>Hikâye Kitaplığı <span class="count" id="total"></span></h2><button class="primary" onclick="grammarHome()">✦ Gramer Çalışmaları · A1–C2</button></div><div class="filters"><div class="levelOptions" role="group" aria-label="Dil seviyesi">${['Tümü',...levels].map((x,j)=>`<button aria-pressed="${level===j-1}" style="--c:${colors[j-1]||'#b5a1ff'}" class="${level===j-1?'selected':''}" onclick="level=${j-1};home()">${x}</button>`).join('')}</div><button class="placeStart" onclick="testStart()">${icon('test')} Seviyemi Bul · 20 soru${state.placementResult?' · '+levels[state.placementResult.level]:''}</button><label class="search">${icon('search')}<input type="search" placeholder="Hikâye ara..." oninput="term=this.value;cards()"></label><select aria-label="Metin türü" onchange="category=this.value;cards()"><option value="">Tüm türler</option>${cats.map(x=>'<option>'+x+'</option>').join('')}</select><button title="Kaydedilenler" aria-label="Kaydedilenler" aria-pressed="${savedOnly}" style="--c:var(--v)" class="${savedOnly?'selected':''}" onclick="savedOnly=!savedOnly;home()">${icon('save','currentColor',savedOnly)}</button></div><div class="grid" id="list"></div>`;document.querySelector('input').value=term;document.querySelector('select').value=category;banner(hero);cards()}
 function toggle(i){state.saved=state.saved.includes(i)?state.saved.filter(x=>x!==i):[...state.saved,i];save();i>=60?medCards():cards()}
@@ -2097,12 +2155,12 @@ function writeTask(n){const tier=Math.floor(n/6);if(!state.levelNotes?.[tier])re
  let ok=!reveal&&answers.split('/').some(a=>norm(a)===value);
  input.disabled=true;input.className=ok?'good':'bad';input.style.borderColor=ok?'#38b68b':'#ed6475';
  form.querySelector('.row').remove();const group=i=>Array.from({length:6},(_,k)=>state.written[i*6+k]===true).every(Boolean);
- const wasFull=group(l);state.written[n]=ok;
- if(!reveal)voyageLog('Yazma',levels[l],ok,['write',n]);if(!reveal)travelFinish(ok,!wasFull&&group(l)?6:0);
- else if(n%6===5&&Array.from({length:6},(_,k)=>state.written[l*6+k]).every(v=>v!==undefined))travelCheer(true,0,'Çalışmayı bitirdin! Şimdi örnek cevabı kendi cümlenle yazmayı dene.',true,null);
- let key='written'+n;if(ok)state.earned[key]=true;
+ const wasFull=group(l);
+ if(!reveal)voyageLog('Yazma',levels[l],ok,['write',n]);if(!reveal)travelCheer(ok);
+
+ form.dataset.correct=String(ok);
  if(!state.dates.includes(date()))state.dates.push(date());save();
- ea('writeReply').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'Doğru':reveal?'Doğru cevap':'Yanlış. Doğru cevap'} · <b lang="en">${answers.split('/')[0]}</b><br>${why}</div><p>${rows[i][j+1]}</p>${sayLink(i,n%2)}<div class="row"><button class="outline" onclick="writeTask(${n})">Tekrar çöz</button><button class="primary" onclick="startPairs('write',${n})">Kelime Eşleştirme ${icon('arrow')}</button></div>`;
+ ea('writeReply').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'Doğru':reveal?'Doğru cevap':'Yanlış. Doğru cevap'} · <b lang="en">${answers.split('/')[0]}</b><br>${why}</div><p>${rows[i][j+1]}</p><div class="row"><button class="outline" onclick="writeTask(${n})">Tekrar çöz</button><button class="primary" onclick="startPairs('write',${n},${ok})">Kelime Eşleştirme ${icon('arrow')}</button></div>`;
  ea('writeReply').scrollIntoView({block:'nearest'})
  }
  form.onsubmit=e=>{e.preventDefault();grade(false)};ea('revealWritten').onclick=()=>grade(true)
@@ -2113,13 +2171,13 @@ function pickMode(m,place){
 if(m===mode)return;
 if(place==='story')historyParts[mode]={ans,html:document.querySelector('#parts').innerHTML};
 mode=state.mode=m;save();
-if(place==='story'){readStory(current,-1,true);if(historyParts[m]){ans=historyParts[m].ans;document.querySelector('#parts').innerHTML=historyParts[m].html;document.querySelector('#parts section:last-of-type')?.scrollIntoView({block:'nearest'})}}
+if(place==='story'){readStory(current,-1,true);if(historyParts[m]?.html.includes('data-oral')){ans=historyParts[m].ans;return startPairs('story',current)}if(historyParts[m]){ans=historyParts[m].ans;document.querySelector('#parts').innerHTML=historyParts[m].html;document.querySelector('#parts section:last-of-type')?.scrollIntoView({block:'nearest'})}}
 else if(place==='home')page>=4?medicine():home();else if(place==='progress')progress();else mistakes()}
 function returnToList(){go(page);if(!page||page>=4)scrollTo(0,libraryY)}
 function doneIn(m){return rows.map((_,i)=>i).filter(i=>fieldOf(i)===medContext&&state.done.includes(completed(i)))}
 function inMode(k,m=mode){return fieldOf(+k.split('-')[0])===medContext&&(k.endsWith('-r')?1:0)===m}
-function mistakes(){let keys=errors().filter(k=>inMode(k));app.innerHTML='<h2>Yanlışlarım</h2>'+ (ears.some((a,i)=>state.extra['ear'+i]&&!stats('ear'+i).ok)?'<button class="outline" onclick="go(6);earWrong()">Sesle Erişim yanlışlarını çalış</button>':'')+domains()+specialStats(true)+switcher('errors')+(keys.length?keys.map(k=>{let [i,j]=k.split('-').map(Number);return `<div class="box row"><div>${badge(i)} ${rows[i][0]}<h3 lang="en">${mode?reading[i*2+j][0]:masked(i,j)}</h3></div><button class="outline" onclick="readStory(${i},${j})">Tekrar çöz ${icon('repeat')}</button></div>`}).join(''):empty('Bu kategoride tekrar etmen gereken soru yok.'))}
-function readStory(i,j=-1,restore=false){if(!restore&&!state.levelNotes?.[lv(i)])return beforeLesson(lv(i),'“'+rows[i][0]+'” metnini oku. '+(mode?'İki sorunun cevabını metinde ara.':'İki paragraftaki eksik kelimeleri bul.'),()=>readStory(i,j));medContext=fieldOf(i);if(document.querySelector("#list"))libraryY=scrollY;if(!restore)historyParts={};stop();review=j>=0;current=i;ans={};app.innerHTML=`<div class="reader"><div class="row"><button onclick="returnToList()">${icon('back')} Geri</button><div class="tools"><button class="outline" onclick="listen()">${icon('sound')} Dinle</button><button onclick="stop()">Durdur</button></div></div><h1>${rows[i][0]} ${badge(i)}</h1>${i>=60?'<p class="eyebrow">' + (i>=72?'YAZILIM':'TIP')+' · '+medName(i)+'</p>':''}<div class="sub">${rows[i][1]}</div>${review?'<h3>'+modes[mode]+'</h3>':switcher('story')}<p class="muted">${i<60?'Cevabından sonra çeviriyi gör ve Telaffuz ile sesli tekrar yap.'+(review?'':' Sonunda 6 kelime eşleştir.'):'Türkçe metin ve açıklama, seçimini yaptıktan sonra görünür.'}</p><div id="parts"></div></div>`;part(review?j:0);scrollTo(0,0)}
+function mistakes(){if(medContext===1){app.innerHTML='<h2>Vaka takibi</h2>'+domains()+'<section id="clinic"><b>'+Object.keys(state.clinical||{}).length+' / 12 vaka tamamlandı</b><div class="ctabs">'+levels.map((x,l)=>'<button onclick="clinicList('+l+')">'+x+' · '+[2*l,2*l+1].filter(i=>state.clinical?.[i]).length+'/2</button>').join('')+'</div><button class="primary" onclick="go(4)">Vakalara git</button></section>';return}let keys=errors().filter(k=>inMode(k));app.innerHTML='<h2>Yanlışlarım</h2>'+ (ears.some((a,i)=>state.extra['ear'+i]&&!stats('ear'+i).ok)?'<button class="outline" onclick="go(6);earWrong()">Sesle Erişim yanlışlarını çalış</button>':'')+domains()+specialStats(true)+switcher('errors')+(keys.length?keys.map(k=>{let [i,j]=k.split('-').map(Number);return `<div class="box row"><div>${badge(i)} ${rows[i][0]}<h3 lang="en">${mode?reading[i*2+j][0]:masked(i,j)}</h3></div><button class="outline" onclick="readStory(${i},${j})">Tekrar çöz ${icon('repeat')}</button></div>`}).join(''):empty('Bu kategoride tekrar etmen gereken soru yok.'))}
+function readStory(i,j=-1,restore=false){if(i>=60&&i<72){go(4);return caseStart(i-60)}if(!restore&&!state.levelNotes?.[lv(i)])return beforeLesson(lv(i),'“'+rows[i][0]+'” metnini oku. '+(mode?'İki sorunun cevabını metinde ara.':'İki paragraftaki eksik kelimeleri bul.'),()=>readStory(i,j));medContext=fieldOf(i);if(document.querySelector("#list"))libraryY=scrollY;if(!restore)historyParts={};stop();review=j>=0;current=i;ans={};app.innerHTML=`<div class="reader"><div class="row"><button onclick="returnToList()">${icon('back')} Geri</button><div class="tools"><button class="outline" onclick="listen()">${icon('sound')} Dinle</button><button onclick="stop()">Durdur</button></div></div><h1>${rows[i][0]} ${badge(i)}</h1>${i>=60?'<p class="eyebrow">' + (i>=72?'YAZILIM':'TIP')+' · '+medName(i)+'</p>':''}<div class="sub">${rows[i][1]}</div>${review?'<h3>'+modes[mode]+'</h3>':switcher('story')}<p class="muted">${i<60?'Cevabından sonra çeviriyi gör ve Telaffuz ile sesli tekrar yap.'+(review?'':' Sonunda 6 kelime eşleştir.'):'Türkçe metin ve açıklama, seçimini yaptıktan sonra görünür.'}</p><div id="parts"></div></div>`;part(review?j:0);scrollTo(0,0)}
 function exercise(i,j){let a=rows[i],opts=a[4+3*j],p=a[2+3*j],pieces=p.split(new RegExp('\\b'+opts[0]+'\\b'));return {opts,p,left:pieces.shift(),right:pieces.join(opts[0])}}
 function masked(i,j){let {left,right}=exercise(i,j);return left+' _____ '+right}
 function listen(){sound([0,1].filter(j=>document.querySelector('#q'+j)).map(j=>!mode&&ans[j]===undefined?masked(current,j).replace('_____',' ... blank ... '):rows[current][2+3*j]).join(' '))}
@@ -2131,7 +2189,7 @@ let [query,answers,reason]=reading[2*i+j];if(mode)opts=answers;let phrase=mode?t
 document.querySelector('#q'+j).innerHTML=`<div class="eyebrow">${mode?'READING':'FILL IN THE BLANK'} · ${j+1} / 2</div>
 <div class="${done?'parallel':'prompt'}"><div lang="en"><p>${phrase}</p></div>${done?'<div><p>'+rows[i][3+j*3]+'</p></div>':''}</div>
 ${mode?'<h3 class="query" lang="en">'+query+'</h3>':''}<div class="choices ${i>=60?"medopts":""}" lang="en">${opts.map((_,m)=>{let k=(m+i*2+j+1+mode)%opts.length;return `<button class="answer ${done?k===0?'good':k===v?'bad':'':''}" ${done?'disabled':''} onclick="answer(${j},${k})">${'ABCDE'[m]}. ${opts[k]} ${done&&(k===0||k===v)?icon(k?'close':'check'):''}</button>`}).join('')}</div>
-${done?`<div role="status" class="feedback ${v?'bad':'good'}"><b>${v?'Yanlış. Doğru cevap':'Doğru cevap'} · ${opts[0]}</b><br>${mode?reason:why[2*i+j]}</div>${i>=72?termBtn(i,j):''}${i<60?sayLink(i,j):''}<button class="primary next" onclick="advance(${j},this)">${review?'Yanlışlarıma dön':j?(i<60?'Kelime Eşleştirme':'Sonucu gör'):'Devam et'} ${icon('arrow')}</button>`:''}`}
+${done?`<div role="status" class="feedback ${v?'bad':'good'}"><b>${v?'Yanlış. Doğru cevap':'Doğru cevap'} · ${opts[0]}</b><br>${mode?reason:why[2*i+j]}</div>${i>=72?termBtn(i,j):''}<button class="primary next" onclick="advance(${j},this)">${review?'Yanlışlarıma dön':j?(i<60?'Kelime Eşleştirme':'Sonucu gör'):'Devam et'} ${icon('arrow')}</button>`:''}`}
 function mascotStage(){let p=xp();return p>=1800?5:p>=1200?4:p>=750?3:p>=400?2:p>=180?1:0}function mascotEmoji(){return ['🐱','🐈','🐈‍⬛','🦁','🦁','🦁'][mascotStage()]}function mascotName(){return ['Meraklı Kedi','Gezgin Kedi','Cesur Kedi','Genç Aslan','Güçlü Aslan','TikLiona Aslanı'][mascotStage()]}
 // Each story has two words from each paragraph, in reading order.
 const storyPairs = [
@@ -2216,7 +2274,7 @@ function pairSet(kind,n){
   const pool=levelVocabulary[l].filter(([w,t])=>!local.some(([word,tr])=>word===w||tr===t));
   return {l,pairs:local.concat(shufflePlacement(pool).slice(0,local.length?2:6))};
 }
-function startPairs(kind,n){
+function startPairs(kind,n,correct=false){
   stop();
   const {l,pairs}=pairSet(kind,n);
   const story=kind==='story', standalone=kind==='level';
@@ -2228,7 +2286,7 @@ function startPairs(kind,n){
   if(right.every((k,i)=>k===left[i]))right.push(right.shift());
   const tile=(id,side)=>`<button type="button" lang="${side?'tr':'en'}" data-side="${side}" data-key="${id}" aria-pressed="false" onclick="pairPick(this)">${pairs[id][side]}</button>`;
   const source=standalone?'Seviye tekrarı':story?'Hikâyeden 4 kelime':'Paragraftan 2 kelime';
-  ea('parts').innerHTML=`<section class="box pairBox" data-kind="${kind}" data-n="${n}" data-misses="0" style="--tone:${colors[l]}">
+  ea('parts').innerHTML=`<section class="box pairBox" data-correct="${correct}" data-kind="${kind}" data-n="${n}" data-misses="0" style="--tone:${colors[l]}">
     <div class="pairHead"><span>${levels[l]} · ${source}${standalone?'':' + 2 seviye kelimesi'}</span><b>0 / ${pairs.length}</b></div>
     <h2 tabindex="-1">Kelime Eşleştirme</h2>
     <p>İngilizce kelimeyi ve Türkçe karşılığını seç.</p>
@@ -2275,23 +2333,26 @@ function pairPick(tile){
   const next=board.querySelector('button:enabled');
   if(next){next.focus({preventScroll:true});return}
   const {kind,n,misses}=box.dataset;
-  if(kind==='story')completeReading();
-  if(kind==='level'){
-    state.matchLevels??={};state.matchLevels[n]=true;
-    if(!state.dates.includes(date()))state.dates.push(date());
-    save();
-  }
+
+
+
+
+
+
   status.textContent=Number(misses)?`Tüm çiftleri buldun! Yanlış deneme sayısı · ${misses}`:'Tüm çiftleri ilk denemede buldun!';
   const actions=box.querySelector('.pairActions');
-  let action='pairLessons()',label='Seviyelere dön';
-  if(kind==='story'){action='readingResult()';label='Sonucu gör'}
-  if(kind==='write'){
-    const last=n%6===5;
-    action=last?`writtenHome(${Math.floor(n/6)})`:`writeTask(${Number(n)+1})`;
-    label=last?'Seviyeye dön':'Sonraki soru';
-  }
-  actions.innerHTML=`<button class="outline" onclick="startPairs('${kind}',${n})">Tekrar çalış</button>
-    <button class="primary" onclick="${action}">${label} ${icon('arrow')}</button>`;
+  const finish=()=>{
+    if(kind==='story'){completeReading();readingResult();travelFinish(true,!Number(misses)&&ans[0]===0&&ans[1]===0?2:0);return}
+    if(kind==='level'){state.matchLevels??={};state.matchLevels[n]=true;save();pairLessons();travelFinish(true,Number(misses)?0:6);return}
+    const ok=box.dataset.correct==='true';state.written[n]=ok;if(ok)state.earned['written'+n]=true;save();
+    if(n%6===5)writtenHome(Math.floor(n/6));else writeTask(Number(n)+1);travelFinish(true,ok&&!Number(misses)?1:0)
+  };
+  const spoken=Array.from(board.querySelectorAll('[data-side="0"]')).sort((a,b)=>a.dataset.key-b.dataset.key).map(b=>b.textContent);
+  if(kind==='story')spoken.splice(0,2,repeatText(+n,0),repeatText(+n,1));
+  if(kind==='write')spoken[2]=repeatText(Math.floor(n/6)*10+Math.floor(n%6/2),n%2);
+
+  actions.innerHTML=`<button class="outline" onclick="startPairs('${kind}',${n},${box.dataset.correct==='true'})">Tekrar çalış</button>
+    <button class="primary">Telaffuza geç · 3 tekrar →</button>`;actions.lastElementChild.onclick=()=>oralFinal(spoken,finish);actions.lastElementChild.dataset.oral='yes';
   actions.querySelector('.primary').focus({preventScroll:true});
   actions.scrollIntoView({block:'nearest'});
 }
@@ -2312,8 +2373,8 @@ function advance(j,b){if(review)return go(2);b.remove();if(!j)return part(1);if(
 function readingResult(){let s=document.createElement('div');s.className='box';s.innerHTML=`<h2>${current>=72?"Yazılım metni":current>=60?"Tıp metni":"Hikâye"} tamamlandı · ${Object.values(ans).filter(k=>!k).length}/2 doğru</h2>${current<60?'<p class="good feedback">✓ 6 kelime eşleştirildi</p>':''}<p>Önerilen seviye · ${levels[recommend()]}</p><div class="tools"><button class="outline" onclick="returnToList()">Geri dön</button><button class="primary" onclick="pickMode(1-mode,'story')">${modes[1-mode]}</button><button class="outline" onclick="current>=60?medNext():readStory((current+1)%60)">Sonraki metin ${icon('arrow')}</button></div>`;document.querySelector('#parts').replaceChildren(s);scrollTo(0,0)}
 function results(n){let a=Object.keys(state.answers).filter(k=>inMode(k)&&lv(+k.split('-')[0])===n);return [a.length,a.filter(k=>state.answers[k]).length]}
 function recommend(){let n=state.base;for(let l=5;l>=0;l--){let [a,b]=results(l);if(a>=(medContext?4:6)&&l>=n)return Math.max(0,Math.min(5,l+(b/a>=.8?1:b/a<.5?-1:0)))}return n}
-function choose(n){if(medContext){medLevel=n;medTerm=medType='';medSaved=false;activeList=medContext;go(medContext+3);return}level=n;term=category='';savedOnly=false;go(0)}
-function progress(){app.innerHTML=`<section id="progressPage"><div class="progressTop"><h2>İlerlemem</h2><div class="quickLinks"><button class="outline" onclick="go(7)">Lise · ${liseCompleted()}/24 test tamamlandı</button><button class="outline" onclick="go(6)">${icon('sound')} Sesle Erişim · ${earCount()}</button></div></div><div class="progressFilters">${domains()}${switcher("progress")}</div>${specialStats()}<div class="box progressOverview"><div class="row"><h2>${mascotEmoji()} ${mascotName()} · ${xp()} XP · ${streak()} gün seri</h2><button class="outline" onclick="testStart()">Seviyemi Bul</button></div><p>${doneIn(mode).length}/${medContext?12:60} metin tamamlandı · ${state.words.length} kelime kaydedildi · ${errors().filter(k=>inMode(k)).length} soru tekrarlanacak</p><details><summary>Seviye önerisi nasıl hesaplanıyor?</summary><p class="muted">XP ve günlük seri tüm kategorilerde ortaktır. Her farklı soruda ilk doğru yanıt 10 XP kazandırır. Her gün bir okuma sorusu yanıtlayarak serini koru. Öneri, test sonucuna ve en az ${medContext?4:6} soru çözdüğün seviyelerdeki başarına dayanır.</p></details><button class="primary" onclick="choose(recommend())">Önerilen seviye · ${levels[recommend()]} ${icon('arrow')}</button><p class="muted">${persistent?'İlerlemen bu tarayıcıda saklanır.':'Tarayıcı depolamaya izin vermiyor. İlerleme yalnızca bu oturumda geçerli.'}</p></div><div class="progressLevels">`+levels.map((l,n)=>{let [a,b]=results(n),d=doneIn(mode).filter(i=>lv(i)===n).length;return `<div class="box"><div class="row"><b class="levelLabel">${l}<span class="goHint"> ›</span></b> <span>${d}/${medContext?2:10} metin · ${b}/${a} doğru</span><button aria-label="${l} metinlerine git" onclick="choose(${n})">Metinlere git ${icon('arrow')}</button></div><div class="progress"><i style="width:${d*(medContext?50:10)}%;background:#4269aa"></i></div></div>`}).join('')+'</div></section>'}
+function choose(n){if(medContext===1)return clinicList(n);if(medContext){medLevel=n;medTerm=medType='';medSaved=false;activeList=medContext;go(medContext+3);return}level=n;term=category='';savedOnly=false;go(0)}
+function progress(){if(medContext===1){app.innerHTML='<h2>Vaka takibi</h2>'+domains()+'<section id="clinic"><b>'+Object.keys(state.clinical||{}).length+' / 12 vaka tamamlandı</b><div class="ctabs">'+levels.map((x,l)=>'<button onclick="clinicList('+l+')">'+x+' · '+[2*l,2*l+1].filter(i=>state.clinical?.[i]).length+'/2</button>').join('')+'</div><button class="primary" onclick="go(4)">Vakalara git</button></section>';return}app.innerHTML=`<section id="progressPage"><div class="progressTop"><h2>İlerlemem</h2><div class="quickLinks"><button class="outline" onclick="go(7)">Lise · ${liseCompleted()}/24 test tamamlandı</button><button class="outline" onclick="go(6)">${icon('sound')} Sesle Erişim · ${earCount()}</button></div></div><div class="progressFilters">${domains()}${switcher("progress")}</div>${specialStats()}<div class="box progressOverview"><div class="row"><h2>${mascotEmoji()} ${mascotName()} · ${xp()} XP · ${streak()} gün seri</h2><button class="outline" onclick="testStart()">Seviyemi Bul</button></div><p>${doneIn(mode).length}/${medContext?12:60} metin tamamlandı · ${state.words.length} kelime kaydedildi · ${errors().filter(k=>inMode(k)).length} soru tekrarlanacak</p><details><summary>Seviye önerisi nasıl hesaplanıyor?</summary><p class="muted">XP ve günlük seri tüm kategorilerde ortaktır. Her farklı soruda ilk doğru yanıt 10 XP kazandırır. Her gün bir okuma sorusu yanıtlayarak serini koru. Öneri, test sonucuna ve en az ${medContext?4:6} soru çözdüğün seviyelerdeki başarına dayanır.</p></details><button class="primary" onclick="choose(recommend())">Önerilen seviye · ${levels[recommend()]} ${icon('arrow')}</button><p class="muted">${persistent?'İlerlemen bu tarayıcıda saklanır.':'Tarayıcı depolamaya izin vermiyor. İlerleme yalnızca bu oturumda geçerli.'}</p></div><div class="progressLevels">`+levels.map((l,n)=>{let [a,b]=results(n),d=doneIn(mode).filter(i=>lv(i)===n).length;return `<div class="box"><div class="row"><b class="levelLabel">${l}<span class="goHint"> ›</span></b> <span>${d}/${medContext?2:10} metin · ${b}/${a} doğru</span><button aria-label="${l} metinlerine git" onclick="choose(${n})">Metinlere git ${icon('arrow')}</button></div><div class="progress"><i style="width:${d*(medContext?50:10)}%;background:#4269aa"></i></div></div>`}).join('')+'</div></section>'}
 const test=[
 'She ___ a teacher.|is|are|am|She ile is kullanılır.',
 'We ___ lunch at noon every day.|have|has|having|Geniş zamanda we ile fiil yalın kalır.',
@@ -2409,6 +2470,9 @@ function mixStart(l){
 function mixPage(){
  stop();const n=mix.results.length,l=mix.l;
  if(n===6){
+ if(!mix.oral)return oralFinal([0,2,4].map(k=>repeatText(mix.questions[k].i,mix.questions[k].j)),()=>{
+ mix.oral=true;state.mixResult={level:l,results:mix.results.slice()};state.mixRewards||={};if(!state.mixRewards[l]){state.xpPoints=xp()+10*(l+1);state.mixRewards[l]=true}save();mixPage();travelFinish(true,mix.results.every(Boolean)?6:0)
+ });
  const score=mix.results.filter(Boolean).length;
  app.innerHTML=`<section class="reader box"><div class="eyebrow">${levels[l]} · KARMA SINAV</div><h1>${score} / 6 doğru</h1>${mixKinds.map((type,k)=>'<p>'+type+' · '+mix.results.slice(k*2,k*2+2).filter(Boolean).length+'/2</p>').join('')}<button class="primary" onclick="mixStart(${l})">Yeni karma sınav</button> <button class="outline" onclick="choose(${l});app.querySelector('.filters').scrollIntoView()">${levels[l]} kitaplığı</button></section>`;scrollTo(0,0);if(firstLessonInProgress){firstLessonInProgress=false;state.firstLessonAccountPromptSeen=true;save();showAccount()}return
  }
@@ -2418,10 +2482,10 @@ function mixPage(){
  function mark(ok){
  if(locked)return;locked=true;mix.results.push(ok);stop();
  const last=n===5;
- if(last){state.mixResult={level:l,results:mix.results.slice()};state.mixRewards||={};if(!state.mixRewards[l]){state.xpPoints=xp()+10*(l+1);state.mixRewards[l]=true}}
+
  voyageLog('Karma sınav',levels[l]+' '+mixKinds[kind],ok,['mix',l]);
- last?travelFinish(ok,mix.results.every(Boolean)?6:0):travelCheer(ok);
- reply.innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Doğru':'Doğru cevap'} · <span lang="en">${opts?opts[0]:accepted.split('/')[0]}</span></b><p>${reason}</p></div><details><summary>Türkçe metin</summary><p>${tr}</p></details><button class="primary next" onclick="mixPage()">${last?'Sonucu gör':'Sonraki soru →'}</button>`;
+ travelCheer(ok);
+ reply.innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Doğru':'Doğru cevap'} · <span lang="en">${opts?opts[0]:accepted.split('/')[0]}</span></b><p>${reason}</p></div><details><summary>Türkçe metin</summary><p>${tr}</p></details><button class="primary next" onclick="mixPage()">${last?'Telaffuza geç':'Sonraki soru →'}</button>`;
  reply.scrollIntoView({block:'nearest'})
  }
  if(opts){
@@ -2517,7 +2581,7 @@ function categoryFeature(label,title,detail,action,cta='Başla'){return '<sectio
 function fieldFeatured(dev){let wanted=medLevel>=0?medLevel:Math.max(0,Math.min(5,Number(state.base)||0));let start=(dev?72:60)+wanted*2;let i=[start,start+1].find(n=>!state.done.includes(completed(n)))??start;return categoryFeature((dev?'YAZILIM':'TIP')+' · ÖNE ÇIKAN DERS',rows[i][0],levels[lv(i)]+' · '+rows[i][1], 'readStory('+i+')','Okumaya başla')}
 function schoolFeatured(){let i=liseContent.findIndex(r=>r[0]===liseGrade&&!state.liseProgress?.[liseKey(r)]?.completed);if(i<0)i=liseContent.findIndex(r=>r[0]===liseGrade);return categoryFeature('ÖNE ÇIKAN DERS · '+liseGrade+'. SINIF',liseContent[i][2],liseLevel(liseGrade)+' · 3 test sorusu + yazma','liseStart('+i+')','Başla')}
 function littleFeatured(){return categoryFeature('GÜNÜN KEŞFİ','🎈 Renkli Balonlar','Renkleri dinle ve bul!','littleLevel=0;littleAt=0;littleScore=0;littleQuestion()','Oyna')}
-function medicine(){
+function medicine(){if(medContext===1)return clinicList();
 const dev=medContext===2;
 if(activeList!==medContext){activeList=medContext;medTerm=medType='';medLevel=-1;medSaved=false}
 app.innerHTML=fieldFeatured(dev)+`
@@ -2659,8 +2723,8 @@ const fieldStudyData={
 ['The apparent discrepancy may reflect confounding rather than a genuine treatment effect. What alternative explanation is raised?','confounding|a confirmed cure|a data-entry rule',0,'Confounding, ilişkiyi etkileyen başka değişkenlerin karıştırıcı etkisidir.']
 ]}
 };
-function fieldPracticeHome(field){stop();medContext=field;page=field===2?5:4;header();let title=field===2?'Yazılım İngilizcesi':'Tıp İngilizcesi';app.innerHTML=backBar(page,field===2?'Yazılım':'Tıp')+'<div class="box"><div class="eyebrow">A1–C2 · HER SEVİYEDE 5 SORU</div><h1>'+title+'</h1><p class="muted">Özgün mesleki İngilizce okuma, kelime ve anlam çalışmaları. Her seviyede eşit sayıda etkinlik.</p></div><div class="grid">'+levels.map((l,i)=>'<section class="box" style="padding:20px"><div class="eyebrow">'+l+' · 5 ÇALIŞMA</div><h2>'+l+' '+title+'</h2><p>Meslek alanına uygun İngilizce ifadeler ve açıklamalı sorular.</p><button class="primary" onclick="fieldPracticeStart('+field+','+i+')">Başla</button></section>').join('')+'</div>';scrollTo(0,0)}
-function fieldPracticeStart(field,level){if(!state.levelNotes?.[level])return beforeLesson(level,(field===2?'Yazılım':'Tıp')+' İngilizcesinde beş cümleyi uygun terimlerle tamamla.',()=>fieldPracticeStart(field,level));fieldPractice={field,level,at:0,score:0};fieldPracticeQuestion()}
+function fieldPracticeHome(field){if(field===1)return go(4);stop();medContext=field;page=field===2?5:4;header();let title=field===2?'Yazılım İngilizcesi':'Tıp İngilizcesi';app.innerHTML=backBar(page,field===2?'Yazılım':'Tıp')+'<div class="box"><div class="eyebrow">A1–C2 · HER SEVİYEDE 5 SORU</div><h1>'+title+'</h1><p class="muted">Özgün mesleki İngilizce okuma, kelime ve anlam çalışmaları. Her seviyede eşit sayıda etkinlik.</p></div><div class="grid">'+levels.map((l,i)=>'<section class="box" style="padding:20px"><div class="eyebrow">'+l+' · 5 ÇALIŞMA</div><h2>'+l+' '+title+'</h2><p>Meslek alanına uygun İngilizce ifadeler ve açıklamalı sorular.</p><button class="primary" onclick="fieldPracticeStart('+field+','+i+')">Başla</button></section>').join('')+'</div>';scrollTo(0,0)}
+function fieldPracticeStart(field,level){if(field===1)return clinicList(level);if(!state.levelNotes?.[level])return beforeLesson(level,(field===2?'Yazılım':'Tıp')+' İngilizcesinde beş cümleyi uygun terimlerle tamamla.',()=>fieldPracticeStart(field,level));fieldPractice={field,level,at:0,score:0};fieldPracticeQuestion()}
 let fieldPractice={field:1,level:0,at:0,score:0};
 function fieldPracticeQuestion(){let x=fieldStudyData[fieldPractice.level+1][fieldPractice.field===2?'items':'medical'][fieldPractice.at];let lv=fieldPractice.level;app.innerHTML=backBar(fieldPractice.field===2?5:4,fieldPractice.field===2?'Yazılım':'Tıp')+'<div class="row heading"><span class="badge" style="--c:'+colors[lv]+'">'+levels[lv]+' · '+(fieldPractice.at+1)+' / 5</span></div><div class="progress"><i style="width:'+fieldPractice.at*20+'%"></i></div><section class="box reader" style="padding:26px"><div class="eyebrow">'+(fieldPractice.field===2?'YAZILIM İNGİLİZCESİ':'TIP İNGİLİZCESİ')+'</div><h2 lang="en" style="margin:18px 0">'+x[0]+'</h2><div id="fieldChoices">'+x[1].split('|').map((v,i)=>'<button class="answer" onclick="fieldPracticeAnswer('+i+')">'+String.fromCharCode(65+i)+'. '+v+'</button>').join('')+'</div><div id="fieldFeedback"></div></section>';scrollTo(0,0)}
 function fieldPracticeAnswer(i){let q=fieldStudyData[fieldPractice.level+1][fieldPractice.field===2?'items':'medical'][fieldPractice.at];document.querySelectorAll('#fieldChoices button').forEach((b,k)=>{b.disabled=true;if(k===q[2])b.classList.add('good');else if(k===i)b.classList.add('bad')});voyageLog(fieldPractice.field===2?'Yazılım':'Tıp',levels[fieldPractice.level]+' mesleki dil',i===q[2],['field',fieldPractice.field,fieldPractice.level]);if(i===q[2])fieldPractice.score++;categoryAnswer(fieldPractice.field===2?'dev':'med',i===q[2],fieldPractice.at===4,fieldPractice.score===5?5:0);document.querySelector('#fieldFeedback').innerHTML='<p class="feedback '+(i===q[2]?'good':'bad')+'">'+(i===q[2]?'Doğru':'Yanlış · Doğru cevap: '+q[1].split('|')[q[2]])+'<br>'+q[3]+'</p><button class="primary" onclick="'+(fieldPractice.at<4?'fieldPractice.at++;fieldPracticeQuestion()':'fieldPracticeResult()')+'">'+(fieldPractice.at<4?'Sonraki çalışma':'Sonucu gör')+'</button>'}
@@ -3138,7 +3202,7 @@ function voyageReview(r){
  else if(type==='field')fieldPracticeStart(a,b);
  else if(type==='school'){go(7);liseStart(a)}
  else if(type==='ears'){page=6;medContext=0;header();openEar(a,true)}
- else if(type==='exam')archive();
+ else if(type==='exam')go(4);else if(type==='case'){go(4);caseStart(a)}
  else if(type==='mix')mixStart(a);else if(type==='place'){go(0);testStart()}
  else if(type==='child'){littleLevel=a;littleScore=littleAt=0;littleQuestion()}
  else go(a);scrollTo(0,0)
@@ -3287,7 +3351,7 @@ function rememberTour(){
 }
 const interests=[
  [0,'📚','İngilizce Kitaplığı','Hikâyeler ve seviye çalışmaları','#c3b0ff'],
- [4,'🩺','Tıp İngilizcesi','Klinik metinler ve YÖKDİL','#71e3d1'],
+ [4,'🩺','Tıp İngilizcesi','Hasta öyküsü, tanı ve tedavi','#71e3d1'],
  [5,'💻','Yazılım İngilizcesi','ECU ve Game Engine','#86c7ff'],
  [7,'🎓','Lise İngilizcesi','9, 10 ve 11. sınıf','#ffc77b'],
  [8,'🧸','Minik Kaşifler','0–7 yaş için oyunlar','#ffa7c4'],
@@ -3544,9 +3608,6 @@ new ResizeObserver(schedule).observe(root)
 new MutationObserver(schedule).observe(root,{childList:true,subtree:true})
 addEventListener('resize',schedule);addEventListener('scroll',locate,{passive:true});schedule()
 })()
-function sayLink(i,j){
- return '<button type="button" class="sayLink" onclick="openRepeat('+i+','+j+')"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg> Telaffuz</button>'
-}
 function repeatText(i,j){
  const text=rows[i][2+3*j].replace(/[“”"]/g,'')
  const candidates=text.split(/(?<=[.?!])\s+|[;:]\s+|,\s+/).map(t=>t.trim()).filter(t=>t.split(/\s+/).length>=3)
@@ -3573,6 +3634,7 @@ const openRepeat=(()=>{
  const ready=!!(window.isSecureContext&&(Recognizer||(navigator.mediaDevices?.getUserMedia&&(window.AudioContext||window.webkitAudioContext))))
  const anchor=document.createComment('guide feedback')
  travelNote.before(anchor)
+ let session=null
  let sample='',job=null,round=0,kid=null
  function status(str,ok){message.textContent=str;message.dataset.ok=String(ok)}
  function release(){
@@ -3599,6 +3661,7 @@ const openRepeat=(()=>{
   return {t,missed,score:Math.round(100*(1-dp[n][m]/Math.max(n,m,1)))}
  }
  function grade(result,alternatives=[]){
+  ea('sayContinue').disabled=false
   if(kid){
    const ok=[result,...alternatives].some(t=>littleMatch(sample,t))
    status(ok?'🌟 Aferin, çok güzel!':'💛 Bir daha dinleyelim!',ok)
@@ -3619,7 +3682,7 @@ const openRepeat=(()=>{
   mic.textContent='Tekrar dene'
   hint.textContent=ok?'Tüm kelimeler doğru sırada tanındı.':'Doğru ifade yukarıda. Dinleyip yeniden dene.'
   const turn=round
-  travelCheer(ok,0,ok?'Çok iyi! Kelimelerin hepsi eşleşti.':'Güzel deneme! Bir kez daha dinle.',false,ok,ok?undefined:()=>{if(round===turn&&dlg.open)replay()},[null,'med','dev'][fieldOf(current)])
+  travelCheer(ok,0,ok?'Çok iyi! Kelimelerin hepsi eşleşti.':'Güzel deneme! Bir kez daha dinle.',false,ok,ok?undefined:()=>{if(round===turn&&dlg.open)replay()},session?.area==='med'?'med':null)
  }
  const CTX=window.AudioContext||window.webkitAudioContext
  const localOK=!!(CTX&&navigator.mediaDevices?.getUserMedia&&window.isSecureContext)
@@ -3688,7 +3751,7 @@ const openRepeat=(()=>{
    release();grade(result.text.trim())
   }catch{
    if(job!==s)return
-   release();status('Sesin kaydedildi. Otomatik değerlendirme yüklenemedi.')
+   release();ea('sayContinue').disabled=false;status('Sesin kaydedildi. Otomatik değerlendirme yüklenemedi.')
    hint.textContent='Kendi sesini ve örneği karşılaştır. Bağlantın hazır olduğunda tekrar dene.'
    mic.textContent='Tekrar dene'
   }finally{clearTimeout(timeout)}
@@ -3762,23 +3825,24 @@ const openRepeat=(()=>{
  hear.onclick=()=>{reset();replay()}
  function close(){reset();forget();anchor.after(travelNote);target.textContent='';message.textContent='';kid=null;dlg.close()}
  ea('sayClose').onclick=close
- ea('sayContinue').onclick=()=>{const next=kid?.next;close();next?.()}
+ ea('sayContinue').onclick=()=>{if(ea('sayContinue').disabled)return;const next=session?.next;close();next?.()}
  dlg.oncancel=e=>{e.preventDefault();close()}
  window.addEventListener('pagehide',()=>{if(dlg.open)close()})
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&dlg.open){reset();status('Dinleme durdu.')}})
- return (i,j,child=null)=>{
+ return (i,j,child=null,step=null)=>{
+  session=step;ea('sayContinue').disabled=!!step
   reset();kid=child;dlg.classList.toggle('kids',!!kid)
-  sample=kid?kid.item.say:repeatText(i,j)
+  sample=kid?kid.item.say:step?.sample||repeatText(i,j)
   target.textContent=kid?kid.item.choices[kid.item.answer]+' '+sample:sample
   ea('sayTitle').textContent=kid?'Birlikte söyleyelim!':'Telaffuz çalışması'
   ea('sayIntro').textContent=kid?'Önce dinle, sonra sen söyle.':'Örneği dinle ve İngilizce tekrarla.'
-  ea('sayContinue').textContent=kid?(littleAt===5?'Bitir ⭐':'Sıradaki →'):'Derse dön →'
+  ea('sayTitle').textContent+=' · '+(step.at+1)+'/3';ea('sayContinue').textContent=step.at===2?'Dersi bitir ✓':'Sıradaki →'
   hear.textContent=kid?'🔊 Dinle':'▷ Dinle'
   mic.textContent=kid?'🎤 Söyle':'Konuş'
   hint.textContent=kid?'Bir büyüğünle mikrofon izni ver. Tarayıcı sesi tanıma hizmetine gönderebilir. Geçici kayıt kapatınca silinir.':privacy
-  status(ready?'Kelime eşleşmesi ölçülür. Aksan puanlanmaz.':'Bu tarayıcıda ses tanıma kullanılamıyor. Örneği dinleyebilir veya derse dönebilirsin.')
+  status(ready?'Devam etmek için sesli tekrar yap.':'Bu tarayıcıda ses tanıma kullanılamıyor. Mikrofon destekli bir tarayıcıda aç.')
   ea('sayCoach').append(travelNote);dlg.showModal()
-  if(kid){if(ready)status('İstersen tekrar dene, istersen geç.');if(window.speechSynthesis)replay()}
+  if(kid){if(ready)status('Dinle ve sen de söyle!');if(window.speechSynthesis)replay()}
  }
 })()
 </script><!-- PDF.js LICENSE
