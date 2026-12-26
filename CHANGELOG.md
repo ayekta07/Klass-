@@ -1,10 +1,14 @@
 # TikLiona sürüm geçmişi
 
-## 1.10.0
+## 1.11.0
 
 - Dersler, seviyeler ve kategoriler için paylaşılabilir sayfalar eklendi. Hikâyeleri ve çevirileri JavaScript olmadan okuyabilir, uygulamada doğru etkinliğe geçebilirsin.
 - Çalışma rehberleri, sık sorulan sorular, iletişim, gizlilik ve kullanım bilgileri eklendi.
 - Her yayında site haritası ve arama motorları için sayfa bilgileri oluşturulur. Ses ve arka plan dosyaları ana belgeden ayrıldı.
+
+## 1.10.0
+
+- Google ile giriş seçeneği eklendi.
 
 ## 1.7.0
 

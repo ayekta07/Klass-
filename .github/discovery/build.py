@@ -44,10 +44,15 @@ def extract(m):
 
 # Keep heavy audio, PDF code and landscape images out of the crawlable HTML.
 html = re.sub(r'data:(image/webp|audio/mpeg);base64,([A-Za-z0-9+/=]+)', extract, source)
-app = re.search(r'<script>\s*(.*?)</script><!-- PDF.js LICENSE', html, re.S)
+app = re.search(r'<script id="tikSource" type="text/plain">\s*(.*?)</script>', html, re.S)
 jsfile = 'assets/app-' + sha256(app[1].encode()).hexdigest()[:16] + '.js'
 write(jsfile, app[1])
-html = html.replace(app[0], f'<script defer src="{jsfile}"></script><!-- PDF.js LICENSE')
+# Keep the Firebase session check before the lesson code runs.
+loader = "const source=document.getElementById('tikSource');script.textContent=source.textContent;source.remove();"
+assert loader in html
+html = html.replace(app[0], f'<link rel="preload" as="script" href="{jsfile}">')
+html = html.replace(loader, f"script.src='{jsfile}';")
+html = html.replace('<script>startTikLiona()</script>', "<script>document.addEventListener('DOMContentLoaded',startTikLiona,{once:true})</script>")
 html = html.replace('<script src=', '<script defer src=')
 for path in ['robots.txt','travellers.js','listening-data.js','tikliona/index.html']:
     write(path, Path(path).read_bytes())
@@ -308,6 +313,7 @@ page('hakkimizda/','TikLiona hakkında','TikLiona, Türkçe konuşanlar için İ
 page('iletisim/','İletişim','Derslerde bir hata mı gördün? TikLiona ekibine GitHub üzerinden bildirebilir veya bir öneri paylaşabilirsin.',
      '<h2>Geri bildirim gönder</h2><p>Ders bağlantısını, hangi düğmeye bastığını ve ne olduğunu yaz. Bir teknik sorun bildiriyorsan Ayarlar bölümündeki sürüm numarasını da ekle.</p><p>GitHub hesabı gerekir ve bildirimler herkese açıktır. Adını, yaşını, iletişim bilgilerini, sağlık bilgilerini veya profilini gösteren ekran görüntülerini paylaşma. Çocuklar bir yetişkinden yardım isteyebilir.</p><a class="btn" href="https://github.com/ayekta07/Klass-/issues">GitHub bildirimlerini aç</a>','TikLiona',kind='ContactPage')
 privacy = '''<h2>Bu cihazda saklananlar</h2><p>Profil oluşturursan seçtiğin ad ve yaş ile ders ilerlemesi, kelime listen, ses ve görünüm tercihleri tarayıcının yerel depolamasında tutulur. Takma ad kullanabilirsin. Tarayıcı ayarlarından tikliona.site verilerini silmek bu kayıtları kaldırır. Bu işlem ilerlemeni de silebilir.</p>
+<h2>Google ile giriş</h2><p>Google ile giriş isteğe bağlıdır. Uygulama açılırken oturum durumunu kontrol etmek için Google Firebase hizmetine bağlanır. Giriş yaptığında hesap kimliğin yerel ilerleme kayıtlarını ayırmak, görünen adın ise profilini oluşturmak için kullanılabilir. Google ile oturum açmak ders ilerlemesini cihazlar arasında eşitlemez. <a href="https://policies.google.com/privacy?hl=tr">Google gizlilik politikası</a></p>
 <h2>Ses ve mikrofon</h2><p>Sesli yanıt özelliğini seçersen tarayıcı mikrofon izni isteyebilir. Kullandığın tarayıcıya göre ses tanıma veya metin okuma işlemleri için bir çevrim içi hizmet kullanılabilir. Mikrofon iznini tarayıcı ayarlarından geri alabilirsin.</p>
 <h2>Bağlantılar ve barındırma</h2><p>Site GitHub Pages üzerinde çalışır. Sayfa ve dosya istekleri barındırma hizmetine ulaşır. Bir sınav belgesini açtığında veya başka bir siteye gittiğinde ilgili hizmet de bağlantı bilgilerini alabilir. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub gizlilik bildirimi</a></p>
 <h2>Ziyaret ölçümü</h2>'''
