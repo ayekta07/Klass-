@@ -26,9 +26,45 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
         run: python3 .github/check_version.py "$BASE"
+  narration:
+    needs: version
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        actor: [tikliona, atlas, nova]
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Restore rendered narration
+        uses: actions/cache@v4
+        id: audio
+        with:
+          path: narration/${{ matrix.actor }}
+          key: english-${{ matrix.actor }}-${{ hashFiles('listening-data.js', '.github/render_voices.py') }}
+      - if: steps.audio.outputs.cache-hit != 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Render English listening lessons
+        if: steps.audio.outputs.cache-hit != 'true'
+        run: |
+          python -m pip install --disable-pip-version-check kokoro-onnx==0.6.1 lameenc==1.8.1
+          python .github/render_voices.py ${{ matrix.actor }}
+      - name: Validate voice pack
+        run: python3 .github/render_voices.py ${{ matrix.actor }} --validate
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: narration-${{ matrix.actor }}
+          path: narration/
+          retention-days: 1
   deploy:
     if: github.event_name != 'pull_request'
-    needs: version
+    needs: narration
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -36,6 +72,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: narration-*
+          merge-multiple: true
+          path: narration
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Stamp the site with the published revision
