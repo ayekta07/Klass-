@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="app-version" content="1.12.0"><title>TikLiona | Ücretsiz İngilizce Öğren · A1–C2 Hikâyeler</title>
+<!doctype html><html lang="tr"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="app-version" content="1.12.1"><title>TikLiona | Ücretsiz İngilizce Öğren · A1–C2 Hikâyeler</title>
 <meta name="description" content="İngilizce seviyeni bul, Türkçe çevirili hikâyeler oku ve kelime eşleştir. A1’den C2’ye dinleme, gramer, tıp ve yazılım İngilizcesi derslerini ücretsiz dene.">
 <link rel="canonical" href="https://tikliona.site/">
 <!-- discovery:head -->
@@ -1969,7 +1969,23 @@ body .launch .welcomeStrip img{object-fit:contain;object-position:center bottom;
  #progressPage .progressIdentity small{font-size:11px}
 }
 </style>
-<script src="listening-data.js?v=1.6.0"></script>
+<style>
+html:has(#spotTour[open]),body:has(#spotTour[open]){overflow:hidden!important}
+#spotTour[open]{display:block!important;position:fixed!important;inset:0!important;margin:0!important;padding:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;background:transparent!important;border:0!important;border-radius:0!important;overflow:hidden!important;box-shadow:none!important;color:#fff!important}
+#spotTour::backdrop{background:transparent!important;backdrop-filter:none!important}
+#spotTour .spotRing{position:absolute;box-sizing:border-box;border:2px solid #f8d189;border-radius:18px;box-shadow:0 0 0 100vmax rgba(4,9,23,.81),0 0 20px #ffd18866;pointer-events:none}
+#spotTour article{position:absolute;box-sizing:border-box;background:#17223c;color:#fff;padding:16px;border:1px solid #667799;border-radius:19px;overflow:auto;box-shadow:0 12px 32px #0005;text-align:left}
+#spotTour h2{color:white!important;font:700 21px/1.2 system-ui;margin:10px 0 6px;outline:none}
+#spotTour p{color:#d6e0f3!important;font:400 15px/1.4 system-ui;margin:0 0 14px}
+#spotTour .spotTop,#spotTour .spotActions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#spotTour b{color:#ffda95!important;font-size:12px;letter-spacing:.7px;margin-right:auto}
+#spotTour article button{display:flex!important;background:#293954!important;color:#fff!important;border:1px solid #617391!important;box-shadow:none!important;min-height:38px!important;padding:7px 10px!important;font:600 14px/1.2 system-ui!important;border-radius:10px!important;min-width:0!important;width:auto!important}
+#spotTour article button[hidden]{display:none!important}
+#spotTour .spotTop button{background:transparent!important;border:none!important;font-size:13px!important;padding:5px!important;min-height:32px!important}
+#spotTour .spotActions button:last-child{background:#ffda95!important;color:#14213b!important;margin-left:auto;border-color:#ffda95!important}
+#spotTour article button:hover{filter:brightness(1.17);text-decoration:underline}
+@media(max-width:440px),(max-height:560px){#spotTour article{padding:10px}#spotTour h2{font-size:18px;margin:4px 0}#spotTour p{font-size:14px;margin-bottom:8px}#spotTour article button{font-size:12px!important;padding:6px!important}}
+</style><script src="listening-data.js?v=1.6.0"></script>
 <script src="travellers.js?v=1.9.0"></script>
 <link rel="stylesheet" href="academy.css?v=1.12.0">
 <script src="lessons.js?v=1.12.0"></script>
@@ -4329,23 +4345,59 @@ function interestStep(library=false){
  if(!box.open)box.showModal();box.scrollTop=0;(library?el('beginLevel'):title).focus({preventScroll:true})
 }
 
-function tourStep(i){
- tourMode(true);
- const panel=el('guideTour'),title=el('guideTitle');
- el('guideMotto').hidden=i!==0;title.textContent=tourPages[i][0];title.tabIndex=-1;
- const description=tourPages[i][1];el('guideIntro').textContent=typeof description==='function'?description():description;
- panel.innerHTML='<div class="eyebrow">TANITIM · '+(i+1)+' / 3</div><div class="tourSteps" aria-hidden="true">'+tourPages.map((_,n)=>'<i class="'+(n<=i?'lit':'')+'"></i>').join('')+'</div><div class="tourButtons"></div>';
- let actions=panel.lastElementChild;
- if(!i){const lang=document.createElement('button');lang.type='button';lang.className='outline';lang.dataset.language='';lang.textContent=englishMode?'Türkçe':'English';lang.onclick=()=>changeLanguage(englishMode?'tr':'en',true);actions.append(lang)}
- if(i)button(actions,'Geri',()=>tourStep(i-1),false);
- if(i<2)button(actions,'Devam et →',()=>tourStep(i+1),false);
- else{
-  button(actions,'Kategori seç →',()=>interestStep(),false);
+function tourStep(){
+ if(box.open){tourMode(false);box.close()}
+ if(!app.querySelector('.launch'))launchHome();
+ const en=englishMode,steps=[
+ ['.welcomeStrip button','#guideBtn',en?'Welcome to TikLiona!':'TikLiona’ya hoş geldin!',introduction()+(en?' Tap here whenever you need help.':' Yardım istediğinde bu düğmeye dokun.')],
+ ['.catGeneral','.categoryTile',en?'Explore the library':'Kitaplığı keşfet',en?'Choose a story, read or listen, then practise speaking.':'Bir hikâye seç. Oku veya dinle, ardından sesli tekrar yap.'],
+ ['.catMedical','.catCode',en?'Choose your field':'Alanını seç',en?'Explore medical cases here. The other cards offer coding, school and more.':'Burada hasta vakalarıyla çalışabilirsin. Diğer kartlarda yazılım, lise ve çocuk dersleri var.'],
+ ['.launchLinks button:nth-child(3)','.progressSummary',en?'Track your progress':'İlerlemeni takip et',en?'See completed lessons, XP and your daily streak here.':'Tamamladığın dersleri, XP puanını ve günlük serini burada gör.'],
+ ['.viewSettings','.navKey',en?'Make it yours':'Ayarlarını düzenle',en?'Change language, sound and theme. Under Profile you can turn this tour off.':'Dili, sesi ve temayı değiştir. Profil bölümünden açılış turunu kapatabilirsin.'],
+ ['.categoryTools button:first-child','.catGeneral',en?'Find your level':'Seviyeni belirle',en?'Six short questions help you choose a first lesson. You can also pick a category.':'Altı kısa soruyla sana uygun ilk dersi bul. İstersen doğrudan kategori seç.']
+ ];
+ const d=document.createElement('dialog');d.id='spotTour';d.setAttribute('aria-labelledby','spotTitle');d.setAttribute('aria-describedby','spotBody');
+ d.innerHTML='<div class="spotRing"></div><article><div class="spotTop"><b></b><button type="button" data-language></button><button type="button"></button></div><h2 id="spotTitle" tabindex="-1"></h2><p id="spotBody"></p><div class="spotActions"><button></button><button></button><button></button></div></article>';
+ const [ring,card]=d.children,[lang,skip,back,pick,next]=d.querySelectorAll('button'),title=d.querySelector('h2');
+ let n=0,frame;
+ function position(){
+  if(!d.open)return;
+  const w=d.clientWidth,h=d.clientHeight;
+  const r=steps[n].slice(0,2).map(sel=>document.querySelector(sel)?.getBoundingClientRect()).find(b=>b&&b.width&&b.height&&b.top>=0&&b.bottom<=h+1&&b.left>=0&&b.right<=w+1);
+  const x=r?Math.max(4,r.left-5):w/2,y=r?Math.max(4,r.top-5):h/2;
+  const right=r?Math.min(w-4,r.right+5):x,bottom=r?Math.min(h-4,r.bottom+5):y;
+  ring.style.cssText='left:'+x+'px;top:'+y+'px;width:'+(right-x)+'px;height:'+(bottom-y)+'px';
+  ring.style.borderWidth=r?'2px':'0';
+  const above=y>h-bottom,space=above?y:h-bottom;
+  const side=r&&space<205&&Math.max(x,w-right)>310;
+  const leftSide=x>w-right;
+  card.style.width=Math.min(380,(side?(leftSide?x:w-right):w)-24)+'px';
+  card.style.maxHeight=(side||!r?h-24:space-22)+'px';
+  const cw=card.offsetWidth,ch=card.offsetHeight;
+  card.style.left=(side?(leftSide?x-cw-13:right+13):Math.max(12,Math.min(w-cw-12,(x+right-cw)/2)))+'px';
+  card.style.top=(side||!r?(h-ch)/2:above?y-ch-12:bottom+12)+'px'
  }
- actions.lastElementChild.className='primary';
- 
- if(!box.open)box.showModal();
- box.scrollTop=0;title.focus({preventScroll:true})
+ function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(position)}
+ function render(){
+  lang.hidden=n!==0;back.hidden=!n;pick.hidden=n!==steps.length-1;
+  card.querySelector('b').textContent=(en?'TOUR':'TANITIM')+'  '+(n+1)+' / '+steps.length;
+  title.textContent=steps[n][2];card.querySelector('p').textContent=steps[n][3];
+  next.textContent=pick.hidden?(en?'Next →':'Devam et →'):(en?'Find my level':'Seviyemi belirle');
+  const target=document.querySelector(steps[n][0]);
+  if(target?.offsetWidth)target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+  card.scrollTop=0;position();schedule();title.focus({preventScroll:true})
+ }
+ function finish(){d.close();observer.disconnect();window.removeEventListener('resize',schedule);document.removeEventListener('scroll',schedule,true);cancelAnimationFrame(frame);d.remove();stop();rememberTour()}
+ lang.textContent=en?'Türkçe':'English';lang.onclick=()=>changeLanguage(en?'tr':'en',true);
+ skip.textContent=en?'Skip tour':'Turu geç';skip.onclick=finish;
+ back.textContent=en?'Back':'Geri';back.onclick=()=>{n--;render()};
+ pick.textContent=en?'Categories':'Kategoriler';pick.onclick=()=>{finish();interestStep()};
+ next.onclick=()=>{if(n<steps.length-1){n++;render()}else{finish();state.interest=0;save();selfStart()}};
+ d.oncancel=e=>{e.preventDefault();finish()};
+ d.onkeydown=e=>{e.stopPropagation();if(e.key==='ArrowLeft'&&n)back.click();if(e.key==='ArrowRight'&&n<steps.length-1)next.click()};
+ const observer=new ResizeObserver(schedule);observer.observe(app);observer.observe(card);
+ window.addEventListener('resize',schedule);document.addEventListener('scroll',schedule,true);
+ document.body.append(d);d.showModal();render();document.fonts.ready.then(schedule)
 }
 box.addEventListener('close',()=>{if(touring){rememberTour();tourMode(false)}});
 const fab=el('guideBtn'),deck=el('voyage'),panel=el('voyageBody');
