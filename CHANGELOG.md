@@ -1,5 +1,11 @@
 # TikLiona sürüm geçmişi
 
+## 1.10.0
+
+- Dersler, seviyeler ve kategoriler için paylaşılabilir sayfalar eklendi. Hikâyeleri ve çevirileri JavaScript olmadan okuyabilir, uygulamada doğru etkinliğe geçebilirsin.
+- Çalışma rehberleri, sık sorulan sorular, iletişim, gizlilik ve kullanım bilgileri eklendi.
+- Her yayında site haritası ve arama motorları için sayfa bilgileri oluşturulur. Ses ve arka plan dosyaları ana belgeden ayrıldı.
+
 ## 1.7.0
 
 - Profilde yaş girerken altı yaş grubuna özel yolculardan hangisinin size eşlik edeceğini görebilirsiniz. Seçiminiz ana ekranda, rehberde, ilerleme ekranında ve gardıropta görünür.

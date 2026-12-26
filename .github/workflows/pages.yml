@@ -26,6 +26,8 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
         run: python3 .github/check_version.py "$BASE"
+      - name: Build and validate public catalogue
+        run: python3 -B .github/discovery/build.py
   narration:
     needs: version
     runs-on: ubuntu-latest
@@ -72,11 +74,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Build and validate public catalogue
+        run: python3 -B .github/discovery/build.py
+        env:
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
+          GOATCOUNTER_SITE: ${{ vars.GOATCOUNTER_SITE }}
       - uses: actions/download-artifact@v4
         with:
           pattern: narration-*
           merge-multiple: true
-          path: narration
+          path: _site/narration
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Stamp the site with the published revision
@@ -86,17 +94,25 @@ jobs:
           from pathlib import Path
 
           sha = os.environ["GITHUB_SHA"]
-          page = Path("index.html")
+          page = Path("_site/index.html")
           html = page.read_text(encoding="utf-8")
           check = Path(".github/check-version.html").read_text(encoding="utf-8")
           title = html.index("</title>") + len("</title>")
           page.write_text(html[:title] + check.replace("__PAGES_SHA__", sha) + html[title:], encoding="utf-8")
-          Path("version.txt").write_text(sha, encoding="ascii")
+          Path("_site/version.txt").write_text(sha, encoding="ascii")
           PY
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
+      - name: Read previous public page fingerprints
+        run: curl -fsS --max-time 12 https://tikliona.site/catalog-hashes.json -o previous.json || rm -f previous.json
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Verify production catalogue and published revision
+        run: python3 -B .github/discovery/live.py
+      - name: Notify IndexNow of changed URLs
+        continue-on-error: true
+        run: python3 -B .github/discovery/notify.py

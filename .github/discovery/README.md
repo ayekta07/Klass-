@@ -1,0 +1,9 @@
+# TikLiona arama ve ders sayfaları
+
+Kök dizinde `python3 -B .github/discovery/build.py` komutu ile üret. `python3 -m http.server --directory _site 8000` ile test et. Pages iş akışı yalnızca _site klasörünü yayımlar ve dinleme paketlerini ayrıca ekler. Yeni bir genel dosya eklediğinde üretim listesine al. Üretilen HTML dosyalarını elle düzenleme.
+
+- Ders verisi, sayısı veya sıralaması değişince data.py, build.py ve index.html içindeki openPublicLesson eşleşmesini birlikte güncelle. Uygulama bağlantıları #ders= ile başlar. Eski bir adresi değiştirirken yönlendirme ekle.
+- Türkçe sürüm şu an tek dizinlenebilir dil. Yeni dil eklerken aynı ders adreslerini bir dil dizininde üret. Karşılıklı hreflang bağlantılarını yalnızca tam çeviriler için ekle. Kullanıcının uygulama içindeki dil ayarı ayrı bir URL değildir.
+- Site haritası https://tikliona.site/sitemap.xml adresindedir. robots.txt arama erişimine izin verir. Google-Extended hem eğitim hem bazı Gemini kullanımlarını kontrol ettiği için kapalıdır. llms.txt ek bir dizindir. IndexNow bildirimi indeksleme garantisi vermez.
+- Google Search Console URL ön eki olarak https://tikliona.site/ ve Bing Webmaster Tools için HTML etiketi doğrulamasını seç. Doğrulama etiketinin yalnızca içerik değerini GitHub Actions depo değişkenlerine GOOGLE_SITE_VERIFICATION veya BING_SITE_VERIFICATION olarak koy. Tekrar yayımla, doğrula ve site haritasını her iki panelden gönder. Önceden DNS ile doğrulandıysa etiket gerekmez. Gizli anahtar veya hesap parolası kullanma.
+- İsteğe bağlı çerezsiz ölçüm için uygun GoatCounter site kodunu GOATCOUNTER_SITE değişkenine koy. Değişken yoksa ölçüm ve dış istek yoktur. Gizlilik sayfasında açıkça izin verilirse yalnızca sayfa yolu gönderilir. DNT ve GPC önceliklidir. Ziyaret ölçümünü etkinleştirmeden önce site sorumlusu veri işleme koşullarını kontrol etmelidir.
