@@ -2024,6 +2024,7 @@ document.addEventListener('keydown',dismissNav);
 #guide:not(.touring) #mentorOpen{display:flex;width:100%;min-height:40px;justify-content:space-between;align-items:center;gap:6px;background:#395caf;color:white;padding:9px 13px;border-radius:13px;margin:5px 0;font-size:14px}
 #mentorRoom{box-sizing:border-box;width:min(580px,96vw);max-width:96vw;max-height:95dvh;overflow:auto;background:#f6f9ff;color:#203451;border:1px solid #bdcce4;border-radius:22px;padding:clamp(12px,2.4vw,22px);box-shadow:0 20px 60px #121d3938}
 #mentorRoom::backdrop{background:#0c152586}
+#mentorRoom [hidden]{display:none!important}
 #mentorRoom *{box-sizing:border-box}
 #mentorRoom :is(header,section,footer){display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:none;border:0;position:static;padding:0;margin:0}
 #mentorRoom header{flex-wrap:nowrap}
@@ -4703,7 +4704,7 @@ function practice(c,i=0,previous=''){
  const answer=talkInput(value=>{
  const words=clean(value).split(' '),target=clean(w),ok=words.includes(target);
  const fix=value.replace(/\bI is\b/i,'I am').replace(/\bI works\b/i,'I work').replace(/\bI has\b/i,'I have').replace(/\bdid (.*?) started\b/i,'did $1 start').replace(/\bwill tested\b/i,'will test');
- reply.textContent=(fix!==value?T('Şöyle söyleyebilirsin: ','Try saying: ')+fix+' · ':'')+(ok?T('Hedef kelimeyi kullandın! ','You used the target word! '):T('Bir de bu örneği dene. ','Try this example. '))+a;
+ reply.textContent=clean(fix)===clean(a)&&fix!==value?T('Şöyle söyleyebilirsin: ','Try saying: ')+a:(fix!==value?T('Şöyle söyleyebilirsin: ','Try saying: ')+fix+' · ':'')+(ok?T('Hedef kelimeyi kullandın! ','You used the target word! '):T('Bir de bu örneği dene. ','Try this example. '))+a;
  if(!logged&&scenarios().includes(c)){voyageLog('Diyalog',c[0],ok,['dialogue',casesM.indexOf(c),i]);logged=true}
  next.hidden=false;if(voiceChat)sayWords(a,true)
  },'Your reply…');
