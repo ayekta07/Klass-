@@ -100,7 +100,7 @@ function hear(text,lesson){
    let selected=[],step=0;
    const seq=mode===0?['terms',...t.words.map((_,i)=>i),'rule','grammar','build']:mode===1?['terms',...t.words.map((_,i)=>i)]:mode===2?['rule','grammar']:mode===3?['build']:['speak'];
    const order=mix(seq.filter(Number.isInteger));
-   let deck=mix(t.chunks.map((_,i)=>i));
+   const deck=mix((t.chunks||[]).map((_,i)=>i));
    if(deck.every((x,i)=>x===i))deck.reverse();
    const advance=()=>{step++;draw()};
    function done(){
