@@ -115,6 +115,7 @@ function hear(text,lesson){
        if(locked)return;
        b.disabled=true;
        locked=a===right;
+       voyageLog(Number.isInteger(seq[step])?'Kelime':'Gramer',t.level+' · '+t.title,locked,['academy',t.group,t.i,mode],Number.isInteger(seq[step])?t.words[order[seq[step]]]:null);
        ea('explain').textContent=locked?'Doğru! '+hint:'Bir daha dene. '+hint;
        ea('ahead').hidden=!locked;
      })).join('')}</div><p role="status" id="explain"></p><div id="ahead" hidden>${btn('Devam →',advance,'primary')}</div>`;
@@ -138,6 +139,7 @@ function hear(text,lesson){
        ea('assembled').textContent=output();
        if(selected.length===deck.length){
          const ok=output()===sentence(t);
+         voyageLog('Cümle kur',t.level+' · '+t.title,ok,['academy',t.group,t.i,mode]);
          ea('statusBuild').textContent=ok?'Doğru!':'Örnekteki sırayı tekrar dene. '+t.rule;
          ea('finishBuild').hidden=!ok;
        }
@@ -271,7 +273,7 @@ function termsFor(text){
     const q=qs[data.q];
     if(!q){show(()=>'<h2>'+tr('Sesli tekrar','Speaking practice')+'</h2><p>'+tr('Metinden üç parçayı sesli tekrar et.','Repeat three excerpts from the text.')+'</p>'+btn(tr('Başla','Start'),()=>oralFinal(speech,finish),'primary'));return}
     const answered=data.answers.length>data.q,ok=data.answers[data.q];
-    function check(v){if(answered||!v.trim())return;const good=v.trim().toLowerCase()===q.answer.toLowerCase();data.answers.push(good);data.choice=v;save();quiz();travelCheer(good)}
+    function check(v){if(answered||!v.trim())return;const good=v.trim().toLowerCase()===q.answer.toLowerCase();voyageLog('Okuma',title,good,['fable',i],null,data.q);data.answers.push(good);data.choice=v;save();quiz();travelCheer(good)}
     show(()=>`<div class="rcTop"><b>${data.q+1} / 6</b>${btn(tr('Metne bak','Review text'),()=>passage(true))}${q.audio?btn('▷ Listen',()=>sound(q.proof),'primary'):''}</div>
     <section lang="en"><h2>${esc(q.ask)}</h2>${q.line?'<p>'+esc(q.line)+'</p>':''}
     ${q.options?q.options.map(a=>btn(esc(a),()=>check(a),'outline '+(answered?(a===q.answer?'rcYes':a===data.choice?'rcNo':''):''),answered?'disabled':'')).join(''):answered?'<b class="'+(ok?'rcYes':'rcNo')+'">'+esc(data.choice)+'</b>':'<form id="rcForm"><input required maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="One word" aria-label="Answer"><button class="primary">Check</button></form>'}</section>
@@ -311,5 +313,9 @@ function termsFor(text){
    el.children[2].onclick=()=>{postponed.add(item.id);el.remove()};
    app.querySelector('.launch').prepend(el);
  }
- return {fables,readingNext,pick,tools,intro,shortcuts,shelf,list,plan,defer,reminder,schedule};
+ function revisit(group,i,mode){
+   const t=group==='story'?story(i):syllabus[group]?.[i];
+   if(t)study(t,mode,launchHome);else launchHome()
+ }
+ return {revisit,fables,readingNext,pick,tools,intro,shortcuts,shelf,list,plan,defer,reminder,schedule};
 })();
