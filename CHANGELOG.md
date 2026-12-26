@@ -1,5 +1,11 @@
 # TikLiona sürüm geçmişi
 
+## 1.7.0
+
+- Profilde yaş girerken altı yaş grubuna özel yolculardan hangisinin size eşlik edeceğini görebilirsiniz. Seçiminiz ana ekranda, rehberde, ilerleme ekranında ve gardıropta görünür.
+- Gardıropta normal ve büyütülmüş görünüm aynı çizimleri kullanır. Yolcunuzu sekiz açıdan inceleyebilir ve büyütmeden çıktığınızda aynı açıdan devam edebilirsiniz.
+- Taçlar her yolcunun şapkasına ve bakış açısına göre hizalandı. Taç denerken yolcunun boyu sabit kalır.
+
 ## 1.6.0
 
 - Kitaplıkta dört alıştırma ortak seviye, arama, öne çıkan ders ve kart düzenini kullanıyor. Masaüstünde birden fazla sıra gösteriliyor.
