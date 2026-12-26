@@ -31,7 +31,10 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    timeout-minutes: 15
+    strategy:
+      matrix:
+        actor: [tikliona, atlas, nova]
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,8 +43,8 @@ jobs:
         uses: actions/cache@v4
         id: audio
         with:
-          path: narration
-          key: english-${{ hashFiles('listening-data.js', '.github/render_voices.py') }}
+          path: narration/${{ matrix.actor }}
+          key: english-${{ matrix.actor }}-${{ hashFiles('listening-data.js', '.github/render_voices.py') }}
       - if: steps.audio.outputs.cache-hit != 'true'
         uses: actions/setup-python@v5
         with:
@@ -50,17 +53,13 @@ jobs:
         if: steps.audio.outputs.cache-hit != 'true'
         run: |
           python -m pip install --disable-pip-version-check kokoro-onnx==0.6.1 lameenc==1.8.1
-          python .github/render_voices.py
-      - name: Validate voice packs
-        run: |
-          for voice in tikliona atlas nova; do
-            test -s narration/$voice/preview.mp3
-            test "$(find narration/$voice -name '*.mp3' -size +500c | wc -l)" -eq 85
-          done
+          python .github/render_voices.py ${{ matrix.actor }}
+      - name: Validate voice pack
+        run: python3 .github/render_voices.py ${{ matrix.actor }} --validate
       - if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
-          name: english-narration
+          name: narration-${{ matrix.actor }}
           path: narration/
           retention-days: 1
   deploy:
@@ -75,7 +74,8 @@ jobs:
         uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: english-narration
+          pattern: narration-*
+          merge-multiple: true
           path: narration
       - name: Configure Pages
         uses: actions/configure-pages@v5

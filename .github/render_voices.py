@@ -1,13 +1,11 @@
 """Render the public English listening exercises, never student data."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
 import tempfile
 from urllib.request import urlopen
 
-import lameenc
-import numpy as np
-from kokoro_onnx import Kokoro
 
 BASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/"
 FILES = {
@@ -32,6 +30,9 @@ def model_asset(folder, name):
 
 
 def render(model, text, actor, dest):
+    import lameenc
+    import numpy as np
+
     voice, language, speed = CAST[actor]
     samples, rate = model.create(text, voice=voice, speed=speed, lang=language)
     peak = np.max(np.abs(samples))
@@ -49,6 +50,10 @@ def render(model, text, actor, dest):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("actor", choices=CAST)
+    parser.add_argument("--validate", action="store_true")
+    args = parser.parse_args()
     src = Path("listening-data.js").read_text(encoding="utf-8")
     lessons, _ = json.JSONDecoder().raw_decode(src.split("const ears=", 1)[1])
     clips = {"preview": "Good morning! What would you like to learn today?"}
@@ -56,14 +61,20 @@ def main():
         clips[f"{n}-1"] = " ".join(lesson[1:3])
         for j in (3, 4, 5, 6, 10):
             clips[f"{n}-{j}"] = lesson[j]
-    with tempfile.TemporaryDirectory() as folder:
-        model = Kokoro(*(model_asset(folder, n) for n in FILES))
-        for actor in CAST:
-            out = Path("narration") / actor
-            out.mkdir(parents=True, exist_ok=True)
+    out = Path("narration") / args.actor
+    if not args.validate:
+        from kokoro_onnx import Kokoro
+
+        out.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory() as folder:
+            model = Kokoro(*(model_asset(folder, n) for n in FILES))
             for key, text in clips.items():
-                render(model, text, actor, out / (key + ".mp3"))
-            print(actor, len(clips), "clips", flush=True)
+                render(model, text, args.actor, out / (key + ".mp3"))
+    for key in clips:
+        path = out / (key + ".mp3")
+        if not path.exists() or path.stat().st_size < 500:
+            raise ValueError(path)
+    print(args.actor, len(clips), "clips", flush=True)
 
 
 if __name__ == "__main__":
