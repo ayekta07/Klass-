@@ -34,5 +34,5 @@ audio = array('ears', listening)
 children = re.findall(r"\{title:'([^']+)',emoji:'([^']+)',q:'([^']+)'", source)
 if not (len(stories) == len(translations) == 60 and len(words) == len(grammar) == len(notes) == 6
         and len(audio) == 12 and len(questions) == len(cases) == len(software) == 36
-        and len(labs) == 12 and len(school) == 24 and len(children) == 6):
+        and len(labs) == 12 and len(school) == 30 and len(children) == 6):
     raise ValueError('Lesson layout changed. Update the catalogue and its app routes together.')

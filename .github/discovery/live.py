@@ -10,6 +10,10 @@ sha = os.environ['GITHUB_SHA']
 version = Path('index.html').read_text().split('name="app-version" content="')[1].split('"')[0]
 checks = {
     'version.txt': sha,
+    'academy.js': '30 günlük plan',
+    'lessons.js': 'Mezuniyet ve burs',
+    'anthology.js': 'MAKING A DIFFERENCE',
+    'academy.css': '.studyTerms',
     '': 'name="app-version" content="'+version+'"',
     'sitemap.xml': root+'dersler/',
     'robots.txt': 'Sitemap: '+root+'sitemap.xml',
