@@ -1,5 +1,12 @@
 # TikLiona sürüm geçmişi
 
+## 1.23.1
+
+- İlerlemem ekranında A1–C2 seviyeleri ilk sayfada bir arada görünüyor.
+- Kitaplarım açıldığında video ders, 30 günlük plan ve Günlük ve sosyal kısayolları yerinde kalıyor.
+- Gardıropta ürünler ve geçiş okları küçük ekranlara sığıyor.
+- Zaman Bilgesi penceresinde okların yanında parmakla ve fareyle kaydırma da kullanılabiliyor.
+
 ## 1.23.0
 
 - Okuma atölyesi altı seviyede 360 derse çıktı. Rehberli dersler, kısa okumalar ve kelime setleri genişledi.

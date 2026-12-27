@@ -36,13 +36,14 @@ const CoursePages=(()=>{
    if(!d.open)return;
    const state=active.get(d)??{index:0};
    const nav=state.nav;
+   const freeScroll=d.matches('#guide:not(.touring)'),offset=d.scrollTop;
+   if(state.sync)d.removeEventListener('scroll',state.sync);
    d.classList.remove('pagedModal');
    d.style.removeProperty('--modal-size');
    if(nav)nav.hidden=true;
    const size=d.scrollHeight;
    if(size<=d.clientHeight+1){state.index=0;d.scrollTop=0;return}
    const room=Math.min(d.clientHeight,innerHeight-70);
-   const pages=breaks(d,Math.max(90,room-8),size,d.getBoundingClientRect().top-d.scrollTop);
    if(!nav||!nav.isConnected){
     const bar=document.createElement('div');
     bar.className='dialogPages';bar.setAttribute('role','navigation');
@@ -52,6 +53,28 @@ const CoursePages=(()=>{
    d.classList.add('pagedModal');
    const [prev,counter,next,close]=state.nav.children;
    state.nav.hidden=false;
+   close.onclick=()=>d.close();
+   // The companion supports continuous scrolling as well as page buttons.
+   if(freeScroll){
+    d.style.setProperty('--modal-size',room+'px');
+    const end=d.scrollHeight-d.clientHeight;
+    const steps=Math.max(1,Math.ceil(end/Math.max(80,d.clientHeight-24)));
+    const stride=Math.max(1,end/steps);
+    const position=()=>Math.round(d.scrollTop/stride);
+    state.sync=()=>{
+     prev.disabled=d.scrollTop<=1;
+     next.disabled=d.scrollTop>=end-1;
+     const label=(1+Math.max(0,Math.min(steps,position())))+' / '+(steps+1);
+     if(counter.textContent!==label)counter.textContent=label;
+    };
+    prev.onclick=()=>d.scrollBy(0,-Math.ceil(stride));
+    next.onclick=()=>d.scrollBy(0,Math.ceil(stride));
+    d.addEventListener('scroll',state.sync);
+    d.scrollTop=offset;
+    state.sync();
+    return;
+   }
+   const pages=breaks(d,Math.max(90,room-8),size,d.getBoundingClientRect().top-d.scrollTop);
    function turn(i){
     state.index=Math.max(0,Math.min(i,pages.length-2));
     const start=pages[state.index];
@@ -61,7 +84,7 @@ const CoursePages=(()=>{
     prev.disabled=!state.index;next.disabled=state.index===pages.length-2;
    }
    prev.onclick=()=>turn(state.index-1);next.onclick=()=>turn(state.index+1);
-   close.onclick=()=>d.close();turn(state.index);
+   turn(state.index);
   }
   const pending=new Set();
   const schedule=d=>{
@@ -74,7 +97,11 @@ const CoursePages=(()=>{
     if(el.closest('.dialogPages'))continue;
     const d=el.closest('dialog');
     if(!d){for(const n of e.addedNodes)if(n.matches?.('dialog[open]'))schedule(n);continue}
-    if(e.attributeName==='open'&&d===el&&!d.open){active.get(d)?.nav.remove();active.delete(d);d.classList.remove('pagedModal');continue}
+    if(e.attributeName==='open'&&d===el&&!d.open){
+     const state=active.get(d);
+     if(state?.sync)d.removeEventListener('scroll',state.sync);
+     state?.nav.remove();active.delete(d);d.classList.remove('pagedModal');d.scrollTop=0;continue
+    }
     if(e.type==='childList'&&e.addedNodes[0]?.className==='dialogPages')continue;
     if(e.type==='childList'&&active.has(d)&&el!==d.querySelector('.tcTimeline'))active.get(d).index=0;
     schedule(d);

@@ -57,6 +57,47 @@ def check(browser, origin, width, height):
     page.close()
 
 
+def check_mobile_navigation(page):
+    # Let the document pager measure the new view before testing hit targets.
+    def visible(selector, count):
+        page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(true))))")
+        assert page.evaluate("""([selector, count]) => {
+            const buttons = [...document.querySelectorAll(selector)];
+            return buttons.length === count && buttons.every(b => {
+                const r = b.getBoundingClientRect();
+                return r.left >= -1 && r.right <= innerWidth + 1 && r.bottom <= innerHeight &&
+                    b.contains(document.elementFromPoint(r.x + r.width/2, r.y + r.height/2))
+            })
+        }""", [selector, count]), selector
+
+    page.evaluate("() => {launchHome(); toggleProgress()}")
+    visible(".progressLevels button", 6)
+    page.evaluate("() => Academy.pick('core')")
+    page.locator('#academy .studyBar button[onclick="Academy.shelf()"]').click()
+    visible("#academy .studyBar button", 4)
+    visible("#academy .studyCards button", 7)
+    page.evaluate("() => {settingsTab = 1; settingsHome()}")
+    for i in range(4):
+        page.locator(".shopTabs button").nth(i).click()
+        visible(".wares button,.stockNav button", 4)
+        initial = page.locator(".wares canvas").first.get_attribute("data-product")
+        page.locator(".stockNav button").last.click()
+        assert page.locator(".wares canvas").first.get_attribute("data-product") != initial
+        visible(".wares button,.stockNav button", 4)
+
+    page.evaluate("() => {launchHome(); document.querySelector('#guideBtn').click()}")
+    page.wait_for_selector("#guide .dialogPages")
+    page.mouse.move(160, 240)
+    page.mouse.wheel(0, 100)
+    page.wait_for_function("document.getElementById('guide').scrollTop > 0")
+    page.locator('#guide .dialogPages [aria-label="Previous"]').click()
+    page.wait_for_function("document.getElementById('guide').scrollTop === 0")
+    page.locator('#guide .dialogPages [aria-label="Next"]').click()
+    page.wait_for_function("document.getElementById('guide').scrollTop > 0")
+    assert page.evaluate("window.scrollY === 0")
+    page.evaluate("document.getElementById('guide').close()")
+
+
 def check_lessons(browser, origin):
     page = browser.new_page(viewport={"width": 320, "height": 568})
     page.route("https://**/*", lambda route: route.abort())
@@ -86,6 +127,7 @@ def check_lessons(browser, origin):
     page.wait_for_selector(".courseWindow")
     assert page.evaluate("""() => state.learning.completed['core0-0'] &&
         state.learning.completed['reading-trip-0-2'] && state.learning.days['A1-0']""")
+    check_mobile_navigation(page)
     report = page.evaluate(Path(".github/check_lessons.js").read_text())
     assert report == dict(core=60, social=60, medical=12, software=36, kids=12, business=12,
                           ear=24, school=60, exam=20, words=120, short=276, stories=240), report

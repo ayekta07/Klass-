@@ -71,14 +71,14 @@ const Academy=(()=>{
    screen(labels[group],launchHome,()=>`${group==='core'?shortcuts():''}<div class="box"><h2>Ne çalışmak istersin?</h2><p>Rehberli derste önce kelimeleri öğren, ardından kuralı incele ve cümle kur. Tek beceri seçersen yalnız o çalışmayı görürsün.</p>
    ${cards([['Adım adım','Rehberli ders'],['Anlam ve tekrar','Sadece kelime'],['Kural ve örnek','Sadece gramer'],['Parçaları sırala','Cümle kur'],['Sesli tekrar','Telaffuz'],['Mevcut etkinlikler',group==='school'?'Sınıf seç':group==='ear'?'Dinleme dersleri':group==='core'?'Okuma atölyesi · 360 metin':'Karma çalışma']],i=>i===5?go(areas[group]):list(group,i))}</div>`,labels[group]);
  }
- function shortcuts(){
-   return `<div class="studyBar"><button class="classLaunch" onclick="Classroom.open('core0')">${Classroom.label('core0')}</button><button class="primary" onclick="Academy.plan()">30 günlük plan</button><button onclick="Academy.shelf()">Kitaplarım</button><button onclick="Academy.list('social')">Günlük ve sosyal</button></div>`;
+ function shortcuts(onShelf=false){
+   return `<div class="studyBar"><button class="classLaunch" onclick="Classroom.open('core0')">${Classroom.label('core0')}</button><button class="${onShelf?'':'primary'}" onclick="Academy.plan()">30 günlük plan</button><button ${onShelf?'class="primary" aria-current="page"':''} onclick="Academy.shelf()">Kitaplarım</button><button onclick="Academy.list('social')">Günlük ve sosyal</button></div>`;
  }
  function shelf(){
    const books=[['Temel gramer','A1–A2'],['Orta düzey gramer','B1–B2'],['Karma gramer','A1–C2'],['Kelime çalışması','A1–C2'],['İş İngilizcesi','Ofis ve e-posta'],['Okuma atölyesi','360 metin'],['Günlük ve sosyal','90 ders']];
-   screen('Kitaplarım',()=>pick('core'),()=>`<p>Bir konu seçerek derse başla veya bir metin açıp kaldığın yerden oku.</p>`+cards(books.map(([a,b])=>[b,a]),i=>[
+   screen('Kitaplarım',()=>pick('core'),()=>`<div class="bookShelf">${shortcuts(true)}`+cards(books.map(([a,b])=>[b,a]),i=>[
     ()=>list('core',2,0,[0,1]),()=>list('core',2,2,[2,3]),()=>list('core',2),()=>list('words',1),()=>list('business'),()=>fables(),()=>list('social')
-   ][i]()));
+   ][i]())+'</div>');
  }
  function story(i){
    const r=rows[i],word=r[4][0];

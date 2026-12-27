@@ -30,7 +30,7 @@ document.documentElement.classList.add('starting');
 try{if(localStorage.getItem('tikTheme')==='night')document.documentElement.classList.add('dim')}catch{}
 function showTik(){document.getElementById('tkIntro')?.remove();document.documentElement.classList.remove('starting','dim')}
 window.addEventListener('DOMContentLoaded',()=>setTimeout(showTik,20000),{once:true})
-</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="app-version" content="1.23.0"><title>TikLiona | Ücretsiz İngilizce Öğren · A1–C2 Hikâyeler</title>
+</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="app-version" content="1.23.1"><title>TikLiona | Ücretsiz İngilizce Öğren · A1–C2 Hikâyeler</title>
 <meta name="description" content="İngilizce seviyeni bul, Türkçe çevirili hikâyeler oku ve kelime eşleştir. A1’den C2’ye dinleme, gramer, tıp ve yazılım İngilizcesi derslerini ücretsiz dene.">
 <link rel="canonical" href="https://tikliona.site/">
 <!-- discovery:head --><style id="winterLessons27">
@@ -2199,12 +2199,12 @@ body.night #clockTrip button:not(.ctMain,.ctGood,.ctBad,[aria-pressed=true],.ctR
 <link rel="stylesheet" href="academy.css?v=1.21.0">
 <script src="lessons.js?v=1.19.0"></script>
 <link rel="stylesheet" href="classroom.css?v=1.22.0"><script src="classroom.js?v=1.22.0"></script>
-<link rel="stylesheet" href="catalog/layout.css?v=1.23.0">
+<link rel="stylesheet" href="catalog/layout.css?v=1.23.1">
 <script src="catalog/titles.js?v=1.23.0"></script>
 <script src="catalog/material.js?v=1.23.0"></script>
-<script src="catalog/pages.js?v=1.23.0"></script>
+<script src="catalog/pages.js?v=1.23.1"></script>
 <script src="catalog/content.js?v=1.23.0"></script>
-<script src="academy.js?v=1.23.0"></script>
+<script src="academy.js?v=1.23.1"></script>
 <script>
 const firebaseConfig={apiKey:"AIzaSyA2LaeSNHcrIV7b0lmn65dAtA7nZ-PDNwk",authDomain:"tikliona-d3fb7.firebaseapp.com",projectId:"tikliona-d3fb7",appId:"1:912578059451:web:7df53c990a8970db245d9e"};
 let authApi,authSession,googleUser=null;
@@ -2728,8 +2728,9 @@ function showGoods(i){
  const free=ids.filter(n=>travelGoods[n].basic);
  const shared=ids.filter(n=>travelGoods[n].owner==null&&!travelGoods[n].basic);
  const unique=ids.filter(n=>travelGoods[n].owner!=null);
- const pages=shared.length===7?[shared.slice(0,3),shared.slice(3,5),shared.slice(5)]:[shared.slice(0,3),shared.slice(3)];
- pages.unshift(free);pages.push(unique.slice(0,3),unique.slice(3));
+ // Pair items so both previews and the controls fit beside the character.
+ const pages=[free,shared,unique].flatMap(group=>
+  Array.from({length:Math.ceil(group.length/2)},(_,n)=>group.slice(2*n,2*n+2)));
  const pageNo=pages.findIndex(ids=>ids.includes(i)),visible=pages[pageNo];
  const left=travelBalance(),preview=Object.keys(fitting).some(k=>fitting[k]!==bag[k]);
  const summary=Object.values(fitting).map(id=>travelGoods[id]?.name).filter(Boolean).join(', ');
