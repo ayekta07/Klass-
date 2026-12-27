@@ -16,13 +16,24 @@ const Academy=(()=>{
  let links=[],bookPromise;
  const btn=(text,fn,cls='outline',attrs='')=>`<button class="${cls}" data-act="${links.push(fn)-1}" ${attrs}>${text}</button>`;
  function bookCover(title,l,n){
-   const motif=title==='What are you doing?'?'music':/^cats?\b/i.test(title)?'cat':/^(dog|puppies)/i.test(title)?'dog':'';
-   const scene=motif?[5,4,3,6][n%4]:/\bfox(es)?\b/i.test(title)?0:/book|library|read|school|letter/i.test(title)?1:/boat|sail|sea\b|ocean|river|pond|fish|water|ship/i.test(title)?2:[5,1,3,6,0,9,4,8,2,7][n%10];
-   return art(l*10+scene,false,n+1,motif).replace('<div class="art">','<span class="readingCover" aria-hidden="true">').replace('</div>','</span>');
+   const index=bookOrder[57*l+n-3];
+   return CoursePlus.tile(n<3?CoursePlus.picture({g:'core',l,i:n}):CoursePlus.book(index));
  }
+ function select(values,current,action,label){
+   const id=links.push(el=>action(Number(el.value)))-1;
+   return `<select aria-label="${label}" data-choice="${id}">${values.map((v,i)=>`<option value="${i}" ${i===current?'selected':''}>${esc(v)}</option>`).join('')}</select>`;
+ }
+ function tile(t,number,count,done){
+   return CoursePlus.tile(CoursePlus.picture(t))+`<strong>${esc(t.title)}<small>${englishMode?'Lesson':'Ders'} ${number} · ${count} ${englishMode?(count===1?'question':'questions'):'soru'}${t.g?(englishMode?' · Reading':' · Okuma'):''}${done?' · ✓':''}</small></strong><span aria-hidden="true">→</span>`;
+ }
+ function arrows(p,pages,turn){
+   return '<div class="rcTop courseNav">'+btn('‹',()=>turn(p-1),'outline',p?'aria-label="Previous"':'disabled')+'<b>'+(p+1)+' / '+pages+'</b>'+btn('›',()=>turn(p+1),'outline',p+1<pages?'aria-label="Next"':'disabled')+'</div>';
+ }
+ const pageSize=()=>innerHeight<440?1:innerHeight<630?2:3;
  function screen(title,back,make,kicker='İngilizce Kitaplığı',top=true,cover=''){
    stop();page=medContext=0;header();links=[];
    app.innerHTML=`<section id="academy"><div class="studyHead">${btn('‹ Geri',back)}<span>${esc(kicker)}</span>${btn('Ana sayfa',launchHome)}</div><h1>${cover}${esc(title)}</h1>${make()}</section>`;
+   ea('academy').onchange=e=>links[e.target.dataset.choice]?.(e.target);
    ea('academy').onclick=e=>{
     const b=e.target.closest('button[data-act]');
     if(b&&!b.disabled)links[b.dataset.act]?.(b);
@@ -58,13 +69,13 @@ const Academy=(()=>{
  }
  function pick(group){
    screen(labels[group],launchHome,()=>`${group==='core'?shortcuts():''}<div class="box"><h2>Ne çalışmak istersin?</h2><p>Rehberli derste önce kelimeleri öğren, ardından kuralı incele ve cümle kur. Tek beceri seçersen yalnız o çalışmayı görürsün.</p>
-   ${cards([['Adım adım','Rehberli ders'],['Anlam ve tekrar','Sadece kelime'],['Kural ve örnek','Sadece gramer'],['Parçaları sırala','Cümle kur'],['Sesli tekrar','Telaffuz'],['Mevcut etkinlikler',group==='school'?'Sınıf seç':group==='ear'?'Dinleme dersleri':group==='core'?'Okuma atölyesi · 120 metin':'Karma çalışma']],i=>i===5?go(areas[group]):list(group,i))}</div>`,labels[group]);
+   ${cards([['Adım adım','Rehberli ders'],['Anlam ve tekrar','Sadece kelime'],['Kural ve örnek','Sadece gramer'],['Parçaları sırala','Cümle kur'],['Sesli tekrar','Telaffuz'],['Mevcut etkinlikler',group==='school'?'Sınıf seç':group==='ear'?'Dinleme dersleri':group==='core'?'Okuma atölyesi · 360 metin':'Karma çalışma']],i=>i===5?go(areas[group]):list(group,i))}</div>`,labels[group]);
  }
  function shortcuts(){
    return `<div class="studyBar"><button class="classLaunch" onclick="Classroom.open('core0')">${Classroom.label('core0')}</button><button class="primary" onclick="Academy.plan()">30 günlük plan</button><button onclick="Academy.shelf()">Kitaplarım</button><button onclick="Academy.list('social')">Günlük ve sosyal</button></div>`;
  }
  function shelf(){
-   const books=[['Temel gramer','A1–A2'],['Orta düzey gramer','B1–B2'],['Karma gramer','A1–C2'],['Kelime çalışması','A1–C2'],['İş İngilizcesi','Ofis ve e-posta'],['Okuma atölyesi','102 + 18 metin'],['Günlük ve sosyal','30 ders']];
+   const books=[['Temel gramer','A1–A2'],['Orta düzey gramer','B1–B2'],['Karma gramer','A1–C2'],['Kelime çalışması','A1–C2'],['İş İngilizcesi','Ofis ve e-posta'],['Okuma atölyesi','360 metin'],['Günlük ve sosyal','90 ders']];
    screen('Kitaplarım',()=>pick('core'),()=>`<p>Bir konu seçerek derse başla veya bir metin açıp kaldığın yerden oku.</p>`+cards(books.map(([a,b])=>[b,a]),i=>[
     ()=>list('core',2,0,[0,1]),()=>list('core',2,2,[2,3]),()=>list('core',2),()=>list('words',1),()=>list('business'),()=>fables(),()=>list('social')
    ][i]()));
@@ -81,17 +92,21 @@ const Academy=(()=>{
  const tag=(g,l)=>g==='kids'?kidSteps()[l]:levels[l];
  function texts(g,l){
   const entries=sourceShelf[g]?.[l]||[];
-  return entries.filter(x=>x[2]).map(([title,url,text,owner,license],i)=>({g,l,i,title,url,text,owner,license,id:'reading-'+g+'-'+l+'-'+i,extra:entries.filter(x=>!x[2])[i]}))
+  const original=entries.filter(x=>x[2]).map(([title,url,text,owner,license],i)=>({g,l,i,title,url,text,owner,license,id:'reading-'+g+'-'+l+'-'+i,extra:entries.filter(x=>!x[2])[i]}))
+  return original.concat((CoursePlus.briefs[g+'-'+l]||[]).map((item,n)=>{
+   const i=n+original.length;
+   return {...item,g,l,i,id:'reading-'+g+'-'+l+'-'+i};
+  }))
  }
  const finished=r=>!!mark().completed[r.id];
  function reading(group,l,i=0,back=launchHome){
   const readings=texts(group,l),r=readings[i];if(!r)return back();
   const en=englishMode,tr=(a,b)=>en?b:a;
-  const attr=()=>'<details><summary>'+tr('Metin bilgisi','Text credits')+'</summary><small>'+esc(r.owner)+(r.owner.includes('Wikipedia')?tr(' katkıda bulunanları',' contributors'):'')+' · '+tr('Alıntı, dipnotlar çıkarıldı','Excerpt, references omitted')+' · <a target="_blank" rel="noopener noreferrer" href="'+r.url+'">'+tr('Orijinal','Original')+' ↗</a> · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/'+r.license+'/">CC '+r.license.replace('/',' ').toUpperCase()+'</a></small></details>';
+  const attr=()=>r.original?'<small>TikLiona</small>':'<details><summary>'+tr('Metin bilgisi','Text credits')+'</summary><small>'+esc(r.owner)+(r.owner.includes('Wikipedia')?tr(' katkıda bulunanları',' contributors'):'')+' · '+tr('Alıntı, dipnotlar çıkarıldı','Excerpt, references omitted')+' · <a target="_blank" rel="noopener noreferrer" href="'+r.url+'">'+tr('Orijinal','Original')+' ↗</a> · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/'+r.license+'/">CC '+r.license.replace('/',' ').toUpperCase()+'</a></small></details>';
   const line=r.text,parts=line.split(/\s+/),indices=parts.map((_,j)=>j).filter(j=>/^[A-Za-z]{3,}[.,!?]?$/.test(parts[j])&&!/^(the|and|are|that|this|with|from|for|have|has)$/i.test(parts[j]));
-  const at=indices[Math.floor(indices.length/2)]??parts.length-1;
+  const at=r.original?parts.findIndex(w=>w.replace(/[^A-Za-z]/g,'')===r.key):indices[Math.floor(indices.length/2)]??parts.length-1;
   const key=parts[at].replace(/[^a-zA-Z'-]/g,'');
-  const listen=()=>hear(line);
+  const listen=()=>hear(line,group==='ear'&&r.original?{group}:null);
   const child=group==='kids',area=child?'kid':group==='medical'?'med':group==='software'?'dev':'book';
   const title=tag(group,l)+' · '+(labels[group]||({words:tr('Kelime ve gramer','Words and grammar'),trip:tr('Zaman yolculuğu','Time travel')})[group]);
   function done(){
@@ -99,7 +114,7 @@ const Academy=(()=>{
     screen(r.title,back,()=>'<div class="box embeddedText"><strong>✓ '+tr('Okuma tamamlandı','Reading complete')+'</strong><p lang="en">'+esc(line)+'</p>'+btn(tr('Derslere dön','Back to lessons'),back,'primary')+(i+1<readings.length?btn(esc(readings[i+1].title)+' →',()=>reading(group,l,i+1,back)):'')+'</div>',title)
   }
   const prompts=[["What am I doing?|Singing|Reading|Running","Who is singing?|The speaker|A dog|Two friends"],["What kind of food is mentioned?|Cat food|Bird food|Dog food","How many types are there?|Many|Only one|Exactly two"],["Where are dogs found?|All over the world|Only in cities|Only on farms","When is this true?|Today|Only in the past|Next year"],["Who carries the tray?|Tom|Sam|Ben","What is on the tray?|Ripe bananas|Green apples|Fresh bread"],["Where are these things often found?|In a park|At a station|In a shop","What can people sit on there?|Benches|Trees|Ponds"],["What form of transport is described?|Passenger trains|Buses|Ships","How is the journey usually described?|Comfortable|Dangerous|Difficult"],["Who worked with the girl?|Her mother|Her aunt|Her sister","Where did they work?|In the fields|At a market|In a school"],["How are oral tales passed on?|By word of mouth|In writing only|Through photographs","Which other form is mentioned?|Literary|Musical|Architectural"],["What has become part of English sayings?|The morals|The authors’ names|The illustrations","How familiar are many of these fables?|Well known|Almost forgotten|Known only to experts"],["Which city is the setting?|Nairobi|Lagos|Cairo","What did the boys lack?|A home|A city to live in|A group of companions"],["What kind of writing is a short story?|Narrative fiction|A factual report|A verse dictionary","How long does it typically take to read?|One sitting|Several weeks|A whole year"],["Which restriction is rejected?|Only old material counts|Only new material counts|Only songs count","What can folklore also include by implication?|Contemporary material|Obsolete material alone|Ancient texts exclusively"],["Who is the Honeyguide?|Ngede|Gingile|An unnamed man","How is Gingile described?|Greedy|Generous|Timid"],["Which larger work contains the allegory?|The Republic|The Odyssey|The Symposium","Whose example is cited?|Plato’s|Homer’s|Aristotle’s"],["What often informs new satire?|Earlier satire|Weather reports|Scientific data","What does reprising suggest here?|Reusing familiar elements|Avoiding all conventions|Discarding earlier work"],["Whose death is mentioned?|Simbegwire’s mother’s|Simbegwire’s sister’s|Simbegwire’s father’s","How did Simbegwire react?|With sorrow|With relief|With amusement"],["How do flashbacks move through time?|Backward|Forward|Without a shift","What must the audience grasp?|The underlying chronology|The author’s biography|The ending in advance"],["Which tradition does modernism often reject?|Nineteenth-century realism|Ancient epic poetry|Medieval allegory","Which qualification is central to this claim?|How realism is defined|Where a novel was printed|Who first read the text"]];
-  if(group==='core'){
+  if(group==='core'&&!r.original){
     const tasks=prompts[l*3+i].map(t=>t.split('|'));
     const hidden=parts.map((part,j)=>j===at?part.replace(key,'_____'):part).join(' ');
     const pool=[...new Set(parts.map(x=>x.replace(/[^a-zA-Z'-]/g,'')).filter(x=>x&&x.toLowerCase()!==key.toLowerCase()))];
@@ -120,7 +135,7 @@ const Academy=(()=>{
   }
   function quiz(){
     const hidden=parts.map((part,j)=>j===at?part.replace(key,'_____'):part).join(' ');
-    const options=[...new Set([key,...readings.filter(x=>x!==r).map(x=>x.text.match(/[A-Za-z]{3,}/g)?.at(-1)),...parts.map(s=>s.replace(/[^a-zA-Z'-]/g,''))].filter(x=>x&&x.length>1))].filter((x,j,a)=>a.findIndex(y=>x.toLowerCase()===y.toLowerCase())===j).slice(0,3);
+    const options=r.original?[key,...mix(readings.filter(x=>x.original&&x!==r&&!line.toLowerCase().includes(x.key.toLowerCase())).map(x=>x.key)).slice(0,2)]:[...new Set([key,...readings.filter(x=>x!==r).map(x=>x.text.match(/[A-Za-z]{3,}/g)?.at(-1)),...parts.map(s=>s.replace(/[^a-zA-Z'-]/g,''))].filter(x=>x&&x.length>1))].filter((x,j,a)=>a.findIndex(y=>x.toLowerCase()===y.toLowerCase())===j).slice(0,3);
     let locked=false;
     function check(b,x){
       if(locked)return;locked=true;const ok=x===key;
@@ -139,10 +154,10 @@ const Academy=(()=>{
    const topics=school?['9. sınıf','10. sınıf','11. sınıf','12. sınıf']:social?['Tümü','Günlük','WhatsApp','Gmail','Instagram','X','Facebook']:null;
    const indices=kids?[0,1,2]:range||[0,1,2,3,4,5];
    if(!indices.includes(l))l=indices[0];
-   let lessons=basic?[...syllabus.core,...Array.from({length:60},(_,i)=>story(i))]:syllabus[group].slice();
+   let lessons=basic?[...syllabus.core,...Array.from({length:60},(_,i)=>story(i)),...syllabus.words]:syllabus[group].slice();
    if(group==='business')lessons.push(...syllabus.social.filter(t=>t.title.startsWith('Gmail')));
-   if(school)lessons=lessons.filter(t=>Math.floor(t.i/8)===filter&&t.level===levels[l]);
-   else if(kids)lessons=lessons.filter(t=>Math.floor(t.i/2)===l);
+   if(school)lessons=lessons.filter(t=>(t.band??Math.floor(t.i/8))===filter&&t.level===levels[l]);
+   else if(kids)lessons=lessons.filter(t=>(t.band??Math.floor(t.i/2))===l);
    else lessons=lessons.filter(t=>t.level===levels[l]);
    if(social&&filter)lessons=lessons.filter(t=>t.title.startsWith(topics[filter]));
    const levelsHere=[l];
@@ -152,19 +167,24 @@ const Academy=(()=>{
    const items=lessons.filter(t=>!t.brief);
    readings.forEach((r,j)=>items.splice(Math.min(j*2+1,items.length),0,r));
    items.unshift(...cases);
-   const size=innerWidth<700||innerHeight<720?3:6,pages=Math.max(1,Math.ceil(items.length/size));
+   const size=pageSize(),pages=Math.max(1,Math.ceil(items.length/size));
    p=Math.min(p,pages-1);
    const reload=()=>list(group,mode,l,range,filter,p);
    const back=()=>range||basic||['social','business'].includes(group)?shelf():exam?liseHome():pick(group);
-   function open(i){const item=items[i];if(item.url)return reading(item.g,item.l,item.i,reload);study(item,mode,reload,i+1<items.length?()=>open(i+1):null)}
+   function open(i){const item=items[i];if(item.g)return reading(item.g,item.l,item.i,reload);study(item,mode,reload,i+1<items.length?()=>open(i+1):null)}
+   const questions=t=>t.g?t.g==='core'&&!t.original?3:1:mode===0?t.brief?t.checks.length:t.words.length+2:mode===1?t.words.length:1;
    screen(labels[group]||'Kelime çalışması',back,()=>`
-    ${basic?'':choices(modes,mode,i=>list(group,i,l,range,filter))}
-    ${topics?choices(topics,filter,i=>list(group,mode,school?2:l,range,i)):''}
-    ${choices(indices.map(i=>tag(group,i)),indices.indexOf(l),i=>list(group,mode,indices[i],range,filter))}
-    ${school?btn('12. sınıf · Sınav tekrarı',()=>list('exam',mode,2)):''}
-    ${cards(items.slice(p*size,p*size+size).map(t=>t.url?[tag(t.g,t.l)+' · '+(finished(t)?'✓ ':'')+(englishMode?'Reading':'Okuma'),t.title]:[ (kids?tag(group,l):t.level)+' · '+(mark().completed[t.id+'-'+mode]?'✓ Tamamlandı':t.brief&&mode===0?(englishMode?'Work scenario':'İş senaryosu'):modes[mode]),t.title]),i=>open(p*size+i))}
-    ${pages>1?'<div class="studyActions">'+btn('‹',()=>{p--;reload()},'outline',p?'aria-label="Previous"':'disabled')+'<b>'+(p+1)+' / '+pages+'</b>'+btn('›',()=>{p++;reload()},'outline',p+1<pages?'aria-label="Next"':'disabled')+'</div>':''}
-    ${group==='core'?shortcuts():''}`,modes[mode]);
+    <div class="rc rcShelf">
+     <div class="courseFilters">
+      ${basic?'':select(modes,mode,i=>list(group,i,l,range,filter),'Çalışma türü')}
+      ${topics?select(topics,filter,i=>list(group,mode,school?2:l,range,i),'Konu') :''}
+      ${select(indices.map(i=>tag(group,i)),indices.indexOf(l),i=>list(group,mode,indices[i],range,filter),'Seviye')}
+      ${school?btn('Sınav',()=>list('exam',mode,2)):''}
+     </div>
+     ${items.slice(p*size,p*size+size).map((t,k)=>btn(tile(t,p*size+k+1,questions(t),t.g?finished(t):mark().completed[t.id+'-'+mode]),()=>open(p*size+k),'outline rcTile')).join('')}
+     ${arrows(p,pages,i=>{p=i;reload()})}
+     ${group==='core'?'<details><summary>'+(englishMode?'More activities':'Diğer çalışmalar')+'</summary>'+shortcuts()+'</details>':''}
+    </div>`,tag(group,l)+' · '+items.length+(englishMode?' lessons':' ders'));
  }
 function workPractice(t,back,next){
    const tr=(a,b)=>englishMode?b:a;
@@ -238,7 +258,7 @@ function study(t,mode,back,next=null,day=null){
      if(part==='terms')return `<h2>Kelimeleri tanı</h2>${glossary(t)}${btn('Kendini dene →',advance,'primary')}`;
      if(Number.isInteger(part)){
        const [en,tr]=t.words[order[part]];
-       return ask(en,t.words.map(w=>w[1]),tr,en+' — '+tr);
+       return ask(t.context?sentence(t)+' → '+en:t.group==='words'?t.title+' → '+en:en,t.words.map(w=>w[1]),tr,en+' — '+tr);
      }
      if(part==='rule')return `<h2>${t.passage?'Metinde gör':'Kuralı keşfet'}</h2>${t.passage?`<p lang="en">${esc(t.passage)}</p><details><summary>Türkçesi</summary>${esc(t.translation)}</details>`:''}${note(t)}${btn('Kuralı uygula →',advance,'primary')}`;
      if(part==='grammar'){
@@ -276,21 +296,23 @@ function study(t,mode,back,next=null,day=null){
    }
    return result;
  }
- function plan(l=levelIndex()){
+ function plan(l=levelIndex(),p=0){
    const days=schedule(l),history=mark().days,id=i=>levels[l]+'-'+i;
    function open(i){
-     const t=days[i],back=()=>plan(l);
+     const t=days[i],back=()=>plan(l,Math.floor(i/size));
      study(t,t.group==='review'?1:0,back,i<29?()=>open(i+1):null,id(i));
    }
    const count=days.filter((_,i)=>history[id(i)]).length;
    const next=days.findIndex((_,i)=>!history[id(i)]);
-   const tags={core:'Dil bilgisi',story:'Okuma',social:'İletişim',ear:'Dinleme',medical:'Tıp',software:'Yazılım',business:'İş hayatı',review:'Tekrar'};
-   screen('30 günlük plan',launchHome,()=>`
-    ${choices(levels,l,i=>{mark().level=i;save();plan(i)})}
-    <div class="box"><h2>${levels[l]} · ${count} / 30 gün</h2><progress max="30" value="${count}"></progress>
-     <p>Günde bir ders çalış. Altıncı günlerde önceki kelimeleri hatırla. Daha çok pratik için her gün bir metin seç.</p>
-     <div class="studyActions">${next<0?'<strong>Tüm günleri tamamladın!</strong>':btn(`Devam et · ${next+1}. gün`,()=>open(next),'primary')}${btn('Seviyeme göre oku',()=>sources(l))}${btn('102 metinden seç',()=>fables())}</div></div>
-    ${cards(days.map((t,i)=>[`${history[id(i)]?'✓ ':''}${i+1}. gün · ${tags[t.group]}`,t.title]),open)}`,levels[l]+' · Öğrenme planı');
+   const size=pageSize(),pages=Math.ceil(30/size);
+   p=Math.min(p,pages-1);
+   screen('30 günlük plan',launchHome,()=>`<div class="rc rcShelf">
+    <div class="courseFilters">${select(levels,l,i=>{mark().level=i;save();plan(i)},'Seviye')}
+     ${next<0?'<b>✓</b>':btn(`Devam et · ${next+1}. gün`,()=>open(next),'primary')}
+     ${btn('Kitaplar',()=>fables())}</div>
+    ${days.slice(p*size,p*size+size).map((t,k)=>btn(tile(t,p*size+k+1,t.words.length+(t.group==='review'?0:2),history[id(p*size+k)]),()=>open(p*size+k),'outline rcTile')).join('')}
+    ${arrows(p,pages,n=>plan(l,n))}
+   </div>`,levels[l]+' · '+count+' / 30 gün');
  }
  function termsFor(text){
    const words=[...new Set(text.toLowerCase().match(/[a-z]+/g))];
@@ -316,8 +338,9 @@ function study(t,mode,back,next=null,day=null){
  ['THE GOLDEN BIRD',['Every morning the gardener counted the apples on the king’s favourite tree. They were made of gold, and each morning there was one less. His two older sons tried to guard the tree, but both fell asleep before midnight.','The youngest son wanted to catch the thief. He sat under the branches and listened to the leaves. As the clock struck twelve, a golden bird landed above him. He saw its beak close around an apple.','He fired an arrow. The visitor escaped, leaving a single feather behind. At breakfast the gardener carried it to the palace. The king took one look and decided that a feather would never be enough. Now he wanted the whole bird.']],
  ['THE TRAVELLING MUSICIANS',['An old donkey left the farm to make a living as a musician. Along the way he met a tired dog, a cat and a rooster. Each had lost a place to sleep. Together they imagined the wonderful band they could become.','At night the rooster climbed a tree and spotted a light between the branches. The four friends left the road and followed the light to a cottage. Through the window they saw robbers eating a magnificent supper.','The animals stood on one another’s backs and began their concert. The robbers heard such a terrible noise that they ran away. For the first time in days the friends had a warm meal and a roof over their heads. Their music had finally earned them a home.']]
  ];
- const bookOrder=[12,11,6,68,9,61,13,56,41,22,46,39,23,8,10,5,7,51,15,4,2,71,47,100,70,44,16,36,17,3,67,0,49,83,72,58,19,81,21,101,87,43,40,50,48,53,30,91,77,59,18,99,73,76,79,88,96,75,42,57,62,1,33,14,63,84,92,45,28,97,64,78,80,95,20,82,37,32,65,52,94,38,35,90,24,74,25,27,26,85,98,66,54,29,86,55,93,31,60,34,89,69];
- const bookLevel=i=>Math.floor(bookOrder.indexOf(i)/17);
+ const originalOrder=[12,11,6,68,9,61,13,56,41,22,46,39,23,8,10,5,7,51,15,4,2,71,47,100,70,44,16,36,17,3,67,0,49,83,72,58,19,81,21,101,87,43,40,50,48,53,30,91,77,59,18,99,73,76,79,88,96,75,42,57,62,1,33,14,63,84,92,45,28,97,64,78,80,95,20,82,37,32,65,52,94,38,35,90,24,74,25,27,26,85,98,66,54,29,86,55,93,31,60,34,89,69];
+ const bookOrder=Array.from({length:6},(_,l)=>originalOrder.slice(17*l,17*l+17).concat(Array.from({length:40},(_,i)=>102+40*l+i))).flat();
+ const bookLevel=i=>Math.floor(bookOrder.indexOf(i)/57);
  function readingNext(){const m=mark();return bookOrder.find(i=>m.readProgress?.[i])??bookOrder.find(i=>!m.readScores?.[i])??bookOrder[0]}
  async function fables(query='',unread=false,direct=null){
   const en=englishMode,tr=(a,b)=>en?b:a,m=mark(),scores=m.readScores??={},resume=m.readProgress??={};
@@ -327,20 +350,20 @@ function study(t,mode,back,next=null,day=null){
   const pending=ea('fetchBooks');
   try{await books()}catch{if(pending.isConnected)pending.textContent=tr('Metinler yüklenemedi. Tekrar dene.','Could not load readings. Try again.');return}
   if(!pending.isConnected)return;
-  const all=anthology.concat(extraReadings);
-  const rows=levels.map((_,l)=>[...texts('core',l),...bookOrder.slice(l*17,l*17+17)]);
+  const size=pageSize(),all=anthology.concat(extraReadings,CoursePlus.stories.map(r=>[r.title,[r.text]]));
+  const rows=levels.map((_,l)=>[...texts('core',l).filter(r=>!r.original),...bookOrder.slice(l*57,l*57+57)]);
   const done=i=>typeof i==='object'?finished(i):!!scores[i];
-  const name=i=>typeof i==='object'?i.title:all[i][0].toLowerCase().replace(/(^|\s)[a-z]/g,x=>x.toUpperCase());
-  let l=Number.isInteger(direct)?bookLevel(direct):0,p=direct==null?0:Math.floor(rows[l].indexOf(direct)/3);
+  const name=i=>typeof i==='object'?i.title:i>=102?all[i][0]:all[i][0].toLowerCase().replace(/(^|\s)[a-z]/g,x=>x.toUpperCase());
+  let l=Number.isInteger(direct)?bookLevel(direct):0,p=direct==null?0:Math.floor(rows[l].indexOf(direct)/size);
   function open(i){if(typeof i==='object')reading('core',i.l,i.i,catalog);else read(i)}
   function catalog(){
    const row=rows[l],subset=row.filter(i=>(!unread||!done(i))&&(!query||name(i).toLowerCase().includes(query.toLowerCase())));
-   const pages=Math.max(1,Math.ceil(subset.length/3));p=Math.max(0,Math.min(p,pages-1));
+   const pages=Math.max(1,Math.ceil(subset.length/size));p=Math.max(0,Math.min(p,pages-1));
    screen(label,launchHome,()=>`
    <div class="rc rcShelf">
    <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px">${levels.map((v,k)=>btn(v,()=>{l=k;p=0;query='';catalog()},l===k?'primary':'outline','aria-pressed="'+(l===k)+'" style="min-width:0;padding:6px!important"')).join('')}</div>
    <div class="rcTop"><b>${levels[l]} · ${row.filter(done).length} / ${row.length} ${tr('ders','lessons')}</b>${btn(unread?tr('Tümü','All'):tr('Kalanlar','Remaining'),()=>{unread=!unread;p=0;catalog()})}</div>
-   ${subset.slice(p*3,p*3+3).map(i=>btn(bookCover(name(i),l,row.indexOf(i))+'<strong>'+esc(name(i))+'<small>'+String(row.indexOf(i)+1).padStart(2,'0')+' · '+(typeof i==='object'?3:6)+tr(' soru',' questions')+(done(i)?' · ✓':resume[i]?.q?' · '+tr('Devam et','Resume'):'')+'</small></strong><span>→</span>',()=>open(i),'outline rcTile')).join('')||tr('Sonuç yok','No results')}
+   ${subset.slice(p*size,p*size+size).map(i=>btn(bookCover(name(i),l,row.indexOf(i))+'<strong>'+esc(name(i))+'<small>'+(en?'Lesson ':'Ders ')+String(row.indexOf(i)+1).padStart(2,'0')+' · '+(typeof i==='object'?3:6)+tr(' soru',' questions')+(done(i)?' · ✓':resume[i]?.q?' · '+tr('Devam et','Resume'):'')+'</small></strong><span>→</span>',()=>open(i),'outline rcTile')).join('')||tr('Sonuç yok','No results')}
    <div class="rcTop">${btn('‹',()=>{p--;catalog()},'outline',p?'aria-label="Previous"':'disabled')}<b>${p+1} / ${pages}</b>${btn('›',()=>{p++;catalog()},'outline',p+1<pages?'aria-label="Next"':'disabled')}</div>
    <details ${query?'open':''}><summary>${tr('Metin ara ve diğer çalışmalar','Search and more activities')}</summary><div class="rcTop"><input id="rcSearch" type="search" placeholder="${tr('Bu seviyede ara','Search this level')}">${btn(tr('Çalışmalar','Activities'),()=>pick('core'))}${btn(tr('Gramer','Grammar'),grammarHome)}</div></details></div>`,tr('Okuma çalışmaları','Reading practice'));
    const search=ea('rcSearch');search.value=query;search.oninput=()=>{query=search.value;p=0;catalog();ea('rcSearch').closest('details').open=true;ea('rcSearch').focus()};
@@ -361,11 +384,12 @@ function study(t,mode,back,next=null,day=null){
     const part=chunks.findIndex((_,j)=>chunks.slice(0,j+1).join(' ').length>=raw.slice(0,x.index).trim().replace(/\s+/g,' ').length+1);
     return {part:Math.max(0,part),ask:k===4?'Listen and type the missing word.':k<2?'Which word completes the original passage?':'Type the missing word from the text.',line:extract(x,true),answer,options:k<2?mix([answer,...mix(pool).slice(0,2)]):null,proof:extract(x),audio:k===4}
    });
-   const [ask,answer,...others]=readingChecks[i];
-   qs.push({ask,answer,options:mix([answer,...others]),proof:readingClues[i]});
+   const detail=offset=>CoursePlus.stories[40*bookLevel(i)+(i-102+offset)%40].text.split(/(?<=[.!?])\s+/)[1];
+   const [ask,answer,...others]=readingChecks[i]||['Which sentence appears in “'+title+'”?',detail(0),detail(1),detail(2)];
+   qs.push({ask,answer,options:mix([answer,...others]),proof:readingClues[i]||answer});
    if(!data.version){qs.splice(2,0,qs.pop())}const speech=(data.version?[0,2,4]:[0,3,5]).map(k=>qs[k].proof.replace(/[^a-zA-Z’' -]/g,' ').replace(/\s+/g,' ').trim());
-   const back=()=>{l=bookLevel(i);if(!query&&!unread)p=Math.floor(rows[l].indexOf(i)/3);save();catalog()};
-   const show=make=>screen(name(i),back,()=>'<div class="rc">'+make()+'</div>',levels[bookLevel(i)]+' · '+label,true,bookCover(name(i),bookLevel(i),bookOrder.indexOf(i)%17+3));
+   const back=()=>{l=bookLevel(i);if(!query&&!unread)p=Math.floor(rows[l].indexOf(i)/size);save();catalog()};
+   const show=make=>screen(name(i),back,()=>'<div class="rc">'+make()+'</div>',levels[bookLevel(i)]+' · '+label,true,bookCover(name(i),bookLevel(i),bookOrder.indexOf(i)%57+3));
    function passage(review=false){
     const line=chunks[data.part];
     show(()=>`<div class="rcTop"><b>${data.part+1} / ${chunks.length}</b>${btn('▷ '+tr('Dinle','Listen'),()=>sound(line))}${btn(tr('Notum','Notes'),note)}</div>
@@ -373,12 +397,12 @@ function study(t,mode,back,next=null,day=null){
     <div class="rcTop">${btn('‹',()=>{data.part--;save();passage(review)},'outline',data.part?'aria-label="Previous"':'disabled')}
     ${data.part<chunks.length-1?btn(tr('Sonraki','Next')+' ›',()=>{data.part++;save();passage(review)},'primary'):''}
     ${review||data.part===chunks.length-1?btn(tr('Sorular','Questions')+' →',quiz,'primary'):''}</div>
-    <small>${i<100?'100 Moral Stories · Akramulla Syed':'<a href="https://www.gutenberg.org/ebooks/2591" target="_blank" rel="noopener">Grimm · Project Gutenberg ↗</a> · '+tr('Uyarlama','Adaptation')}</small>`);
+    <small>${i>=102?'TikLiona':i<100?'100 Moral Stories · Akramulla Syed':'<a href="https://www.gutenberg.org/ebooks/2591" target="_blank" rel="noopener">Grimm · Project Gutenberg ↗</a> · '+tr('Uyarlama','Adaptation')}</small>`);
    }
    function note(){show(()=>'<textarea id="rcNote" rows="4" maxlength="600" aria-label="Notes"></textarea>'+btn(tr('Metne dön','Back to reading'),()=>passage(data.q>0)));ea('rcNote').value=m.notes[i]||'';ea('rcNote').oninput=e=>{m.notes[i]=e.target.value;save()}}
    function quiz(){
     const q=qs[data.q];
-    if(!q){show(()=>'<h2>'+tr('Sesli tekrar','Speaking practice')+'</h2><p>'+tr('Metinden üç parçayı sesli tekrar et.','Repeat three excerpts from the text.')+'</p>'+btn(tr('Başla','Start'),()=>oralFinal(speech,finish),'primary'));return}
+    if(!q){show(()=>'<h2>'+tr('Sesli tekrar','Speaking practice')+'</h2><p>'+tr('Metinden üç parçayı sesli tekrar et.','Repeat three excerpts from the text.')+'</p>'+btn(tr('Başla','Start'),()=>oralFinal(speech,finish),'primary')+(i>=102?btn(tr('Bitir','Finish'),()=>finish(false)):''));return}
     const answered=data.answers.length>data.q,ok=data.answers[data.q];
     function check(v){if(answered||!v.trim())return;const good=v.trim().toLowerCase()===q.answer.toLowerCase();voyageLog('Okuma',title,good,['fable',i],null,data.q);data.answers.push(good);data.choice=v;save();quiz();travelCheer(good)}
     show(()=>`<div class="rcTop"><b>${data.q+1} / 6</b>${btn(tr('Metne bak','Review text'),()=>{data.part=qs[data.q].part??0;passage(true)})}${q.audio?btn('▷ Listen',()=>sound(q.proof),'primary'):''}</div>
@@ -394,7 +418,7 @@ function study(t,mode,back,next=null,day=null){
     if(!state.dates.includes(date()))state.dates.push(date());save();
     show(()=>'<h2>'+tr('Okuma tamamlandı','Reading complete')+'</h2><p>'+n+' / 6 · +'+points+' XP</p>'+(deferred?'<p>'+tr('Sesli tekrar ertelendi.','Speaking practice postponed.')+'</p>':'')+btn(tr('Tekrar çöz','Retry'),()=>read(i))+(bookOrder.indexOf(i)<bookOrder.length-1?btn(tr('Sonraki metin','Next reading'),()=>read(bookOrder[bookOrder.indexOf(i)+1]),'primary'):'')+btn(tr('Liste','List'),catalog));travelFinish(true,n===6?6:0)
    }
-   quiz()
+   if(i>=102&&!data.q&&!data.answers.length)passage();else quiz()
   }
   if(Number.isInteger(direct))read(direct);else catalog()
  }
@@ -422,7 +446,7 @@ function study(t,mode,back,next=null,day=null){
  }
  function revisit(group,i,mode){
    const t=group==='story'?story(i):syllabus[group]?.[i];
-   if(t)study(t,mode,launchHome);else launchHome()
+   if(t)study(t,group==='words'?1:mode,launchHome);else launchHome()
  }
- return {readingLabel:()=>levels[bookLevel(readingNext())]+" · "+(bookOrder.indexOf(readingNext())%17+4),reading,texts,revisit,fables,readingNext,pick,tools,intro,shortcuts,shelf,list,plan,defer,reminder,schedule};
+ return {tile,readingLabel:()=>levels[bookLevel(readingNext())]+" · "+(bookOrder.indexOf(readingNext())%57+4),reading,texts,revisit,fables,readingNext,pick,tools,intro,shortcuts,shelf,list,plan,defer,reminder,schedule};
 })();

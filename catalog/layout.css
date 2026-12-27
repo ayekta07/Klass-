@@ -1,0 +1,168 @@
+html:has(.courseWindow),body:has(.courseWindow){overflow:clip!important;overscroll-behavior:none;height:100dvh!important;min-height:0!important}
+body:has(.courseWindow):after{display:none!important}
+.courseWindow{position:fixed;inset:var(--start) 0 0;overflow:clip}
+.courseLeaf{display:flow-root;position:relative;top:var(--leaf,0px);clip-path:inset(calc(0px - var(--leaf,0px)) 0 var(--cut,0px))}
+body .courseWindow main#app{padding-block:8px!important;margin-block:0!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:visible!important}
+.courseWindow #discover{margin-top:4px;padding-block:8px}
+body #app #academy{margin:0 auto;max-width:760px}
+body #app #academy:has(.rcShelf){max-width:720px}
+body #app #academy .studyHead{margin:0;gap:4px}
+body #app #academy h1{margin:10px 0 14px;line-height:1.16;font-size:clamp(20px,3.4dvh,29px)}
+body #app #academy .rcShelf{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(7px,1.6dvh,14px);margin:0 auto}
+body #app #academy .rcShelf button.rcTile,body #app :is(.ccards,.textPills,.littleLevels) button:has(.lessonArt),#clockTrip .ctActions button:has(.lessonArt){
+ display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto;gap:12px;padding:7px 15px 7px 7px!important;
+ align-items:center;text-align:left;line-height:1.24;min-height:0!important;width:100%;max-width:none;white-space:normal;overflow-wrap:anywhere
+}
+body .lessonArt{position:relative;display:inline-block;vertical-align:middle;overflow:hidden;isolation:isolate;flex:none;width:clamp(44px,9dvh,82px)!important;height:clamp(44px,9dvh,82px)!important;aspect-ratio:1;border-radius:14px;pointer-events:none;padding:0!important}
+body .lessonArt img{position:absolute!important;display:block;width:800%!important;height:800%!important;max-width:none!important;max-height:none!important;object-fit:fill;margin:0!important;padding:0!important;border-radius:0!important}
+body #app #academy .rcTile strong{padding:0;font-size:clamp(15px,2dvh,19px)}
+body #app #academy .rcTile small,body button:has(.lessonArt) strong small{display:block;font-size:13px;font-weight:500;margin-top:4px;color:inherit}
+body #app #academy .rcTile>span:last-child{font-size:21px}
+body #app #academy .rcShelf .rcTop{flex-wrap:nowrap;gap:5px}
+body #app #academy .rcTop button{min-width:44px;margin:0}
+body #app #academy .rcShelf input{width:20px;min-width:0}
+body #app #academy .courseFilters{display:flex;gap:6px}
+body #app #academy .courseFilters>*{flex:1 1 0;min-width:0;width:0;padding:6px!important;min-height:38px}
+body #app #academy .courseFilters select{font:inherit;font-size:14px;border-radius:12px}
+body #app #academy h1:has(.lessonArt){display:flex;align-items:center;gap:10px}
+body #app #academy h1 .lessonArt,body #app #clinic .lessonArt,#clockTrip .lessonArt{width:44px!important;height:44px!important;border-radius:10px}
+body #app .textPills,#clockTrip .ctActions:has(.lessonArt){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:7px}
+body #app .lise-card>.lessonArt,body #app .medopen>.lessonArt{margin-right:10px}
+body #app #academy .studyTerms>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+body #app #academy .studyTerms>div>*{min-width:0}
+body #app #academy :is(.rc,.studyActions,.studyHead) button{max-width:100%}
+body #app #academy .studyCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body #app #academy .studyCard{min-height:68px;padding:10px;gap:4px}
+body #app #academy .rcText{max-height:none;overflow:visible}
+body #app .selfAssessment .selfChoices{max-height:none;overflow:visible;flex:auto}
+body #leafDock{padding-right:52px}
+body #leafDock button{line-height:1.15}
+@media(max-width:490px),(max-height:720px){
+ body #app #academy .studyHead button,body #app #academy .rcShelf button,body #app #academy .studyTerms button{min-height:36px;padding:6px 9px!important;font-size:13px}
+ body #app #academy .rcShelf button.rcTile{gap:8px;padding:5px 10px 5px 5px!important}
+ body #app #academy .studyHead{font-size:12px}
+ body #app #academy h1{margin:7px 0 9px}
+ body #app #academy .rcTile strong{font-size:14px}
+ body #app #academy .rcTile small{font-size:12px;margin-top:2px}
+ body #app #academy .rcShelf{font-size:14px;gap:7px}
+ body #app #academy .box{padding:12px;margin-block:7px}
+ body #app #academy .studyCard{padding:8px;min-height:54px}
+ body #app #academy .studyCard strong{font-size:14px}
+ body #app #academy .studyCard small{font-size:12px}
+ body #app #academy .studyActions{gap:6px;margin:7px 0}
+ body #app #academy .studyQuote{padding:9px;margin:9px 0;font-size:16px}
+ body #app #academy .studyTerms{font-size:14px;margin-bottom:10px}
+ body #app #academy .rcShelf details summary{font-size:13px}
+ body #app #academy .rcShelf .rcTop{font-size:13px}
+ body #app #academy .courseFilters select{font-size:13px}
+ body #leafDock{gap:4px;padding-inline:3px 43px}
+ body #leafDock button{font-size:12px;padding:6px}
+}
+@media(max-height:500px){
+ body #app #academy:has(.rcShelf) h1{font-size:16px;margin:3px 0}
+ body #app #academy .rcShelf{gap:4px}
+ body #app #academy .rcShelf button,body #app #academy .studyHead button,body #app #academy .courseFilters>*{min-height:30px!important;padding-block:3px!important}
+ body #app #academy .lessonArt{height:36px!important;width:36px!important}
+}
+@media(max-height:840px){
+ #timeClass:has(.tcTest:not([hidden])) :is(.tcSky,.tcCaption,.tcChapters){display:none}
+ #timeClass .tcSky{min-height:140px}
+ #timeClass .tcSlide{padding-block:36px 12px}
+ #timeClass .tcSlide strong{font-size:22px}
+ #timeClass .tcCaption{min-height:62px;font-size:14px}
+ #timeClass :is(.tcTop,.tcControls,.tcFoot,.tcCaption){padding-block:5px}
+}
+body main#app #clinic:has(.ccards) :is(.ccards,.textPills) strong{font-size:16px;line-height:1.2}
+body main#app #clinic:has(.ccards) :is(.ccards,.textPills) strong small{display:block;font-size:12px}
+body main#app #clinic .ccards{height:auto;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));grid-auto-rows:auto;gap:6px}
+body main#app #clinic .ccards button{height:auto;min-height:0!important}
+body:has(#leafDock:not([hidden])) #guideBtn:not([style*="top"]){bottom:3px!important;right:4px!important;max-width:40px;max-height:40px;padding:2px}
+body:has(#leafDock:not([hidden])) #guideBtn:not([style*="top"]) span{display:none}
+body:has(#leafDock:not([hidden])) #guideBtn:not([style*="top"]) img{width:32px;height:32px}
+body #app .launch .classLaunch{color:white!important}
+@media(max-height:620px){
+ #timeClass .tcSky{min-height:100px}
+ #timeClass .tcSlide{padding-block:25px 8px}
+ #timeClass .tcEra{top:6px}
+ #timeClass .tcCaption{font-size:13px;line-height:1.25}
+ #timeClass .tcSlide :is(small,span){font-size:11px}
+ #timeClass .tcActions button,#timeClass .tcActions select,#timeClass .tcChapters button,#timeClass .tcTop button,#timeClass .tcFoot button{min-height:30px;padding:4px}
+ #timeClass:has(.tcTest:not([hidden])) .tcControls{display:none}
+}
+@media(max-height:500px){
+ #timeClass .tcSky{display:none}
+ #timeClass .tcActions{display:flex;flex-wrap:nowrap}
+ #timeClass .tcActions>*{flex:1}
+ #timeClass .tcChapters{margin-bottom:2px}
+ #timeClass .tcFoot{padding-block:2px}
+ #app #academy:has(.rcShelf) .studyHead{margin-bottom:5px}
+ #app #academy:has(.rcShelf) h1{display:none}
+ #app #academy .rcShelf>div:first-child button{padding:3px!important}
+}
+body dialog[open]{overflow:hidden!important;overscroll-behavior:none;scroll-behavior:auto!important}
+body dialog.pagedModal[open]{box-sizing:border-box;height:var(--modal-size)!important;min-height:0!important;max-height:calc(100dvh - 62px)!important;bottom:52px!important}
+body dialog[open] .dialogPages:not([hidden]){
+ display:flex!important;position:fixed;inset:auto 0 4px;margin:auto;align-items:center;justify-content:center;gap:9px;width:max-content;max-width:99vw;
+ background:#243451;color:#fff;padding:5px 8px;z-index:999;border-radius:24px;font-size:14px;box-shadow:0 2px 12px #10172733
+}
+body dialog[open] .dialogPages[hidden]{display:none!important}
+body dialog[open] .dialogPages button{box-sizing:border-box;min-height:34px!important;min-width:42px!important;width:auto!important;height:34px!important;font:600 21px/1 sans-serif!important;padding:0 9px!important;margin:0!important;background:#425c88!important;color:white!important;border:1px solid #879ebc!important;border-radius:18px!important}
+body dialog[open] .dialogPages button:disabled{opacity:.45}
+body #guide[open] :is(.guideCopy,#guideProfile,#guideTour,.travelLayout,.travelLayout>section){overflow:visible!important;max-height:none!important;height:auto;flex:none}
+body #guide.touring[open]:not(.pagedModal){height:auto}
+body #guide.touring .travelLayout{grid-template-rows:auto}
+body #app .littleIntro .littleLevels:has(.lessonArt){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr))!important;gap:8px;margin:10px 0}
+body #app .littleIntro .littleLevels .littleLevel:has(.lessonArt){margin:0;min-height:0!important;height:auto!important;gap:8px}
+body #app .littleIntro .littleLevel .lessonArt{width:48px!important;height:48px!important}
+body #app .littleIntro .littleLevel strong{font-size:16px}
+body #app .littleIntro .littleLevel strong small{display:block;font-size:12px}
+body #app .littleIntro .littleLevel>span:last-child{font-size:18px}
+body #app .category-feature>.lessonArt{float:left;margin:3px 12px 4px 0;width:50px!important;height:50px!important}
+body #app .earHead h1 .lessonArt{margin-right:9px;width:48px!important;height:48px!important}
+body #app .launch .dailyTag:has(.lessonArt){display:flex;align-items:center;gap:4px;justify-content:flex-start}
+body #app .dailyTag .lessonArt{width:clamp(22px,3.5dvh,36px)!important;height:clamp(22px,3.5dvh,36px)!important;border-radius:7px}
+body #app .dailyTag .dailyName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body #app #academy .rcShelf .courseFilters:has(>:nth-child(4)){display:grid;grid-template-columns:1.3fr 1.15fr .8fr .8fr}
+body #app #academy .courseFilters:has(>:nth-child(4))>*{width:100%}
+@media(max-width:365px){
+ body #app #academy .rcShelf .courseFilters:has(>:nth-child(4)){grid-template-columns:1fr 1fr}
+}
+body #app .category-feature:has(.lessonArt){grid-template-columns:auto minmax(0,1fr) auto;gap:4px 8px}
+body #app .category-feature .lessonArt{grid-row:1/4;grid-column:1;margin:0}
+body #app .category-feature:has(.lessonArt) :is(.eyebrow,h2,p){grid-column:2}
+body #app .category-feature:has(.lessonArt) .primary{grid-column:3;grid-row:1/4;max-width:10em}
+body #app #academy .rcShelf .courseFilters select{max-width:none!important}
+body #app #academy .rcShelf .courseFilters:has(>:nth-child(4))>*{width:100%!important;max-width:none!important}
+body #app #academy .rcShelf button.rcTile{margin:0}
+body #app .cover:has(.lessonArt){display:grid;place-items:center}
+body #app #academy .rcShelf .rcTop button[aria-label]{padding-inline:16px!important}
+body #app .launch>.studyBar .classLaunch{color:white!important}
+@media(max-width:430px){
+ body #app .category-feature:has(.lessonArt) .primary{grid-column:2/-1;grid-row:auto;max-width:none}
+ body #app .category-feature:has(.lessonArt) :is(.eyebrow,h2,p){grid-column:2/-1}
+}
+@media(max-height:480px){
+ body #accountOverlay{overflow:hidden;padding:5px}
+ body #accountOverlay .accountCard{display:grid;padding:9px 14px;gap:4px;grid-template-columns:1fr 1fr}
+ body #accountOverlay .accountCard>*:not(#accountClose,#accountGuest,#googleLogin){grid-column:1/-1;margin:0}
+ body #accountOverlay .accountCard .eyebrow{display:none}
+ body #accountOverlay .accountCard h1{font-size:18px}
+ body #accountOverlay .accountCard p{font-size:12px;line-height:1.2}
+ body #accountOverlay .accountCard button{min-height:32px;padding:4px 6px;font-size:13px;white-space:normal;margin:0}
+ body #accountOverlay .accountCard :is(input,label){font-size:13px;min-height:28px;padding:2px}
+ body #accountOverlay #localProfile{gap:4px}
+ body #accountOverlay #accountGuest{grid-area:4/2}
+ body #accountOverlay #googleLogin{grid-area:4/1}
+}
+@media(max-height:380px){
+ body #app #academy:has(.rcShelf) .studyHead{margin:0}
+ body #app #academy .rcShelf .rcTop button{min-height:28px;padding-block:2px!important}
+ body #app #academy .rcShelf{gap:2px}
+ body #app #academy .rcShelf button.rcTile{padding-block:3px!important}
+ body .courseWindow main#app{padding-block:4px!important}
+}
+@media(max-height:365px) and (min-width:500px){
+ body #app #academy .rcShelf:has(#rcSearch){grid-template-columns:1fr 1fr;gap:5px}
+ body #app #academy .rcShelf:has(#rcSearch)>:is(.rcTile,details){grid-column:1/-1}
+ body #app #academy .rcShelf:has(#rcSearch)>.rcTop:has([aria-label]){grid-column:1/-1}
+}

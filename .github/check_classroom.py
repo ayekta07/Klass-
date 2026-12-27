@@ -57,11 +57,48 @@ def check(browser, origin, width, height):
     page.close()
 
 
+def check_lessons(browser, origin):
+    page = browser.new_page(viewport={"width": 320, "height": 568})
+    page.route("https://**/*", lambda route: route.abort())
+    page.goto(origin + "/?winter=2027#ders=preview")
+    page.wait_for_selector(".courseWindow")
+    page.evaluate("""() => {
+        state.learning = {completed: {'core0-0': true}, days: {'A1-0': true}, read: [], pending: []};
+        save();
+        Academy.list('kids',0,0)
+    }""")
+    first = page.locator(".rcTile").first.inner_text()
+    page.locator(".courseNav [aria-label=Next]").click()
+    assert page.locator(".rcTile").first.inner_text() != first
+    page.locator(".courseNav [aria-label=Previous]").click()
+    assert page.locator(".rcTile").first.inner_text() == first
+    assert page.evaluate("""() => [...document.querySelectorAll('.rcTile')].every(b=>{
+        const box=b.getBoundingClientRect(), img=b.querySelector('img');
+        return box.right<=innerWidth+1 && box.bottom<=innerHeight && img.loading==='lazy'
+    })""")
+    page.evaluate("""() => {
+        const r=Academy.texts('trip',0)[2];
+        Academy.reading('trip',0,2);
+        for(const label of ['Kendini dene →',r.key,'Bitir'])
+            [...document.querySelectorAll('#academy button')].find(b=>b.textContent===label).click()
+    }""")
+    page.reload()
+    page.wait_for_selector(".courseWindow")
+    assert page.evaluate("""() => state.learning.completed['core0-0'] &&
+        state.learning.completed['reading-trip-0-2'] && state.learning.days['A1-0']""")
+    report = page.evaluate(Path(".github/check_lessons.js").read_text())
+    assert report == dict(core=60, social=60, medical=12, software=36, kids=12, business=12,
+                          ear=24, school=60, exam=20, words=120, short=276, stories=240), report
+    print("New exercises completed", report, flush=True)
+    page.close()
+
+
 with ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory="_site")) as server:
     Thread(target=server.serve_forever, daemon=True).start()
     with sync_playwright() as pw:
         chrome = pw.chromium.launch(channel="chrome", headless=True)
         for size in ((360, 800), (1366, 880)):
             check(chrome, f"http://127.0.0.1:{server.server_port}", *size)
+        check_lessons(chrome, f"http://127.0.0.1:{server.server_port}")
         chrome.close()
     server.shutdown()
