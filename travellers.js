@@ -9,7 +9,7 @@ const travellerFrames=[
  [[815,596,430,598,982,634,-9,983,777],[74,520,286,484,190,548,-12,212,670],[451,517,256,487,535,558,-18,594,673],[839,519,234,484,947,568,-11],[1200,517,252,486,1332,563,0]]
 ];
 const travellerFaces=[[228,139,253],[644,141,243],[1028,115,213],[228,706,214],[615,708,219],[1008,703,215]];
-const baseFigures=new Map(),crownImages=new Map();
+const baseFigures=new Map(),productImages=new Map();
 const canvasOf=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
 
 function figureSource(atlas,age,side){
@@ -53,8 +53,8 @@ function figureSource(atlas,age,side){
  return source
 }
 
-function crownSource(icons,id){
- if(crownImages.has(id))return crownImages.get(id);
+function productSource(icons,id){
+ if(productImages.has(id))return productImages.get(id);
  // Use the artwork bounds, not the varying transparent margins of the shop icons.
  const c=canvasOf(320,320),ctx=c.getContext('2d',{willReadFrequently:true});
  paintItem(ctx,icons,id,160,160,312);
@@ -66,7 +66,7 @@ function crownSource(icons,id){
   l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y)
  }
  const rect=[c,l,t,r-l+1,b-t+1];
- crownImages.set(id,rect);
+ productImages.set(id,rect);
  return rect
 }
 
@@ -110,7 +110,7 @@ function bareFigure(src,age,side){
 }
 function seatCrown(ctx,icons,id,frame,age,side){
  const [cx,cy,width,angle]=headFits[age][side];
- const [img,l,t,w,h]=crownSource(icons,id);
+ const [img,l,t,w,h]=productSource(icons,id);
  const unit=frame[3]*.36/120;
  const height=Math.min(width*.66,width*h/w);
  ctx.save();ctx.scale(unit,unit);ctx.translate(cx,cy);ctx.rotate(angle*Math.PI/180);
@@ -136,6 +136,7 @@ function detailPortrait(src){
  ctx.putImageData(frame,0,0);return canvas
 }
 function travellerPainter(age,look,icons,front,turns){
+ let cloth;
  const cache=[];let crisp;
  const height=620,bottom=696;
  function make(side){
@@ -144,7 +145,12 @@ function travellerPainter(age,look,icons,front,turns){
    const copy=canvasOf(src.width,src.height),pen=copy.getContext('2d');
    pen.drawImage(src,0,0);
    const pic=pen.getImageData(0,0,copy.width,copy.height);
-   dyeCloak(pic,look);pen.putImageData(pic,0,0);src=copy
+   if(!cloth){
+    const [tile,x,y,w,h]=productSource(icons,look.outfit);
+    cloth=tile.getContext('2d').getImageData(x,y,w,h)
+   }
+   dressFabric(pic,side,cloth);
+   pen.putImageData(pic,0,0);src=copy
   }
   return look.crown==null?src:bareFigure(src,age,side)
  }
@@ -161,11 +167,7 @@ function travellerPainter(age,look,icons,front,turns){
   ctx.translate(-w/2,0);
   ctx.drawImage(portrait?(crisp??=detailPortrait(src)):src,0,0);
   if(look.crown!=null)seatCrown(ctx,icons,look.crown,f,age,side);
-  const owner=travelGoods[look.outfit]?.owner;
-  if(px!=null){
-   if(look.pin!=null)paintItem(ctx,icons,look.pin,px-x,py-y,h*(side===2?.062:.084));
-   else if(owner!=null)drawSpecial(ctx,{owner,slot:'pin'},px-x,py-y,h*.071)
-  }else if(owner!=null)drawSpecial(ctx,{owner,slot:'pin'},w*(side===4?.5:.4),h*.11);
+  if(px!=null&&look.pin!=null)paintItem(ctx,icons,look.pin,px-x,py-y,h*(side===2?.062:.084));
   ctx.restore()
  }
  paint.portrait=(banner=false)=>{
@@ -213,28 +215,80 @@ function spinView(canvas,paint){
  canvas.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1,ArrowUp:1,ArrowDown:-1,Home:-turnAngle,End:7-turnAngle}[e.key];if(k!=null){e.preventDefault();e.stopPropagation();show(turnAngle+k)}};
  canvas.rotateTo=show;canvas.turnArgs=[paint];show(turnAngle)
 }
-function dyeCloak(img,look){
- const item=travelGoods[look.outfit],p=img.data,W=img.width,H=img.height;
- const tone={0:[0,185,211],1:[228,21,64],2:[134,56,230],9:[21,136,48],10:[26,71,212],11:[255,145,5],12:[242,241,255]}[look.outfit]||item?.value?.slice(1).match(/../g).map(v=>parseInt(v,16))||[82,91,135];
- const owner=item?.owner,trim=item?.trim?.slice(1).match(/../g).map(v=>parseInt(v,16));
- for(let j=0;j<p.length;j+=4){
-
-  const r=p[j],g=p[j+1],b=p[j+2],green=Math.min(g-r,g-b+18);
-  if(g-r<9||green<3||!p[j+3])continue;
-  const amount=Math.min(1,green/24),light=g/(look.outfit===12?72:look.outfit===11?98:owner!=null?100:130);
-  let ink=0;
-  if(owner!=null){
-    const x=(j/4%W-W/2)/H,y=Math.floor(j/4/W)/H;
-    const u=x*38,v=y*38,dx=Math.abs(u-Math.round(u)),dy=Math.abs(v-Math.round(v));
-    const motif=owner===0?Math.abs(Math.hypot(dx,dy)-.22)<.056:
-     owner===1?Math.abs(Math.sin(v*3.14)-Math.cos(u*6.28))<.17:
-     owner===2?dx*dy<.012&&dx+dy<.38:
-     owner===3?Math.abs(dx-dy)<.055:
-     owner===4?Math.abs(Math.hypot(dx,dy*.6)-.26)<.04:
-     Math.abs(dx+dy-.39)<.05||dx+dy<.075;
-    ink=motif?.52:0;
+function dressFabric(img,side,cloth){
+ const {data:p,width:w,height:h}=img;
+ const mask=new Uint8Array(w*h),rows=[];
+ // Measure the visible fabric in each pose, excluding the book, hair and boots.
+ let top=h,base=0;
+ for(let y=Math.floor(h*.19);y<h*.97;y++){
+  const runs=[];let start=-1,last=-1;
+  for(let x=0;x<w;x++){
+   const i=y*w+x,j=i*4,r=p[j],g=p[j+1],b=p[j+2];
+   if(p[j+3]<40||g-r<7||g-b< -12||g>211)continue;
+   mask[i]=1;
+   if(start<0||x-last>Math.ceil(w*.065)){
+    if(start>=0&&last-start>=4)runs.push([start,last]);
+    start=x
+   }
+   last=x
   }
-  for(let k=0;k<3;k++)p[j+k]=p[j+k]*(1-amount)+((ink?trim[k]*ink+tone[k]*(1-ink):tone[k])*light+Math.min(r,b)*.38)*amount
+  if(start>=0&&last-start>=4)runs.push([start,last]);
+  if(!runs.length)continue;
+  rows[y]=runs;top=Math.min(y,top);base=y
+ }
+ const {data:q,width:tw,height:th}=cloth;
+ const bounds=[];
+ for(let v=0;v<th;v++){
+  let l=0,r=tw-1;
+  while(l<r&&q[4*(v*tw+l)+3]<120)l++;
+  while(r>l&&q[4*(v*tw+r)+3]<120)r--;
+  bounds.push([l,r])
+ }
+ const count=base-top+1;
+ // Fit one continuous panel across the back, even where embroidery breaks the mask.
+ const spine=[];
+ if(side>=2)for(let y=top;y<=base;y++){
+  let l=0,r=0,total=0;
+  const radius=Math.max(8,Math.round(count*.14));
+  for(let z=-radius;z<=radius;z++){
+   const line=rows[y+z];if(!line)continue;
+   const weight=radius+1-Math.abs(z);
+   l+=line[0][0]*weight;r+=line[line.length-1][1]*weight;total+=weight
+  }
+  if(total)spine[y]=[l/total,r/total]
+ }
+ for(let y=top;y<=base;y++){
+  if(!rows[y])continue;
+  const t=(y-top)/count,v=Math.floor((.025+.93*t)*th);
+  const [l,r]=bounds[v];
+  if(side>=2&&t>.32&&t<.84){
+   const [left,right]=spine[y];
+   const a=Math.round(left+(right-left)*.13),b=Math.round(right-(right-left)*.13);
+   if(rows[y][0][0]<a&&rows[y].at(-1)[1]>b)rows[y].push([a,b])
+  }
+  for(const [a,b] of rows[y]){
+   // Front panels show the corresponding half of the catalogue artwork.
+   const split=side<2&&b-a<w*.42&&t>.19;
+   const right=(a+b)>w;
+   let left=0,end=0,sum=0;
+   for(let z=-9;z<=9;z++){
+    const neighbor=rows[y+z]?.find(([m,n])=>m<b&&n>a&&Math.abs(m-a)+Math.abs(n-b)<w*.28);
+    if(!neighbor)continue;
+    const weight=10-Math.abs(z);
+    left+=neighbor[0]*weight;end+=neighbor[1]*weight;sum+=weight
+   }
+   left/=sum;end/=sum;
+   if(side>=2)[left,end]=spine[y];
+   for(let x=a;x<=b;x++){
+    const i=y*w+x,j=i*4;
+    if(mask[i]===2||(!mask[i]&&(p[j+3]<60||p[j+2]>p[j+1]*1.1||p[j]>p[j+1]*1.7)))continue;
+    mask[i]=2;
+    const u=Math.min(1,Math.max(0,(x-left)/(end-left))),s=split?(right?.55+.42*u:.03+.42*u):.025+.95*u;
+    const k=4*(v*tw+Math.round(l+(r-l)*s));
+    const shade=Math.min(1.09,.63+p[j+1]/162),mix=q[k+3]/255;
+    for(let c=0;c<3;c++)p[j+c]=Math.min(255,p[j+c]*(1-mix)+q[k+c]*shade*mix)
+   }
+  }
  }
 }
 const ageRanges=['0–7','8–12','13–17','18–30','31–50','51+'];
