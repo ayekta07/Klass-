@@ -19,6 +19,10 @@ checks = {
     'robots.txt': 'Sitemap: '+root+'sitemap.xml',
     'llms.txt': root+'ingilizce-hikayeler/',
     'ingilizce-hikayeler/a1/the-little-fox/': 'A little fox lives in the forest.',
+    'ingilizce-ogrenme/': 'A1’den C2’ye ücretsiz çalışma planları',
+    'ingilizce-ogrenme/a1/': 'Günlük alışkanlıklar',
+    'ingilizce-ogrenme/c2/': 'Geçmiş kararların bugüne etkisi',
+    'blog/sifirdan-ingilizce-ogrenme/': 'Sıfırdan İngilizce öğrenmeye nasıl başlanır?',
     'dersler/': 'Ücretsiz İngilizce dersleri',
 }
 for attempt in range(6):

@@ -115,15 +115,18 @@ def metadata(path, title, desc, image=0, category='WebPage', level=None, trail=(
             'inLanguage':'tr','isPartOf':site,'publisher':org,'image':pic,'isAccessibleForFree':True}
     graph = [data]
     if not path:
+        data['mainEntity'] = {'@id':url+'#app'}
         graph.extend([dict(site,**{'@type':'WebSite'},name='TikLiona',url=url,inLanguage='tr',publisher=org),
                       dict(org,**{'@type':'Organization'},name='TikLiona',url=url),
-                      {'@type':'WebApplication','name':'TikLiona','url':url,'applicationCategory':'EducationalApplication',
+                      {'@type':'WebApplication','@id':url+'#app','description':desc,'image':pic,'publisher':org,'name':'TikLiona','url':url,'applicationCategory':'EducationalApplication',
                        'operatingSystem':'Web','inLanguage':['tr','en'],'isAccessibleForFree':True,
                        'offers':{'@type':'Offer','price':'0','priceCurrency':'TRY'}}])
     else:
         graph.append({'@type':'BreadcrumbList','itemListElement':[
             {'@type':'ListItem','position':i+1,'name':names[k],'item':root+'/'+k}
             for i,k in enumerate(trail)]})
+    if category=='BlogPosting':
+        data.update(headline=title,author={'@type':'Organization','name':'TikLiona','url':root+'/'})
     if category=='LearningResource':
         data.update(teaches='English',inLanguage=['tr','en'])
         if level:
@@ -152,6 +155,8 @@ def render():
         parents = [k for k in names if path.startswith(k) and k!=path]
         trail = sorted(parents,key=len) + [path]
         crumbs = ' <span aria-hidden="true">›</span> '.join(link(p,names[p]) for p in trail[:-1])
+        if level in levels and not path.startswith('ingilizce-ogrenme/'):
+            body += '<div class="links">'+link('ingilizce-ogrenme/'+level.lower()+'/',level+' İngilizce çalışma planına git')+'</div>'
         tags = metadata(path,title,desc,image,kind,level,trail)
         write(path+'index.html',f'''<!doctype html><html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -164,6 +169,11 @@ def render():
 </main><footer>{link('','Uygulama')}{link('ingilizce-hikayeler/','Hikâyeler')}{link('hakkimizda/','Hakkımızda')}{link('iletisim/','İletişim')}{link('gizlilik/','Gizlilik')}{link('kullanim-kosullari/','Kullanım koşulları')}</footer></body></html>''')
 
 
+# Update search snippets only. Preserve all styles, controls and the entire body.
+original_html = html
+html = re.sub(r'<title>[^<]*</title>', '<title>TikLiona | Ücretsiz İngilizce Öğrenme Uygulaması – A1–C2</title>',html,count=1)
+html = re.sub(r'<meta name="description" content="[^"]+">','<meta name="description" content="İngilizce seviyeni ücretsiz test et. A1’den C2’ye Türkçe çevirili hikâyeler, dinleme ve telaffuz alıştırmalarıyla çalış. Tıp ve yazılım İngilizcesini keşfet.">',html,count=1)
+assert html.split('<!-- discovery:head -->',1)[1] == original_html.split('<!-- discovery:head -->',1)[1]
 home = metadata('',re.search('<title>(.*?)</title>',html)[1],re.search('<meta name="description" content="([^"]+)"',html)[1])
 write('index.html',html.replace('<!-- discovery:head -->',verify+home))
 
@@ -267,10 +277,65 @@ for i,(title,desc) in enumerate([('İlk Keşif','Resimlere dokunarak renkleri ve
     body += '<p>Bir yetişkin cümleyi okusun. Çocuk duyduğu kelimeyi resimden seçsin. Sonra rolleri değiştirin.</p>'
     kidcards.append(page('cocuklar-icin-ingilizce/'+slug(title)+'/',title+' – Çocuklar için İngilizce',desc,body,'Minik Kâşifler · 0–7 yaş',action('minik',i,'Oyunu aç',True),4,heading=title))
 overview.append(collection('cocuklar-icin-ingilizce/','Çocuklar için İngilizce','Minik Kâşifler ile 0–7 yaş grubunda renk, hayvan, meyve ve sayı kelimelerini bir yetişkinle oyun oynayarak keşfet.',kidcards,4))
+# Public study plans use the catalogue template, without modifying the application UI.
+study = 'ingilizce-ogrenme/'
+exercises = [
+    ('Günlük alışkanlıklar', 'I walk to school. My sister ___ to school, too.',
+     'walks', 'My sister tek bir kişiyi anlatıyor. Geniş zamanda walk fiiline -s eklenir.',
+     'Kendini iki cümleyle tanıt. Ardından her sabah yaptığın bir şeyi önce kendin, sonra bir arkadaşın için anlat.'),
+    ('Dün ve yarın', 'We stayed home yesterday. Tomorrow we ___ going to visit our cousins.',
+     'are', 'We öznesiyle are kullanılır. Going to, önceden yapılmış planı anlatır.',
+     'Dünkü bir kararını yaz. Altına yarın için bir plan ekle. Hangi cümlede geçmiş zaman kullandığını işaretle.'),
+    ('Deneyimler ve olasılıklar', 'I have never ___ a train abroad. (take)',
+     'taken', 'Have ile kurulan present perfect yapısında take fiilinin üçüncü biçimi taken kullanılır.',
+     'Daha önce hiç yapmadığın bir şeyi yaz. Sonra fırsat bulursan ne yapacağını if ile başlayan bir cümlede anlat.'),
+    ('Olayların sırası', 'By the time we arrived, the film ___ already started.',
+     'had', 'Film biz gelmeden önce başladı. Daha önce gerçekleşen eylemi had started ile gösteriyoruz.',
+     'Hikâyendeki iki olayı ters sırayla anlat. Daha erken gerçekleşen olay için past perfect kullan.'),
+    ('Vurgu ve karşıtlık', 'Rarely ___ we seen such a sharp change in demand.',
+     'have', 'Rarely cümlenin başına gelince yardımcı fiil öznenin önüne geçer. We have seen dizilimi have we seen olur.',
+     'Okuduğun bir görüşü önce tarafsız bir cümleyle aktar. Ardından rarely ile başlayarak vurguyu değiştir ve iki tonu karşılaştır.'),
+    ('Geçmiş kararların bugüne etkisi', 'Had I accepted the offer, I ___ be living abroad now. (would / had)',
+     'would', 'Had I accepted geçmişte gerçekleşmemiş bir koşul kurar. Now ile belirtilen bugünkü olası sonucu would be living anlatır.',
+     'Geçmişte verdiğin bir kararın bugünkü etkisini anlat. Ardından would yerine might kullanarak kesinliğin nasıl değiştiğini açıkla.')
+]
+plans = []
+for idx,code in enumerate(levels):
+    focus, prompt, solution, why, task = exercises[idx]
+    goal, topic, _, _ = notes[idx]
+    path = study + code.lower() + '/'
+    title = f'{code} İngilizce öğrenme planı – {focus}'
+    story = stories[10*idx][0]
+    practice = [
+        link(books+code.lower()+'/'+slug(story)+'/',story,'Önce çeviriyi açmadan oku.'),
+        link('kelime-eslestirme/'+code.lower()+'/',code+' kelimeleri','Metindeki iki kelimeyle yeni bir cümle kur.'),
+        link('ingilizce-gramer/'+code.lower()+'/',topic,'Örneğini dil bilgisi açıklamasıyla karşılaştır.'),
+        *listening_cards[2*idx:2*idx+2]]
+    body = ('<h2>Bir dakikalık alıştırma</h2><p>Boşluğu doldur ve neden bu cevabı seçtiğini düşün.</p>'
+            +f'<p lang="en">{e(prompt)}</p><details><summary>Cevabı ve açıklamayı gör</summary><p><strong>{e(solution)}</strong> · {e(why)}</p></details>'
+            +'<h2>Okuma ve dinleme</h2>'+grid(practice)
+            +'<h2>Kendi cümleni kur</h2><p>'+e(task)+'</p>'
+            +'<h2>Mesleki İngilizceyle devam et</h2>'+grid([medical[idx*6],tech[idx*2]])
+            +'<div class="links">'+link(books+code.lower()+'/',code+' hikâyelerinin tamamı')+link(test,'Seviyeni kontrol et')+'</div>')
+    plans.append(page(path,title,goal+' '+story+' ile okuma, dinleme ve yazma çalış. '+topic+' için açıklamalı soruyu çöz.',
+                      body,code+' · Çalışma planı',action('oku',10*idx,'İlk hikâyenin sorularını çöz',True),level=code,heading=code+' · '+focus))
+overview.insert(1,collection(study,'İngilizce öğrenme – A1’den C2’ye ücretsiz çalışma planları',
+    'Seviyene göre bir örnek soru çöz, ardından Türkçe çevirili hikâyeler, dinleme dersleri ve yazma görevleriyle çalış.',
+    plans,extra='<h2>Nereden başlamalıyım?</h2><p>İlk kez İngilizce çalışıyorsan A1 ile başla. Seviyenden emin değilsen '+link(test,'İngilizce seviye testini çöz')+'.</p><p>İlk gün bir hikâye oku ve metinden iki kelime seç. Ertesi gün metne bakmadan bu kelimelerle bir cümle kur. Sonra seviyendeki dinleme dersine geç.</p>'))
+
 collection('dersler/','Ücretsiz İngilizce dersleri','Türkçe açıklamalı dersler arasından bir hedef seç. Seviyeni bilmiyorsan kısa bir testle başlayabilirsin.',overview)
 
 
 guides = [
+ ('sifirdan-ingilizce-ogrenme','Sıfırdan İngilizce öğrenmeye nasıl başlanır?',
+  'İlk İngilizce dersinde üç kısa cümle kur. Bir hikâyeden seçtiğin kelimeleri kendi hayatına uyarlayarak ertesi gün tekrar et.',
+  """<h2>Önce kimden bahsettiğini bul</h2><p lang="en">A little fox lives in the forest.</p>
+<p>Küçük tilki nerede yaşıyor? Önce yalnızca yeri anlatan bölümü bul. “In the forest” ormanda demek. Cümleyi tek tek kelimeler yerine “a little fox”, “lives” ve “in the forest” olarak üç parçaya ayır.</p>
+<h2>Şimdi kendinden bahset</h2><p lang="en">I live in Ankara. My friend lives in İzmir.</p>
+<p>Şehirleri kendine göre değiştir. I ile live, my friend ile lives kullanıldığına dikkat et. Üçüncü cümleyi sen tamamla.</p>
+<p lang="en">My brother ___ in Bursa.</p><details><summary>Yanıtı kontrol et</summary><p>Lives. My brother tek bir kişiyi anlattığı için fiile -s eklenir.</p></details>
+<h2>Yarın neyi hatırladığını kontrol et</h2><p>Örneği kapat. Önce tilkinin nerede yaşadığını söyle, ardından kendi şehrini yaz. Live ile lives karışıyorsa iki cümlenin öznesini değiştirerek tekrar dene.</p>""",
+  'ingilizce-ogrenme/a1/','A1 çalışma planıyla devam et'),
  ('ingilizce-hikaye-nasil-okunur','İngilizce hikâye nasıl okunur?',
   'Bir metni sözlüğe sık sık başvurmadan, üç kısa okumayla çalış. Örnek olarak Küçük Tilki hikâyesini kullanacağız.',
   '''<h2>İlk okumada olayı bul</h2><p>Hikâyenin çevirisini kapalı tut. Kim var, nerede ve ne görüyor? Üç sorudan ikisini cevaplayabiliyorsan ikinci okumaya geç. Yanıt bulamıyorsan ilk paragrafı daha kısa parçalara ayır.</p>
