@@ -24,7 +24,7 @@ const Academy=(()=>{
    return `<select aria-label="${label}" data-choice="${id}">${values.map((v,i)=>`<option value="${i}" ${i===current?'selected':''}>${esc(v)}</option>`).join('')}</select>`;
  }
  function tile(t,number,count,done){
-   return CoursePlus.tile(CoursePlus.picture(t))+`<strong>${esc(t.title)}<small>${englishMode?'Lesson':'Ders'} ${number} · ${count} ${englishMode?'questions':'soru'}${done?' · ✓':''}</small></strong><span aria-hidden="true">→</span>`;
+   return CoursePlus.tile(CoursePlus.picture(t))+`<strong>${esc(t.title)}<small>${englishMode?'Lesson':'Ders'} ${number} · ${count} ${englishMode?(count===1?'question':'questions'):'soru'}${t.g?(englishMode?' · Reading':' · Okuma'):''}${done?' · ✓':''}</small></strong><span aria-hidden="true">→</span>`;
  }
  function arrows(p,pages,turn){
    return '<div class="rcTop courseNav">'+btn('‹',()=>turn(p-1),'outline',p?'aria-label="Previous"':'disabled')+'<b>'+(p+1)+' / '+pages+'</b>'+btn('›',()=>turn(p+1),'outline',p+1<pages?'aria-label="Next"':'disabled')+'</div>';
@@ -183,6 +183,7 @@ const Academy=(()=>{
      </div>
      ${items.slice(p*size,p*size+size).map((t,k)=>btn(tile(t,p*size+k+1,questions(t),t.g?finished(t):mark().completed[t.id+'-'+mode]),()=>open(p*size+k),'outline rcTile')).join('')}
      ${arrows(p,pages,i=>{p=i;reload()})}
+     ${group==='core'?'<details><summary>'+(englishMode?'More activities':'Diğer çalışmalar')+'</summary>'+shortcuts()+'</details>':''}
     </div>`,tag(group,l)+' · '+items.length+(englishMode?' lessons':' ders'));
  }
 function workPractice(t,back,next){

@@ -161,3 +161,8 @@ body #app .launch>.studyBar .classLaunch{color:white!important}
  body #app #academy .rcShelf button.rcTile{padding-block:3px!important}
  body .courseWindow main#app{padding-block:4px!important}
 }
+@media(max-height:365px) and (min-width:500px){
+ body #app #academy .rcShelf:has(#rcSearch){grid-template-columns:1fr 1fr;gap:5px}
+ body #app #academy .rcShelf:has(#rcSearch)>:is(.rcTile,details){grid-column:1/-1}
+ body #app #academy .rcShelf:has(#rcSearch)>.rcTop:has([aria-label]){grid-column:1/-1}
+}

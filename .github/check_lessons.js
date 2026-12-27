@@ -45,6 +45,7 @@ async()=>{
   let n=0;
   for(const g of Object.keys(sourceShelf))for(let l=0;l<6;l++){
    for(let r of Academy.texts(g,l).filter(r=>r.original)){
+    assert(r.title && !r.title.toLowerCase().split(/[^a-z]+/).includes(r.key.toLowerCase()),r.id+' title');
     unique(r.text);Academy.reading(g,l,r.i);label('Kendini dene →');
     assert($('#academy p').textContent.includes('_____'),r.id);
     assert($$('#readChoices button').length===3,r.id+' choices');

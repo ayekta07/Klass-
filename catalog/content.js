@@ -61,7 +61,7 @@ const CoursePlus=(()=>{
  rows(briefsMaterial,(g,n,icon,line)=>{
   const l=Math.floor(n/(['core','ear'].includes(g)?6:4));
   const key=line.match(/\*(\w+)/)[1],text=line.replace('*','');
-  (briefs[g+'-'+l]??=[]).push({original:true,icon,text,key,title:key[0].toUpperCase()+key.slice(1)});
+  (briefs[g+'-'+l]??=[]).push({original:true,icon,text,key,title:readingTitles[g][n]});
  });
  function tile(icon){
   return `<span class="lessonArt" aria-hidden="true"><img loading="lazy" decoding="async" src="./catalog/covers.webp" alt="" width="896" height="896" style="left:-${icon%8*100}%;top:-${Math.floor(icon/8)*100}%"></span>`
