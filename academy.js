@@ -145,8 +145,10 @@ function hear(text,lesson){
    const levelsHere=[l];
    const readings=levelsHere.flatMap(j=>texts(group,j));
    if(mode===2&&group==='core')readings.push(...texts('words',l));
-   const items=[...lessons];
+   const cases=lessons.filter(t=>t.brief);
+   const items=lessons.filter(t=>!t.brief);
    readings.forEach((r,j)=>items.splice(Math.min(j*2+1,items.length),0,r));
+   items.unshift(...cases);
    const size=innerWidth<700||innerHeight<720?3:6,pages=Math.max(1,Math.ceil(items.length/size));
    p=Math.min(p,pages-1);
    const reload=()=>list(group,mode,l,range,filter,p);
@@ -157,11 +159,54 @@ function hear(text,lesson){
     ${topics?choices(topics,filter,i=>list(group,mode,school?2:l,range,i)):''}
     ${choices(indices.map(i=>tag(group,i)),indices.indexOf(l),i=>list(group,mode,indices[i],range,filter))}
     ${school?btn('12. sınıf · Sınav tekrarı',()=>list('exam',mode,2)):''}
-    ${cards(items.slice(p*size,p*size+size).map(t=>t.url?[tag(t.g,t.l)+' · '+(finished(t)?'✓ ':'')+(englishMode?'Reading':'Okuma'),t.title]:[ (kids?tag(group,l):t.level)+' · '+(mark().completed[t.id+'-'+mode]?'✓ Tamamlandı':modes[mode]),t.title]),i=>open(p*size+i))}
+    ${cards(items.slice(p*size,p*size+size).map(t=>t.url?[tag(t.g,t.l)+' · '+(finished(t)?'✓ ':'')+(englishMode?'Reading':'Okuma'),t.title]:[ (kids?tag(group,l):t.level)+' · '+(mark().completed[t.id+'-'+mode]?'✓ Tamamlandı':t.brief&&mode===0?(englishMode?'Work scenario':'İş senaryosu'):modes[mode]),t.title]),i=>open(p*size+i))}
     ${pages>1?'<div class="studyActions">'+btn('‹',()=>{p--;reload()},'outline',p?'aria-label="Previous"':'disabled')+'<b>'+(p+1)+' / '+pages+'</b>'+btn('›',()=>{p++;reload()},'outline',p+1<pages?'aria-label="Next"':'disabled')+'</div>':''}
     ${group==='core'?shortcuts():''}`,modes[mode]);
  }
+function workPractice(t,back,next){
+   const tr=(a,b)=>englishMode?b:a;
+   const attempts=t.checks.map(q=>mix(q.slice(1,4)));
+   let draft='',score=0;
+   const show=(step,make)=>screen(t.title,back,()=>'<div class="rc">'+make()+'</div>',t.level+' · '+tr('İş senaryosu','Work scenario')+' · '+step+' / 4');
+   const brief=()=>'<div lang="en">'+esc(t.brief)+'</div>';
+   const reference=()=>'<details><summary>'+tr('Metne bak','Review brief')+'</summary>'+brief()+'</details>';
+   function question(n,choice){
+     const [ask,right,,,why]=t.checks[n];
+     show(n+1,()=>`
+      ${choice?reference():brief()}
+      <div class="rcTop">${hear(t.brief,t)}<details><summary>${tr('Kelimeler','Words')}</summary>${glossary(t)}</details></div>
+      <section lang="en"><strong>${esc(ask)}</strong>
+      ${attempts[n].map(x=>btn(esc(x),()=>{
+         if(x===right)score++;
+         voyageLog('Yazılım',t.level+' · '+t.title,x===right,['academy','software',t.i,0],null,n);
+         question(n,x);travelCheer(x===right)
+       },'outline '+(choice?(x===right?'rcYes':x===choice?'rcNo':''):''),choice?'disabled':'')).join('')}</section>
+      ${choice?'<div role="status" lang="en">'+esc(why)+'</div>'+btn(n?tr('Yanıtını yaz →','Write a reply →'):tr('Devam →','Next →'),()=>n?write():question(1),'primary'):''}`);
+   }
+   function write(){
+     show(3,()=>brief()+'<strong lang="en">'+esc(t.prompt)+'</strong><textarea id="devDraft" lang="en" rows="4" maxlength="1600" placeholder="Write your answer in English…" aria-label="Your answer"></textarea>'+
+       btn(tr('Örnekle karşılaştır','Compare with example'),()=>{draft=ea('devDraft').value.trim();if(draft)compare()},'primary','id="devCompare"'));
+     const input=ea('devDraft');
+     input.value=draft;
+     input.oninput=()=>{ea('devCompare').disabled=!input.value.trim()};
+     input.oninput();
+   }
+   function compare(){
+     show(4,()=>'<div class="rcTop"><strong>'+tr('Örnek yanıt','Sample answer')+'</strong>'+hear(t.example,t)+'</div><p lang="en">'+esc(t.example)+'</p>'+
+       '<details><summary>'+tr('Yanıtım','My answer')+'</summary><p lang="en" style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(draft)+'</p></details>'+
+       '<strong>'+tr('Kendini değerlendir','Self-check')+'</strong>'+
+       t.criteria.map(c=>'<label lang="en"><input type="checkbox" style="width:auto;min-width:0"> '+esc(c)+'</label>').join('')+
+       '<div class="rcTop">'+btn(tr('Düzenle','Edit'),write)+btn(tr('Bitir ✓','Finish ✓'),finish,'primary')+'</div>');
+   }
+   function finish(){
+     mark().completed[t.id+'-0']=true;save();
+     screen(t.title,back,()=>'<div class="rc"><strong>✓ '+tr('Okuduğunu anlama','Reading comprehension')+' · '+score+' / 2</strong>'+note(t)+
+       '<div class="rcTop">'+btn(tr('Listeye dön','Back to list'),back)+btn(tr('Tekrarla','Retry'),()=>workPractice(t,back,next))+(next?btn(tr('Sıradaki →','Next →'),next,'primary'):'')+'</div></div>',t.level+' · '+tr('Tamamlandı','Completed'));
+   }
+   question(0)
+ }
 function study(t,mode,back,next=null,day=null){
+   if(t.brief&&mode===0&&day==null)return workPractice(t,back,next);
    let selected=[],step=0;
    const seq=mode===0?['terms',...t.words.map((_,i)=>i),'rule','grammar','build']:mode===1?['terms',...t.words.map((_,i)=>i)]:mode===2?['rule','grammar']:mode===3?['build']:['speak'];
    const order=mix(seq.filter(Number.isInteger));

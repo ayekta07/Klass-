@@ -143,3 +143,604 @@ for (const [group, text] of Object.entries(syllabus)) {
     return {id:group+i,group,i,level,title,words:gloss.split(',').map(pair=>pair.split(':')),rule,chunks:parts.split('/'),tr};
   });
 }
+
+// Append to preserve lesson IDs and saved progress.
+for(const entry of [
+ {
+  "level": "A2",
+  "title": "Error · File not found",
+  "rule": "Bir dosyanın yerini in ile belirt. Cannot find, aranan dosyanın bulunamadığını anlatır.",
+  "tr": "Uygulama dosyayı bu klasörde bulamıyor.",
+  "words": [
+   [
+    "file",
+    "dosya"
+   ],
+   [
+    "folder",
+    "klasör"
+   ],
+   [
+    "move",
+    "taşımak"
+   ]
+  ],
+  "chunks": [
+   "The app",
+   "cannot find",
+   "the file",
+   "in this folder."
+  ],
+  "brief": "Error: File not found. Open the Reports folder. Move May.csv into it and try again.",
+  "checks": [
+   [
+    "What is missing?",
+    "May.csv",
+    "The app",
+    "A password",
+    "The message says the file is missing."
+   ],
+   [
+    "Where should May.csv go?",
+    "Reports",
+    "Downloads",
+    "Desktop",
+    "“Into it” means into the Reports folder."
+   ]
+  ],
+  "prompt": "Tell a teammate which file is missing and where to put it.",
+  "criteria": [
+   "Name the file",
+   "Name the folder"
+  ],
+  "example": "May.csv is missing. Please put it in the Reports folder."
+ },
+ {
+  "level": "A2",
+  "title": "Quick start · Photo upload",
+  "rule": "Yönergelerde fiilin yalın hâlini kullan. Then bir sonraki adımı gösterir.",
+  "tr": "Bir fotoğraf seç, ardından Yükle’ye tıkla.",
+  "words": [
+   [
+    "upload",
+    "yüklemek"
+   ],
+   [
+    "choose",
+    "seçmek"
+   ],
+   [
+    "wait",
+    "beklemek"
+   ]
+  ],
+  "chunks": [
+   "Choose a photo,",
+   "then click",
+   "Upload."
+  ],
+  "brief": "Quick start: Choose a JPG file under 2 MB. Click Upload once. Wait for the green tick before you close the page.",
+  "checks": [
+   [
+    "Which file can you use?",
+    "A 1 MB JPG",
+    "A 3 MB JPG",
+    "A 1 MB PDF",
+    "The file must be a JPG smaller than 2 MB."
+   ],
+   [
+    "When can you close the page?",
+    "After the green tick appears",
+    "Before choosing a photo",
+    "As soon as you click Upload",
+    "The green tick means the upload is complete."
+   ]
+  ],
+  "prompt": "Write two short instructions for a teammate.",
+  "criteria": [
+   "Mention the file limit",
+   "Say when to close the page"
+  ],
+  "example": "Choose a JPG under 2 MB. Click Upload and wait for the green tick before closing the page."
+ },
+ {
+  "level": "A2",
+  "title": "Office support · Printer offline",
+  "rule": "Bir durum için is, bir rica için please ve fiil kullan.",
+  "tr": "Yazıcı çevrimdışı. Lütfen kabloyu kontrol et.",
+  "words": [
+   [
+    "offline",
+    "çevrimdışı"
+   ],
+   [
+    "cable",
+    "kablo"
+   ],
+   [
+    "send",
+    "göndermek"
+   ]
+  ],
+  "chunks": [
+   "The printer",
+   "is offline.",
+   "Please check",
+   "the cable."
+  ],
+  "brief": "The office printer is offline. Check the cable first. If the light stays red, send the file to the front desk. They can print it there.",
+  "checks": [
+   [
+    "What should you check first?",
+    "The cable",
+    "The paper size",
+    "The file name",
+    "The message says to check the cable first."
+   ],
+   [
+    "What if the light stays red?",
+    "Send the file to the front desk",
+    "Delete the file",
+    "Change the file name",
+    "The front desk can print the file."
+   ]
+  ],
+  "prompt": "Ask the front desk for help. Explain why.",
+  "criteria": [
+   "Describe the problem",
+   "Ask for a printout"
+  ],
+  "example": "Our printer is offline. Can you print this file for me, please?"
+ },
+ {
+  "level": "B1",
+  "title": "Stand-up · Blocked on access",
+  "rule": "Tamamlanan işi geçmiş zamanla, planı will ile anlat. Until beklenen koşulu belirtir.",
+  "tr": "Erişim alana kadar düzeltmeyi test edemem.",
+  "words": [
+   [
+    "blocker",
+    "engel"
+   ],
+   [
+    "access",
+    "erişim"
+   ],
+   [
+    "grant",
+    "vermek"
+   ]
+  ],
+  "chunks": [
+   "I cannot test",
+   "the fix",
+   "until I get",
+   "access."
+  ],
+  "brief": "Yesterday I fixed the date picker. Today I’ll test it on staging. I’m blocked because my account has no access. Mia, can you grant it before lunch?",
+  "checks": [
+   [
+    "What was finished yesterday?",
+    "The date picker fix",
+    "Testing on staging",
+    "A new account",
+    "Testing is planned for today."
+   ],
+   [
+    "What does Mia need to do?",
+    "Grant access",
+    "Fix the date picker",
+    "Move the meeting",
+    "Access is the only blocker mentioned."
+   ]
+  ],
+  "prompt": "Give a stand-up update in three short sentences.",
+  "criteria": [
+   "Report yesterday’s work",
+   "State today’s plan",
+   "Name the blocker"
+  ],
+  "example": "I fixed the date picker yesterday. I’ll test it on staging today. I need Mia to grant access first."
+ },
+ {
+  "level": "B1",
+  "title": "Bug report · Empty cart",
+  "rule": "Beklentiyi should ile, gözlenen sonucu geniş zamanla yaz.",
+  "tr": "Yenilemeden sonra ürün sepette kalmalı.",
+  "words": [
+   [
+    "cart",
+    "sepet"
+   ],
+   [
+    "refresh",
+    "yenilemek"
+   ],
+   [
+    "expected",
+    "beklenen"
+   ]
+  ],
+  "chunks": [
+   "The item",
+   "should stay",
+   "in the cart",
+   "after a refresh."
+  ],
+  "brief": "On mobile, add a book to the cart and refresh the page. The cart count drops from one to zero. On desktop, the book stays in the cart.",
+  "checks": [
+   [
+    "Which action triggers the bug?",
+    "Refreshing on mobile",
+    "Opening the desktop site",
+    "Searching for a book",
+    "The count drops on mobile after a refresh."
+   ],
+   [
+    "Which result is expected?",
+    "The cart still contains one book",
+    "The cart becomes empty",
+    "A second book appears",
+    "The desktop result shows the intended behaviour."
+   ]
+  ],
+  "prompt": "Write a bug report with Steps, Expected and Actual.",
+  "criteria": [
+   "Mention the device and steps",
+   "Explain what should happen",
+   "Give the actual count"
+  ],
+  "example": "Steps: Add a book on mobile and refresh. Expected: One book remains. Actual: The cart shows zero items."
+ },
+ {
+  "level": "B1",
+  "title": "Handoff · Test results",
+  "rule": "Bir işin son durumunu bildirmek için present perfect kullan. Before teslim zamanını gösterir.",
+  "tr": "Test sonuçlarını iş kaydına ekledim.",
+  "words": [
+   [
+    "pass",
+    "başarılı olmak"
+   ],
+   [
+    "fail",
+    "başarısız olmak"
+   ],
+   [
+    "attach",
+    "eklemek"
+   ]
+  ],
+  "chunks": [
+   "I have attached",
+   "the test results",
+   "to the ticket."
+  ],
+  "brief": "All five desktop tests passed. Two mobile tests failed on the checkout page. I attached screenshots to ticket 42. Please run those two tests again before Friday.",
+  "checks": [
+   [
+    "Which tests need another run?",
+    "Two mobile checkout tests",
+    "All five desktop tests",
+    "Every test in the project",
+    "Only the two mobile tests failed."
+   ],
+   [
+    "Where is the evidence?",
+    "On ticket 42",
+    "In a video call",
+    "In a calendar invite",
+    "The screenshots are attached to the ticket."
+   ]
+  ],
+  "prompt": "Write a handoff message for the next tester.",
+  "criteria": [
+   "Identify the failed tests",
+   "Point to the evidence",
+   "Give the deadline"
+  ],
+  "example": "Two mobile checkout tests failed. See ticket 42 for screenshots. Please rerun both tests before Friday."
+ },
+ {
+  "level": "B2",
+  "title": "Code review · Empty results",
+  "rule": "Could we ile öneri yap. Before ile önerilen işlemin hangi adımdan önce gelmesi gerektiğini belirt.",
+  "tr": "İlk öğeyi okumadan önce listenin boş olup olmadığını kontrol edebilir miyiz?",
+  "words": [
+   [
+    "request",
+    "istek"
+   ],
+   [
+    "handle",
+    "ele almak"
+   ],
+   [
+    "edge case",
+    "uç durum"
+   ]
+  ],
+  "chunks": [
+   "Could we",
+   "check for an empty list",
+   "before reading",
+   "the first item?"
+  ],
+  "brief": "The new search view reads the first result before checking the list length. When a search returns no matches, the page goes blank. The current tests only cover successful searches.",
+  "checks": [
+   [
+    "Which change addresses the cause?",
+    "Check for an empty list first",
+    "Increase the font size",
+    "Sort the results by name",
+    "The view tries to read an item that may not exist."
+   ],
+   [
+    "Which test is missing?",
+    "A search with no matches",
+    "A search with ten matches",
+    "A search with one exact match",
+    "Both successful cases already return a first item."
+   ]
+  ],
+  "prompt": "Leave a constructive pull request comment.",
+  "criteria": [
+   "Explain the user impact",
+   "Suggest a concrete change",
+   "Ask for a regression test"
+  ],
+  "example": "The page goes blank for searches with no matches. Could we handle empty results before reading the first item and add a test for that case?"
+ },
+ {
+  "level": "B2",
+  "title": "Technical discussion · Live scores",
+  "rule": "Although ile karşı görüşü kabul et, ardından seçimini gerekçelendir.",
+  "tr": "Düzenli sorgulama daha basit olsa da fazla gecikmeye neden olabilir.",
+  "words": [
+   [
+    "polling",
+    "düzenli sorgulama"
+   ],
+   [
+    "delay",
+    "gecikme"
+   ],
+   [
+    "trade-off",
+    "ödünleşim"
+   ]
+  ],
+  "chunks": [
+   "Although polling is simpler,",
+   "it may introduce",
+   "too much delay."
+  ],
+  "brief": "The team wants to poll for scores every thirty seconds. Fans expect updates within five seconds. A push service could meet that target, but the team would have to monitor persistent connections.",
+  "checks": [
+   [
+    "Why is the proposed interval a problem?",
+    "A score could be stale for nearly thirty seconds",
+    "Fans want fewer updates",
+    "Polling requires a permanent connection",
+    "Thirty seconds exceeds the five-second target."
+   ],
+   [
+    "What cost does the push option introduce?",
+    "Monitoring open connections",
+    "Removing live scores",
+    "Making users refresh manually",
+    "Persistent connections need operational monitoring."
+   ]
+  ],
+  "prompt": "Respond to the proposal. Recommend a solution and name a drawback.",
+  "criteria": [
+   "Refer to the five-second goal",
+   "Compare both options",
+   "Acknowledge a cost"
+  ],
+  "example": "Although polling every thirty seconds is simpler, it misses our five-second goal. I’d try push updates and budget time for connection monitoring."
+ },
+ {
+  "level": "B2",
+  "title": "Remote interview · Teamwork",
+  "rule": "Geçmişteki katkını I ile, ekibin elde ettiği sonucu we ile anlat.",
+  "tr": "Farklı saat dilimlerinde çalışabilmemiz için yazılı bir iş devri uygulaması başlattım.",
+  "words": [
+   [
+    "overlap",
+    "ortak çalışma süresi"
+   ],
+   [
+    "handoff",
+    "iş devri"
+   ],
+   [
+    "turnaround",
+    "tamamlanma süresi"
+   ]
+  ],
+  "chunks": [
+   "I introduced",
+   "a written handoff",
+   "so that",
+   "we could work across time zones."
+  ],
+  "brief": "Interviewer: How did you handle limited overlap on your last remote team? Your notes: one shared hour per day, reviews often took two days, you introduced end-of-day handoffs, reviews then took one day.",
+  "checks": [
+   [
+    "Which detail best shows your contribution?",
+    "I introduced written handoffs",
+    "The team was remote",
+    "There was one shared hour",
+    "The interviewer wants to hear what you personally did."
+   ],
+   [
+    "Which result is supported by the notes?",
+    "Review time fell from two days to one",
+    "Review time fell to one hour",
+    "The team stopped doing reviews",
+    "The shared hour is a constraint, not a review duration."
+   ]
+  ],
+  "prompt": "Answer the interviewer in three sentences. Then say your answer aloud.",
+  "criteria": [
+   "Set the scene",
+   "Describe your action",
+   "Quantify the result"
+  ],
+  "example": "We only had one hour of overlap each day. I introduced a written handoff at the end of each shift. Review time dropped from two days to one."
+ },
+ {
+  "level": "C1",
+  "title": "System design · Peak traffic",
+  "rule": "Provided that ile bir tasarımın geçerli olduğu koşulu açıkça sınırla.",
+  "tr": "İşleyiciler sonradan birikimi eritebildiği sürece kuyruk kısa süreli yük artışlarını karşılayabilir.",
+  "words": [
+   [
+    "queue",
+    "kuyruk"
+   ],
+   [
+    "throughput",
+    "işlem hacmi"
+   ],
+   [
+    "backlog",
+    "bekleyen iş birikimi"
+   ]
+  ],
+  "chunks": [
+   "A queue can absorb",
+   "short bursts",
+   "provided that",
+   "workers can catch up afterwards."
+  ],
+  "brief": "An export service receives 120 jobs per minute for five minutes. Workers process 80 per minute. Traffic then drops to 20 per minute. Users accept delayed exports but need immediate confirmation that a request was received.",
+  "checks": [
+   [
+    "How many jobs accumulate during the peak if the queue starts empty?",
+    "200",
+    "400",
+    "600",
+    "The excess is 40 jobs per minute for five minutes."
+   ],
+   [
+    "Which objection should a design review raise?",
+    "Sustained excess traffic would grow the backlog",
+    "Every export must finish immediately",
+    "The queue eliminates processing time",
+    "A queue absorbs a burst but does not increase throughput."
+   ]
+  ],
+  "prompt": "Defend a queued design to a skeptical reviewer.",
+  "criteria": [
+   "Distinguish acknowledgement from completion",
+   "Use the traffic figures",
+   "Explain how you would detect overload"
+  ],
+  "example": "I’d acknowledge each accepted job immediately and process it asynchronously. The peak leaves 200 jobs, but we can drain 60 per minute afterwards. I’d alert on the age of the oldest job in case demand stays high."
+ },
+ {
+  "level": "C1",
+  "title": "Technical docs · Export API",
+  "rule": "Until ile bekleme sınırını, once ile sonraki adıma geçiş koşulunu belirt.",
+  "tr": "Dışa aktarma hazır olana kadar durum uç noktasını on saniyede bir sorgula.",
+  "words": [
+   [
+    "endpoint",
+    "uç nokta"
+   ],
+   [
+    "interval",
+    "aralık"
+   ],
+   [
+    "expire",
+    "süresi dolmak"
+   ]
+  ],
+  "chunks": [
+   "Poll the status endpoint",
+   "every ten seconds",
+   "until the export",
+   "is ready."
+  ],
+  "brief": "The export endpoint returns a job ID immediately. Clients must wait at least ten seconds between status checks. A download link appears only when the status is ready. The link expires fifteen minutes after it is issued.",
+  "checks": [
+   [
+    "What does the initial response establish?",
+    "A job has been created",
+    "The file has been downloaded",
+    "The link has expired",
+    "The response contains a job ID, not the finished export."
+   ],
+   [
+    "When does the download window begin?",
+    "When the link is issued",
+    "When the request is submitted",
+    "At the first status check",
+    "The expiry period is measured from link issuance."
+   ]
+  ],
+  "prompt": "Write a concise integration note for a client developer.",
+  "criteria": [
+   "Identify the returned value",
+   "Specify the minimum interval",
+   "Explain when to download and when the link expires"
+  ],
+  "example": "Save the job ID returned by the export endpoint. Check its status no more than once every ten seconds. Once the status is ready, download the file within fifteen minutes of link issuance."
+ },
+ {
+  "level": "C1",
+  "title": "ADR · Search indexing",
+  "rule": "We chose X over Y because kalıbıyla kararı ve gerekçeyi birleştir. Revisit ile yeniden değerlendirme koşulunu belirt.",
+  "tr": "Kısa bir gecikme kabul edilebilir olduğu için akış yerine toplu indekslemeyi seçtik.",
+  "words": [
+   [
+    "constraint",
+    "kısıt"
+   ],
+   [
+    "alternative",
+    "alternatif"
+   ],
+   [
+    "consequence",
+    "sonuç"
+   ]
+  ],
+  "chunks": [
+   "We chose",
+   "batch indexing over streaming",
+   "because a short delay",
+   "is acceptable."
+  ],
+  "brief": "Search results may lag behind edits by up to ten minutes. A batch runs every five minutes and finishes in under two. Streaming would cut the lag to seconds but requires a new service. Operations can support only the existing scheduler this quarter.",
+  "checks": [
+   [
+    "Which fact most strongly supports batching?",
+    "Its usual worst-case lag fits the requirement",
+    "Streaming takes longer than batching",
+    "Edits must appear instantly",
+    "Five minutes of waiting plus under two minutes of processing fits within ten."
+   ],
+   [
+    "Which change would justify revisiting the decision?",
+    "A new requirement for updates within thirty seconds",
+    "A longer acceptable delay",
+    "A shorter batch runtime",
+    "A five-minute schedule cannot guarantee thirty-second freshness."
+   ]
+  ],
+  "prompt": "Draft an architecture decision record using Context, Decision and Consequences.",
+  "criteria": [
+   "State the constraint",
+   "Justify the choice against streaming",
+   "Record the downside and review trigger"
+  ],
+  "example": "Context: We can tolerate ten minutes of lag and only operate the current scheduler. Decision: Use five-minute batches rather than a new streaming service. Consequences: Results may be stale for nearly seven minutes. Revisit if the freshness target drops below that bound."
+ }
+]){
+ const i=syllabus.software.length;
+ syllabus.software.push({...entry,group:"software",id:"software"+i,i});
+}
