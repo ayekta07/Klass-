@@ -46,7 +46,7 @@ jobs:
         id: audio
         with:
           path: narration/${{ matrix.actor }}
-          key: english-${{ matrix.actor }}-${{ hashFiles('listening-data.js', '.github/render_voices.py') }}
+          key: english-${{ matrix.actor }}-${{ hashFiles('listening-data.js', 'lessons.js', '.github/render_voices.py') }}
       - if: steps.audio.outputs.cache-hit != 'true'
         uses: actions/setup-python@v5
         with:
@@ -64,9 +64,39 @@ jobs:
           name: narration-${{ matrix.actor }}
           path: narration/
           retention-days: 1
+  classroom:
+    needs: version
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        id: teacher
+        with:
+          path: narration/classroom
+          key: classroom-${{ hashFiles('classroom/*.json', '.github/render_classroom.py') }}
+      - if: steps.teacher.outputs.cache-hit != 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: steps.teacher.outputs.cache-hit != 'true'
+        run: |
+          python -m pip install --disable-pip-version-check supertonic==1.3.1 lameenc==1.8.1
+          python .github/render_classroom.py
+      - run: python3 .github/render_classroom.py --validate
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: narration-classroom
+          path: narration/
+          retention-days: 1
   deploy:
     if: github.event_name != 'pull_request'
-    needs: narration
+    needs: [narration, classroom]
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

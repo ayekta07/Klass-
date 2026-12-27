@@ -1,5 +1,11 @@
 # TikLiona sürüm geçmişi
 
+## 1.22.0
+
+- Zaman Profesörü ile A1 Tanışma dersi eklendi. Türkçe ve İngilizce altyazılar, sesli tekrar, bölüm seçimi ve üç soruluk mini test içerir.
+- Kaldığın yer, dinleme hızı ve test sonucun bu cihazdaki profiline kaydedilir.
+- Sesle Erişim alıştırmalarında ve Tanışma örneklerinde hazır nöral İngilizce kayıtlar kullanılır.
+
 ## 1.12.0
 
 - Altı düzeyde 30 günlük plan, beceri seçimi, kelime kartları, açıklamalı dil bilgisi ve cümle kurma çalışmaları eklendi.

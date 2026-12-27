@@ -79,9 +79,37 @@ def main():
         clips[f"{n}-1"] = " ".join(lesson[1:3])
         for j in (3, 4, 5, 6, 10):
             clips[f"{n}-{j}"] = lesson[j]
-    # One full sentence per lesson for guided listening as well as the original dialogue.
-    for n, lesson in enumerate(lessons):
-        clips[f"{n}-guided"] = lesson[2 if n in (1, 3, 11) else 1]
+    # Keep the guided examples identical to the text displayed in the academy.
+    course = Path("lessons.js").read_text(encoding="utf-8")
+    for group, count in (("ear", 12), ("core", 1)):
+        rows = course.split(group + ": `", 1)[1].split("`", 1)[0].splitlines()
+        for n in range(count):
+            _, _, terms, _, chunks, _ = rows[n].split("|")
+            key = str(n) if group == "ear" else "core0"
+            clips[key + "-guided"] = chunks.replace("/", " ")
+            for k, term in enumerate(terms.split(",")):
+                clips[f"{group}{n}-word{k}"] = term.split(":")[0]
+    if args.actor == "atlas":
+        cues = {
+            "intro": "Listen to two sentences, then a question and three choices.",
+            "1": "One.",
+            "2": "Two.",
+            "3": "Three.",
+            "choose": "Choose one, two or three. Press zero to repeat.",
+            "answered": "Already answered.",
+            "yes": "Correct. The answer is",
+            "no": "Try again. The answer is",
+            "word": "Phrase of the day.",
+            "next": "Press six for the next lesson.",
+            "end": "Press six to return to the start.",
+            "hint": "Press nine to repeat the question.",
+            "help": "Answer with one, two or three. Zero restarts. Four slows down. Five pauses or resumes. Six moves on. Eight replays the passage. Nine repeats the question. Escape stops playback.",
+            "practice": "Practise this phrase in a sentence."
+        }
+        clips.update({"cue-" + key: text for key, text in cues.items()})
+        for n, lesson in enumerate(lessons):
+            clips[f"cue-{n}-0"] = f"Listening {n+1}."
+            clips[f"cue-{n}-9"] = f"Listen for {lesson[4+int(lesson[7])]}."
     out = Path("narration") / args.actor
     if not args.validate:
         from kokoro_onnx import Kokoro

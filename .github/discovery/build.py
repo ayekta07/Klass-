@@ -54,7 +54,7 @@ html = html.replace(app[0], f'<link rel="preload" as="script" href="{jsfile}">')
 html = html.replace(loader, f"script.src='{jsfile}';")
 html = html.replace('<script>startTikLiona()</script>', "<script>document.addEventListener('DOMContentLoaded',startTikLiona,{once:true})</script>")
 html = html.replace('<script src=', '<script defer src=')
-for path in ['tik-splash.webp','icon.png','icon192.png','tikliona.webmanifest','robots.txt','academy.js','lessons.js','academy.css','anthology.js','travellers.js','listening-data.js','tikliona/index.html']:
+for path in ['tik-splash.webp','icon.png','icon192.png','tikliona.webmanifest','robots.txt','academy.js','lessons.js','academy.css','classroom.js','classroom.css','anthology.js','travellers.js','listening-data.js','tikliona/index.html']:
     write(path, Path(path).read_bytes())
 shutil.copytree('mascots', out/'mascots', dirs_exist_ok=True)
 write('catalog.css', (here/'catalog.css').read_text())

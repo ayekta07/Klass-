@@ -1,0 +1,63 @@
+#app .classLaunch{grid-column:1/-1;background:linear-gradient(112deg,#38236a,#6048ac 65%,#315c90);color:#fff5cf;border:1px solid #a68ad5;font-weight:750}
+#timeClass{width:min(880px,96vw);max-width:none;max-height:94dvh;overflow:auto;overscroll-behavior:contain;padding:0;margin:auto;border:1px solid #58497e;border-radius:24px;background:#16152b;color:#f9f7ff;color-scheme:dark;box-shadow:0 24px 100px #08061888;text-align:left;font:16px/1.45 'Segoe UI',Arial,sans-serif;letter-spacing:normal}
+#timeClass::backdrop{background:#08061de0;backdrop-filter:blur(6px)}
+#timeClass [hidden]{display:none!important}
+#timeClass :is(button,select){display:inline-flex;align-items:center;justify-content:center;background:#2a2946;color:#faf8ff;min-height:42px;height:auto;width:auto;margin:0;padding:9px 14px;line-height:1.25;font-weight:600;font-family:inherit;font-size:14px;border:1px solid #494467;border-radius:12px;cursor:pointer;box-shadow:none;white-space:normal}
+#timeClass :focus-visible{outline:3px solid #7aeddc;outline-offset:2px}
+#timeClass button:hover{background:#42396a}
+#timeClass .tcTop,#timeClass .tcFoot{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;gap:10px}
+#timeClass .tcTop strong{font-size:19px;color:white}
+#timeClass .tcTop button{width:42px;border-radius:50%}
+#timeClass .tcLoad{padding:36px}
+#timeClass .tcSky{isolation:isolate;position:relative;overflow:hidden;min-height:clamp(265px,34vh,395px);display:flex;align-items:center;background:radial-gradient(ellipse at 80% 90%,#ffb9617a,transparent 41%),linear-gradient(142deg,#100d32 15%,#352671 59%,#b37591);transition:background .5s}
+#timeClass[data-scene="3"] .tcSky{background:radial-gradient(circle at 78% 50%,#408b99,transparent 55%),#132144}
+#timeClass .tcSky:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(1.5px 1.5px at 24px 61px,#fff9,transparent) 0 0/83px 93px,radial-gradient(2px 2px at 89px 30px,#ffe7bfaa,transparent) 0 0/131px 115px}
+#timeClass .tcOrbit{position:absolute;z-index:-1;left:77%;top:54%;width:48%;aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #ffdc9999;border-radius:100%;background:repeating-conic-gradient(#ffe5ae99 0deg 0.6deg,transparent .7deg 6deg);mask:radial-gradient(circle,#000 0%,#000 2%,transparent 2.1% 60%,black 60.1%);box-shadow:0 0 56px #ffd09b66;animation:tcSpin 60s linear infinite reverse paused}
+#timeClass .tcOrbit:after{content:"";position:absolute;inset:5%;border-radius:50%;border:2px solid #fbe3b8;background:#453880}
+#timeClass .tcHost{position:absolute;bottom:0;right:3%;width:40%;height:102%;display:flex;justify-content:center;align-items:end}
+#timeClass canvas{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 16px #100e38aa)}
+#timeClass .tcEra{position:absolute;top:18px;left:6%;color:#ffe5b1;letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:bold}
+#timeClass .tcSlide{width:61%;padding:58px 0 30px 6%;overflow-wrap:break-word}
+#timeClass .tcSlide small,#timeClass .tcTest small{color:#99e6db;font-size:14px;font-weight:700}
+#timeClass .tcSlide strong{display:block;color:#fff4d7;letter-spacing:-.035em;font:700 clamp(32px,5.6vw,60px)/1.08 Georgia,serif;margin:10px 0 13px;text-wrap:balance}
+#timeClass .tcSlide span{font-size:18px;color:#ece8ff}
+#timeClass .tcCaption{padding:13px 5%;text-align:center;min-height:88px;background:#0f1023;color:#cac8e2;display:grid;align-content:center;gap:4px;text-wrap:balance}
+#timeClass .spoken{font-weight:650;color:white}
+#timeClass .tcControls{padding:12px 20px}
+#timeClass .tcTimeline,#timeClass .tcActions,#timeClass .tcChapters{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+#timeClass .tcTimeline{margin:2px 0 12px;flex-wrap:nowrap;gap:12px;font-variant-numeric:tabular-nums;font-size:14px}
+#timeClass input{display:block;appearance:none;flex:1;min-width:0;height:24px;background:linear-gradient(to right,#8aeada var(--tcDone),#534d73 var(--tcDone)) center/100% 5px no-repeat;padding:0;border:none;margin:0;accent-color:#8aeada;cursor:pointer}
+#timeClass input::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:50%;background:#8aeada}
+#timeClass .tcPlay,#timeClass .tcTest>button{min-width:122px;background:#ffd288;color:#241837;border-color:#ffd288;font-weight:bold}
+#timeClass .tcChapters{margin:4px 18px 10px;gap:4px}
+#timeClass .tcChapters button{background:transparent;border-color:transparent;color:#c9c3e4;padding:6px 10px;font-size:13px}
+#timeClass .tcChapters button[aria-current=true]{color:#abf4eb;background:#25364b;border-color:#497179}
+#timeClass .tcFoot{color:#d2caee;font-size:14px;border-top:1px solid #3b3556}
+#timeClass .tcNotice{color:#ffeab3;text-align:center}
+#timeClass .tcTest{background:#232141;padding:20px 5%;color:#fff}
+#timeClass .tcTest h2{font-size:20px;color:#fff;margin:8px 0}
+#timeClass .tcTest div{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+#timeClass .tcTest p{color:#bceee7;margin:0 0 12px}
+#timeClass .tcTest button:disabled{opacity:.7}
+@keyframes tcSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@media(prefers-reduced-motion:no-preference){
+ #timeClass.running .tcOrbit{animation-play-state:running}
+ #timeClass[data-scene="0"] .tcOrbit{animation-duration:9s}
+}
+@media(max-width:640px){
+ #timeClass{font-size:14px;border-radius:16px;max-height:97dvh}
+ #timeClass .tcSky{min-height:224px}
+ #timeClass .tcSlide{padding:48px 0 22px 4%}
+ #timeClass .tcSlide strong{font-size:clamp(24px,7vw,35px)}
+ #timeClass .tcSlide span,#timeClass .tcSlide small{font-size:13px}
+ #timeClass .tcEra{font-size:10px;left:4%;top:14px}
+ #timeClass .tcHost{width:46%;right:-2%}
+ #timeClass .tcOrbit{width:60%}
+ #timeClass .tcCaption{padding:10px 12px;min-height:110px}
+ #timeClass .tcControls,#timeClass .tcTop,#timeClass .tcFoot{padding:8px 12px}
+ #timeClass .tcActions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+ #timeClass .tcActions button{grid-column:span 2;min-width:0;padding:5px;font-size:13px}
+ #timeClass select{grid-column:span 3;min-width:0;font-size:13px;padding:6px}
+ #timeClass .tcChapters{margin:2px 6px 8px;gap:2px}
+ #timeClass .tcChapters button{padding:5px 7px;font-size:12px;min-height:36px}
+}

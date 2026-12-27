@@ -30,7 +30,7 @@ document.documentElement.classList.add('starting');
 try{if(localStorage.getItem('tikTheme')==='night')document.documentElement.classList.add('dim')}catch{}
 function showTik(){document.getElementById('tkIntro')?.remove();document.documentElement.classList.remove('starting','dim')}
 window.addEventListener('DOMContentLoaded',()=>setTimeout(showTik,20000),{once:true})
-</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="app-version" content="1.21.3"><title>TikLiona | Ücretsiz İngilizce Öğren · A1–C2 Hikâyeler</title>
+</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="app-version" content="1.22.0"><title>TikLiona | Ücretsiz İngilizce Öğren · A1–C2 Hikâyeler</title>
 <meta name="description" content="İngilizce seviyeni bul, Türkçe çevirili hikâyeler oku ve kelime eşleştir. A1’den C2’ye dinleme, gramer, tıp ve yazılım İngilizcesi derslerini ücretsiz dene.">
 <link rel="canonical" href="https://tikliona.site/">
 <!-- discovery:head --><style id="winterLessons27">
@@ -2198,7 +2198,8 @@ body.night #clockTrip button:not(.ctMain,.ctGood,.ctBad,[aria-pressed=true],.ctR
 <script src="travellers.js?v=1.16.0"></script>
 <link rel="stylesheet" href="academy.css?v=1.21.0">
 <script src="lessons.js?v=1.19.0"></script>
-<script src="academy.js?v=1.21.0"></script>
+<link rel="stylesheet" href="classroom.css?v=1.22.0"><script src="classroom.js?v=1.22.0"></script>
+<script src="academy.js?v=1.22.0"></script>
 <script>
 const firebaseConfig={apiKey:"AIzaSyA2LaeSNHcrIV7b0lmn65dAtA7nZ-PDNwk",authDomain:"tikliona-d3fb7.firebaseapp.com",projectId:"tikliona-d3fb7",appId:"1:912578059451:web:7df53c990a8970db245d9e"};
 let authApi,authSession,googleUser=null;
@@ -2762,7 +2763,7 @@ function settingsHome(){
  if(settingsTab===0&&authSession)content='<div class="settingsRow"><strong>Google</strong><button onclick="'+(googleUser?'googleExit()':'showAccount(true)')+'">'+(googleUser?(englishMode?'Sign out':'Çıkış yap'):(englishMode?'Sign in':'Giriş yap'))+'</button></div>'+content;
  if(settingsTab===1){content=settingToggle(guideName()+' sesi','Karşılama ve sesli geri bildirim',!state.guideMuted,"ea('guideVoice').click();settingsHome()")+settingToggle('Karakter hareketleri','Karakter animasyonlarını aç veya kapat',!state.still,"ea('motionBtn').click();settingsHome()")+settingToggle('Ekranda gezinme','Karakterin ekranda hareket etmesi',!!state.roam,"ea('roamBtn').click();settingsHome()")+settingSelect('Anlatım biçimi','Yaşına uygun hitap biçimi',[['auto','Otomatik'],['kid','Çocuk'],['teen','Genç'],['adult','Yetişkin']],state.coachAge||'auto',"settingUpdate('coachAge',this.value)")+'<div class="settingsRow"><div><strong>Karakter konumu</strong><small>Karakteri varsayılan konumuna getir.</small></div><button onclick="ea(\'resetGuide\').click();settingsHome()">Sıfırla</button></div>'}
  if(settingsTab===2){content=`<div class="settingsRow volumeControl"><label for="voiceVolume"><strong>Uygulama ses düzeyi</strong></label><output id="volumeLabel" for="voiceVolume">%${state.voiceVolume??25}</output><input type="range" min="0" max="100" step="5" id="voiceVolume" value="${state.voiceVolume??25}" oninput="setVoiceVolume(this.value)"></div><div class="settingsRow" id="speechOptions">
- <strong data-language>${englishMode?"Narrator":"Anlatıcı"} · ${guideName()}</strong>
+ <strong data-language>${englishMode?"Narrator":"Anlatıcı"} · Atlas</strong>
  <button id="voicePreview" onclick="tryReader()">${icon('sound')} Sesi dene</button>
 
  <label for="readerRate">Okuma hızı</label> <select id="readerRate" aria-label="İngilizce okuma hızı" onchange="stop();state.englishRate=Number(this.value);save()">${[[.8,'Yavaş'],[.9,'Rahat'],[1,'Normal'],[1.1,'Hızlı']].map(([v,t])=>'<option value="'+v+'" '+((state.englishRate||1)===v?'selected':'')+'>'+t+' · '+String(v).replace('.',',')+'×</option>').join('')}</select>
@@ -3180,11 +3181,21 @@ function travellerSpeech(text,lang,rate,volume){
 }
 function refreshEnglish(){
  const info=ea('voiceInfo');
- if(info)info.textContent=englishMode?'Your guide reads lessons using the voices available on this device.':'Dersleri rehberin seslendirir. Ses, cihazındaki dil desteğine göre değişebilir.'
+ if(info)info.textContent=englishMode?'Listening lessons use recorded narration. Other reading voices may vary by device.':'Sesle Erişim derslerinde hazır kayıtlar kullanılır. Diğer okuma sesleri cihazına göre değişebilir.'
 }
-function audioPath(key){return './narration/atlas/'+key+'.mp3?v=1.12.0'}
+function audioPath(key){return './narration/atlas/'+key+'.mp3?v=1.22.0'}
 const voiceSample=new Audio();
-function tryReader(){readEnglish('Good morning! What would you like to learn today?')}
+function tryReader(){playNarration('preview')}
+function playNarration(id,pace=1,fail=()=>popup('Ses','Ses dosyası yüklenemedi.')){
+ stop();
+ if(!appVolume())return;
+ const current=playToken;
+ voiceSample.src=audioPath(id);
+ setMediaLevel(voiceSample,appVolume());
+ voiceSample.preservesPitch=true;
+ voiceSample.playbackRate=(Number(state.englishRate)||1)*pace;
+ voiceSample.play().catch(()=>{if(current===playToken)fail()})
+}
 
 
 
@@ -3277,7 +3288,14 @@ function englishParts(text){
  }
  return parts
 }
+const studyAudio=new Map();
+for(const t of [syllabus.core[0],...syllabus.ear]){
+ studyAudio.set(t.chunks.join(' ').toLowerCase(),t.group==='ear'?t.i+'-guided':'core0-guided');
+ t.words.forEach(([w],i)=>studyAudio.set(w.toLowerCase(),t.id+'-word'+i))
+}
 function readEnglish(text,{lang='en-US',pace=1,fail,word=false,mentor=false}={}){
+ const recording=studyAudio.get(text.trim().toLowerCase());
+ if(recording&&!mentor)return playNarration(recording,pace,fail);
  stop();
  if(!appVolume())return;
  const engine=window.speechSynthesis,serial=playToken;
@@ -4204,7 +4222,7 @@ return `<div class="box"><h3>${dev?'Kod örnekleri':'Çıkmış Sorular'}</h3><p
 for(const a of ears)dict[a[10]]=a[11];
 let earIndex=Math.min(11,state.earIndex||0),chosen=-1,player=new Audio(),fileUrl='',earJob=null;
 function hush(){
- if(earJob){clearTimeout(earJob.timer);clearTimeout(earJob.watch);earJob=null}
+ if(earJob){clearTimeout(earJob.timer);earJob=null}
  releaseEarFile();
  const b=document.getElementById('hold');
  if(b){b.disabled=true;b.textContent='Duraklat · 5'}
@@ -4234,8 +4252,7 @@ for(const [offset,val] of [[20,1],[22,1],[32,2],[34,16]])v.setUint16(offset,val,
  }
  return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}))}
 const ea=id=>document.getElementById(id),clip=n=>earIndex+'x'+n;
-// Speak each language with an appropriate voice. Keep the bundled clips for
-// offline use, missing voices and devices that cannot start speech synthesis.
+// Use neural recordings first and the bundled offline clips on network errors.
 const earPrompts={
  intro:'İngilizceyi dinleyerek öğren. İki kısa cümleden sonra soruyu ve üç seçeneği dinle.',
  '1':'Bir.', '2':'İki.', '3':'Üç.',
@@ -4246,39 +4263,20 @@ const earPrompts={
  help:'Bir, iki veya üçle yanıtla. Sıfırla baştan, dörtle yavaş dinle. Beşle duraklat veya sürdür. Altıyla sonraki derse geç. Sekizle Türkçe anlamını, dokuzla soruyu dinle. Sesi durdurmak için Escape tuşuna bas.'
 };
 function earSegments(keys){
-
-
-
-
-
-
-
-
-
-
-
  const segments=[];
  for(const key of keys){
-  const pos=key.split('x'),i=Number(pos[1]);
-  const text=pos.length===2?ears[Number(pos[0])][i]:earPrompts[key];
-  const en=(i>=1&&i<=6)||i===10;
-  if(i===2&&segments.at(-1)?.keys.at(-1)===clip(1)){segments.at(-1).text+=' '+text;segments.at(-1).keys.push(key)}
-  else segments.push({text,keys:[key],pack:en&&i!==2?pos[0]+'-'+i:null,en:englishMode||en});
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  const [row,col]=key.split('x'),i=Number(col);
+  if(i===2&&segments.at(-1)?.keys[0]===row+'x1'){
+   segments.at(-1).keys.push(key);
+   continue
+  }
+  const text=col?ears[Number(row)][i]:earPrompts[key];
+  const shared=(i>=1&&i<=6)||i===10;
+  let pack=shared?row+'-'+i:null;
+  if(englishMode&&!shared){
+   pack=!col?'cue-'+key:i===8?row+'-1':i===11?'cue-practice':'cue-'+row+'-'+i
+  }
+  segments.push({text,keys:[key],pack,shared})
  }
  return segments
 }
@@ -4296,8 +4294,7 @@ function sayEar(keys,slow=false){
  function finish(message){if(active()){hush();if(ea('earState'))ea('earState').textContent=message}}
  function advance(){
   if(!active())return;
-  clearTimeout(job.watch);
-  job.utterance=null;
+  job.resume=null;
   releaseEarFile();
   job.segments.shift();
   if(!job.segments.length)return finish('Dinleme bitti');
@@ -4305,8 +4302,8 @@ function sayEar(keys,slow=false){
  }
  function playPart(){
   if(!active()||job.paused)return;
-  const part=job.segments[0],rate=slow?.8:(state.earRate||1);
-  const speak=!part.tried&&part.text&&window.speechSynthesis&&window.SpeechSynthesisUtterance; if(!speak&&part.pack){
+  const part=job.segments[0],rate=job.slow?.8:(state.earRate||1);
+  if(part.pack){
    const src=fileUrl=audioPath(part.pack);
    player.src=src;setMediaLevel(player,appVolume());player.playbackRate=rate;player.preservesPitch=true;
    player.onended=()=>{if(fileUrl===src)advance()};
@@ -4318,22 +4315,7 @@ function sayEar(keys,slow=false){
    job.resume=()=>player.play().catch(failed);
    job.resume();return
   }
-  if(speak){part.tried=true;const u=job.utterance=travellerSpeech(part.text,part.en?'en':'tr',rate,appVolume());
-
-
-   u.onstart=()=>{if(job.utterance===u)clearTimeout(job.watch)};
-   u.onend=()=>{if(job.utterance===u)advance()};
-   const fallback=()=>{
-    if(!active()||job.utterance!==u)return;
-    clearTimeout(job.watch);job.utterance=null;
-    speechSynthesis.cancel();playPart()
-   };
-   job.watch=setTimeout(fallback,5000);
-   u.onerror=fallback;
-   try{speechSynthesis.speak(u)}catch{fallback()}
-   return
-  }
-  if(englishMode){ea('earState').textContent=part.text;return advance()}
+  if(englishMode&&!part.shared){ea('earState').textContent=part.text;return advance()}
   const src=fileUrl=earFile(part.keys);
   setMediaLevel(player,1);player.src=src;player.playbackRate=rate;player.preservesPitch=true;
   player.onended=()=>{if(fileUrl===src)advance()};
@@ -4349,10 +4331,8 @@ function holdEar(){
  const job=earJob;if(!job)return;
  job.paused=!job.paused;
  if(job.paused){
-  clearTimeout(job.timer);clearTimeout(job.watch);
-  // Some mobile engines turn pause() into cancel(). Restart just this phrase.
-  if(job.utterance){job.segments[0].tried=false;job.utterance=null;speechSynthesis.cancel()}
-  else player.pause()
+  clearTimeout(job.timer);
+  player.pause()
  }else if(fileUrl)job.resume();else job.play();
  if(earJob!==job)return;
  ea('hold').textContent=job.paused?'Sürdür · 5':'Duraklat · 5';
@@ -4379,7 +4359,7 @@ app.innerHTML=Academy.tools("ear")+`<section class="ear" aria-labelledby="earTit
 <h1 id="earTitle" tabindex="-1">${i+1}. ders · ${a[0]}</h1><p>İngilizceyi ekrana bakmadan da öğrenebilirsin.</p>
 <div class="tools"><button class="primary" onclick="repeatEar()">${icon('sound')} Baştan dinle · 0</button><button class="outline" onclick="repeatEar(4)">Yavaş dinle · 4</button><button id="hold" class="outline" disabled onclick="holdEar()">Duraklat · 5</button><button class="outline" onclick="stop();ea('earState').textContent='Durduruldu'">Durdur · Esc</button></div><div id="earState" role="status"></div></div>
 <div class="tools earPrefs"><label>Ders seç <select onchange="openEar(+this.value,true)">${ears.map((t,j)=>`<option value="${j}" ${j===i?'selected':''}>${levels[j>>1]} · ${j+1}. ${t[0]} ${status('ear'+j)}</option>`).join('')}</select></label>
-<label>Hız <select onchange="state.earRate=+this.value;player.playbackRate=state.earRate;save();if(earJob?.utterance){holdEar();holdEar()}">${[.75,.9,1,1.15].map(v=>`<option value="${v}" ${v===(state.earRate||1)?'selected':''}>${v} ×</option>`).join('')}</select></label></div>
+<label>Hız <select onchange="state.earRate=+this.value;player.playbackRate=state.earRate;if(earJob)earJob.slow=false;save()">${[.75,.9,1,1.15].map(v=>`<option value="${v}" ${v===(state.earRate||1)?'selected':''}>${v} ×</option>`).join('')}</select></label></div>
 <div class="earText"><p lang="en">${a[1]}<br>${a[2]}</p><h2 lang="en">${a[3]}</h2></div>
 <div role="group" aria-label="Cevap seçenekleri">${a.slice(4,7).map((x,j)=>`<button class="answer earChoice" onclick="answerEar(${j})"><span>${j+1}</span> <span lang="en">${x}</span></button>`).join('')}</div>
 <div id="earFeedback" role="region" aria-label="Cevap açıklaması" tabindex="-1"></div>
@@ -5742,6 +5722,7 @@ function openPublicLesson(){
   yazilim:[software.length/3,()=>{go(5);readStory(72+i)}],
   kod:[labs.length,()=>labOpen(i)],
   lise:[liseContent.length,()=>{liseGrade=liseContent[i][0];go(7);liseStart(i)}],
+  zaman:[1,()=>Classroom.open("core0")],
   dinle:[ears.length,()=>{stop();page=6;medContext=0;header();openEar(i)}],
   minik:[3,()=>{littleHome();littleLevel=i;littleAt=littleScore=0;littleQuestion()}],
   tekrar:[6,()=>{balancedHome();balancedStart(i)}]
