@@ -57,3 +57,31 @@ body #oral #sayLater{color:#f2eeff;border-color:#aca4da;background:#363052}
 #app #academy .rc .rcNo{background:#a13743!important;color:white!important;opacity:1}
 #academy .rc a{color:inherit;text-decoration:underline}
 @media(max-height:730px){#app #academy .rc{gap:5px}#app #academy .rcTile{min-height:44px}#academy .rcText{font-size:16px;line-height:1.38}}
+
+/* Illustrated reading workshop */
+#app #academy:has(.rcShelf){max-width:1040px}
+#app #academy .rcShelf{grid-template-columns:minmax(0,1fr)}
+#app #academy .rcShelf .rcTile{grid-template-columns:clamp(68px,23vw,130px) minmax(0,1fr) auto;min-width:0;align-items:center;gap:10px;padding:7px 12px 7px 7px!important;line-height:1.28}
+#app #academy .readingCover{display:block;width:100%;height:clamp(52px,9svh,88px);overflow:hidden;border-radius:10px;pointer-events:none}
+#app #academy .readingCover svg{display:block;width:100%;height:100%;max-width:none}
+#app #academy .rcTile strong{overflow-wrap:anywhere;font-size:clamp(14px,1.5vw,18px)}
+#app #academy .rcTile small{display:block;font-size:13px;font-weight:500;margin-top:4px;color:inherit}
+#app #academy h1:has(.readingCover){display:flex;align-items:center;gap:10px;overflow-wrap:anywhere}
+#app #academy h1 .readingCover{flex:0 0 clamp(58px,15vw,106px);height:clamp(32px,6svh,54px);border-radius:7px}
+@media(max-height:660px),(max-width:355px){
+ #app #academy .rcShelf .rcTile{grid-template-columns:58px minmax(0,1fr) auto;gap:6px;padding:5px 8px 5px 5px!important}
+ #app #academy .rcTile .readingCover{height:43px}
+ #app #academy .rcTile small{font-size:12px;margin-top:1px}
+}
+@media(min-width:800px), (min-width:610px) and (max-height:500px){
+ #app #academy .rcShelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.6svh,16px)}
+ #app #academy .rcShelf>:not(.rcTile){grid-column:1/-1}
+ #app #academy .rcShelf .rcTile{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;padding:10px!important;gap:12px;align-items:center}
+ #app #academy .rcShelf .readingCover{grid-column:1/-1;height:clamp(80px,min(15vw,23svh),180px)}
+ #app #academy .rcTile strong{padding:0 4px 4px}
+}
+@media(min-width:610px) and (max-height:500px){
+ #app #academy .rcShelf .rcTile{gap:4px;padding:4px!important}
+ #app #academy .rcShelf .readingCover{height:12svh}
+ #app #academy .rcShelf .rcTop button{min-height:32px;padding:4px 9px}
+}

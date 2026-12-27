@@ -15,9 +15,14 @@ const Academy=(()=>{
  };
  let links=[],bookPromise;
  const btn=(text,fn,cls='outline',attrs='')=>`<button class="${cls}" data-act="${links.push(fn)-1}" ${attrs}>${text}</button>`;
- function screen(title,back,make,kicker='İngilizce Kitaplığı',top=true){
+ function bookCover(title,l,n){
+   const motif=title==='What are you doing?'?'music':/^cats?\b/i.test(title)?'cat':/^(dog|puppies)/i.test(title)?'dog':'';
+   const scene=motif?[5,4,3,6][n%4]:/\bfox(es)?\b/i.test(title)?0:/book|library|read|school|letter/i.test(title)?1:/boat|sail|sea\b|ocean|river|pond|fish|water|ship/i.test(title)?2:[5,1,3,6,0,9,4,8,2,7][n%10];
+   return art(l*10+scene,false,n+1,motif).replace('<div class="art">','<span class="readingCover" aria-hidden="true">').replace('</div>','</span>');
+ }
+ function screen(title,back,make,kicker='İngilizce Kitaplığı',top=true,cover=''){
    stop();page=medContext=0;header();links=[];
-   app.innerHTML=`<section id="academy"><div class="studyHead">${btn('‹ Geri',back)}<span>${esc(kicker)}</span>${btn('Ana sayfa',launchHome)}</div><h1>${esc(title)}</h1>${make()}</section>`;
+   app.innerHTML=`<section id="academy"><div class="studyHead">${btn('‹ Geri',back)}<span>${esc(kicker)}</span>${btn('Ana sayfa',launchHome)}</div><h1>${cover}${esc(title)}</h1>${make()}</section>`;
    ea('academy').onclick=e=>{
     const b=e.target.closest('button[data-act]');
     if(b&&!b.disabled)links[b.dataset.act]?.(b);
@@ -31,15 +36,14 @@ const Academy=(()=>{
  const sentence=t=>t.chunks.join(' ');
 function hear(text,lesson){
    return btn('▷ Dinle',b=>{
-     function fallback(){readEnglish(text,{fail:()=>{if(b.isConnected)b.textContent='Ses kullanılamıyor'}})}
-     if(lesson?.group!=='ear')return fallback();
-     stop();
-     if(!appVolume())return;
-     const serial=playToken;
-     setMediaLevel(voiceSample,appVolume());
-     voiceSample.src=audioPath(lesson.i+'-guided');
-     voiceSample.playbackRate=Number(state.englishRate)||1;
-     voiceSample.play().catch(()=>{if(serial===playToken)fallback()});
+     readEnglish(text,{fail:()=>{
+       const unavailable=()=>{if(b.isConnected)b.textContent=englishMode?'Voice unavailable':'Ses kullanılamıyor'};
+       if(!b.isConnected||lesson?.group!=='ear')return unavailable();
+       setMediaLevel(voiceSample,appVolume());
+       voiceSample.src=audioPath(lesson.i+'-guided');
+       voiceSample.playbackRate=Number(state.englishRate)||1;
+       voiceSample.play().catch(unavailable);
+     }});
    });
  }
  const glossary=t=>`<div class="studyTerms">${t.words.map(([a,b])=>`<div><strong lang="en">${esc(a)}</strong><span>${esc(b)}</span>${hear(a)}</div>`).join('')}</div>`;
@@ -111,7 +115,7 @@ function hear(text,lesson){
         },'outline '+(choice?(x===answer?'rcYes':x===choice?'rcNo':''):''),choice?'disabled':'')).join('')+'</section>'+
         (choice?'<div role="status">'+(choice===answer?'✓ '+tr('Doğru','Correct'):'✗ '+tr('Doğru cevap','Correct answer')+' · '+esc(answer)+'<p>'+esc(line)+'</p>')+'</div>'+
         (n<2?btn(tr('Devam →','Next →'),()=>render(n+1),'primary'):'<div class="rcTop">'+btn(tr('Bitir','Finish'),done,'primary')+btn(tr('Sesli tekrar','Say it aloud'),()=>oralFinal([line],done,area))+'</div>'):'')+
-        attr()+(r.extra?'<a target="_blank" rel="noopener noreferrer" href="'+r.extra[1]+'">'+esc(r.extra[0])+' ↗</a>':'')+'</div>',title);
+        attr()+(r.extra?'<a target="_blank" rel="noopener noreferrer" href="'+r.extra[1]+'">'+esc(r.extra[0])+' ↗</a>':'')+'</div>',title,true,group==='core'?bookCover(r.title,l,i):'');
     };
     tasks.forEach(t=>t.order=mix(t.slice(1)));render(0);return
   }
@@ -334,10 +338,10 @@ function study(t,mode,back,next=null,day=null){
    const row=rows[l],subset=row.filter(i=>(!unread||!done(i))&&(!query||name(i).toLowerCase().includes(query.toLowerCase())));
    const pages=Math.max(1,Math.ceil(subset.length/3));p=Math.max(0,Math.min(p,pages-1));
    screen(label,launchHome,()=>`
-   <div class="rc">
+   <div class="rc rcShelf">
    <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px">${levels.map((v,k)=>btn(v,()=>{l=k;p=0;query='';catalog()},l===k?'primary':'outline','aria-pressed="'+(l===k)+'" style="min-width:0;padding:6px!important"')).join('')}</div>
    <div class="rcTop"><b>${levels[l]} · ${row.filter(done).length} / ${row.length} ${tr('ders','lessons')}</b>${btn(unread?tr('Tümü','All'):tr('Kalanlar','Remaining'),()=>{unread=!unread;p=0;catalog()})}</div>
-   ${subset.slice(p*3,p*3+3).map(i=>btn('<small>'+String(row.indexOf(i)+1).padStart(2,'0')+'</small><strong>'+esc(name(i))+'<br><small style="font-weight:500">'+(typeof i==='object'?3:6)+tr(' soru',' questions')+(done(i)?' · ✓':resume[i]?.q?' · '+tr('Devam et','Resume'):'')+'</small></strong><span>→</span>',()=>open(i),'outline rcTile')).join('')||tr('Sonuç yok','No results')}
+   ${subset.slice(p*3,p*3+3).map(i=>btn(bookCover(name(i),l,row.indexOf(i))+'<strong>'+esc(name(i))+'<small>'+String(row.indexOf(i)+1).padStart(2,'0')+' · '+(typeof i==='object'?3:6)+tr(' soru',' questions')+(done(i)?' · ✓':resume[i]?.q?' · '+tr('Devam et','Resume'):'')+'</small></strong><span>→</span>',()=>open(i),'outline rcTile')).join('')||tr('Sonuç yok','No results')}
    <div class="rcTop">${btn('‹',()=>{p--;catalog()},'outline',p?'aria-label="Previous"':'disabled')}<b>${p+1} / ${pages}</b>${btn('›',()=>{p++;catalog()},'outline',p+1<pages?'aria-label="Next"':'disabled')}</div>
    <details ${query?'open':''}><summary>${tr('Metin ara ve diğer çalışmalar','Search and more activities')}</summary><div class="rcTop"><input id="rcSearch" type="search" placeholder="${tr('Bu seviyede ara','Search this level')}">${btn(tr('Çalışmalar','Activities'),()=>pick('core'))}${btn(tr('Gramer','Grammar'),grammarHome)}</div></details></div>`,tr('Okuma çalışmaları','Reading practice'));
    const search=ea('rcSearch');search.value=query;search.oninput=()=>{query=search.value;p=0;catalog();ea('rcSearch').closest('details').open=true;ea('rcSearch').focus()};
@@ -362,7 +366,7 @@ function study(t,mode,back,next=null,day=null){
    qs.push({ask,answer,options:mix([answer,...others]),proof:readingClues[i]});
    if(!data.version){qs.splice(2,0,qs.pop())}const speech=(data.version?[0,2,4]:[0,3,5]).map(k=>qs[k].proof.replace(/[^a-zA-Z’' -]/g,' ').replace(/\s+/g,' ').trim());
    const back=()=>{l=bookLevel(i);if(!query&&!unread)p=Math.floor(rows[l].indexOf(i)/3);save();catalog()};
-   const show=make=>screen(name(i),back,()=>'<div class="rc">'+make()+'</div>',levels[bookLevel(i)]+' · '+label);
+   const show=make=>screen(name(i),back,()=>'<div class="rc">'+make()+'</div>',levels[bookLevel(i)]+' · '+label,true,bookCover(name(i),bookLevel(i),bookOrder.indexOf(i)%17+3));
    function passage(review=false){
     const line=chunks[data.part];
     show(()=>`<div class="rcTop"><b>${data.part+1} / ${chunks.length}</b>${btn('▷ '+tr('Dinle','Listen'),()=>sound(line))}${btn(tr('Notum','Notes'),note)}</div>
