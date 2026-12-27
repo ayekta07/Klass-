@@ -166,3 +166,134 @@ body #app .launch>.studyBar .classLaunch{color:white!important}
  body #app #academy .rcShelf:has(#rcSearch)>:is(.rcTile,details){grid-column:1/-1}
  body #app #academy .rcShelf:has(#rcSearch)>.rcTop:has([aria-label]){grid-column:1/-1}
 }
+/* Keep the six level cards together even when the explanation is expanded. */
+body #app #progressPage .progressLevels{grid-row:3}
+@media(max-height:800px),(max-width:960px){
+ #app #progressPage,#app #progressPage :is(.progressTop,.progressFilters,.progressLevels){gap:5px}
+ #app #progressPage .progressTop h2{min-height:0}
+ #app #progressPage .progressLevels .box{position:relative;padding:6px}
+ #app #progressPage .progressLevels .box:focus-within{outline:2px solid #6689cb}
+ #app #progressPage .progressLevels .row{min-height:28px;gap:5px}
+ #app #progressPage .progressLevels .row button{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+ #app #progressPage .levelLabel{font-size:14px;padding:5px}
+ #app #progressPage .goHint{display:inline}
+ #app #progressPage .progress{margin-top:4px;height:5px}
+ #app #progressPage .progressOverview{gap:5px;padding:8px}
+ #app #progressPage .metricStrip div{padding:6px 2px}
+ #app #progressPage .metricStrip span{min-height:0}
+}
+@media(max-height:650px){
+ body #app #progressPage .progressFilters button{min-height:34px;padding:4px}
+ #app #progressPage .progressLevels .box{padding:4px}
+ #app #progressPage .progressOverview{padding:5px;gap:4px}
+ #app #progressPage .metricStrip div{padding:4px 2px}
+}
+@media(min-width:550px) and (max-height:650px){
+ body #app #progressPage .progressLevels{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body #app #progressPage .progressFilters{grid-template-columns:1.3fr 1fr}
+ #app #progressPage .progressTop{flex-wrap:nowrap}
+ #app #progressPage .progressTop h2{font-size:18px}
+}
+
+/* The same library actions remain available on the bookshelf. */
+body #app #academy .studyBar .classLaunch{color:white!important}
+body #app #academy .bookShelf .studyCards{margin:0;gap:8px}
+body #app #academy .bookShelf .studyCard{margin:0;line-height:1.2}
+@media(max-height:680px){
+ body #app #academy .bookShelf .studyCard{padding:6px 8px;min-height:52px}
+ body #app #academy .bookShelf .studyBar{margin:0 0 9px;gap:5px}
+ body #app #academy .bookShelf .studyBar button{min-height:36px;padding:5px 3px;font-size:13px}
+}
+@media(min-width:600px){
+ body #app #academy .bookShelf .studyCards{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* Give the catalog and character a shared, bounded preview area. */
+body #app .settingsPage:has(#wardrobe){padding:9px}
+body #app .settingsPage:has(#wardrobe) .settingsTabs{margin:5px 0}
+body #app .settingsPage:has(#wardrobe) .settingsTabs button{padding:5px 2px;min-height:36px}
+body #app .settingsPage:has(#wardrobe) .settingsContent{gap:5px}
+body #app #wardrobe .studio{min-height:0}
+body #app #wardrobe .studio .figure{position:absolute;inset:0;height:100%;width:100%;min-height:0;transform:none}
+body #app #wardrobe .stockNav{margin:0}
+body #app #wardrobe .purchase{min-height:36px;margin:0}
+body #app #wardrobe .wares button{min-height:0}
+@media(min-width:701px){
+ body #app #wardrobe .wallet{margin-bottom:6px}
+ body #app #wardrobe .wares canvas{height:clamp(48px,calc(100dvh - 635px),170px)}
+ body #app #wardrobe .wares button{gap:3px;padding:6px}
+}
+@media(max-width:700px),(max-height:490px){
+ body #app .settingsPage #wardrobe .closet{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px;
+  grid-template-rows:auto auto clamp(154px,calc(100dvh - 483px),340px) auto
+ }
+ body #app #wardrobe .wallet{display:flex;align-items:center;justify-content:space-between;grid-area:1/1/2/-1;margin:0}
+ body #app #wardrobe .shopTabs{grid-area:2/1/3/-1;gap:4px}
+ body #app #wardrobe .shopTabs button{min-height:35px;padding:4px 1px}
+ body #app #wardrobe .wares{grid-area:3/1;grid-template-columns:1fr;margin:0;min-height:0;gap:5px;grid-template-rows:repeat(var(--count),minmax(0,1fr))}
+ body #app #wardrobe .wares button{
+  display:grid;grid-template-columns:30% minmax(0,1fr);grid-template-rows:auto auto auto;
+  align-content:center;gap:2px;line-height:1.12;padding:3px
+ }
+ body #app #wardrobe .wares canvas{grid-area:1/1/3/2;height:clamp(32px,7dvh,58px)}
+ body #app #wardrobe .wares .audience{grid-column:1/-1}
+ body #app #wardrobe .studio{grid-area:3/2}
+ body #app #wardrobe .stockNav{grid-area:1/1/2/-1;justify-self:center;gap:4px}
+ body #app #wardrobe .stockNav button{min-height:36px;padding:3px 10px}
+ body #app #wardrobe .purchase{grid-area:4/1/5/-1}
+}
+
+/* Only the companion panel permits native vertical scrolling. */
+body dialog#guide[open]:not(.touring){overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;touch-action:pan-y}
+@media(max-width:700px),(max-height:490px){
+ body #app .settingsPage #wardrobe{grid-row:1}
+ body #app #guideMix{margin:0}
+ body #app #wardrobe .wallet .mySet{max-width:calc(50% - 71px);padding:4px;font-size:12px;line-height:1.1;white-space:normal}
+ body #app #wardrobe .wallet strong{font-size:12px;padding:6px}
+ body #app #wardrobe .stockNav span{min-width:36px}
+ body #app .settingsPage:has(#wardrobe) summary{padding:7px!important}
+ body #app .settingsPage:has(#wardrobe)>.outline{min-height:34px;padding:5px}
+}
+@media(max-height:600px){
+ body #app #progressPage .progressTop h2{font-size:20px}
+ body #app #progressPage .quickLinks button{padding:2px;min-height:32px}
+ body #app #progressPage .progressLevels .row{min-height:25px}
+ body #app #progressPage .progressLevels .box{padding-block:3px}
+ body #app #progressPage .progressOverview .progressGuide{width:28px;height:28px}
+ body #app #progressPage .progressOverview{gap:3px}
+ body #app .settingsPage:has(#wardrobe) .themeHeading :is(h1,button){margin:0;min-height:30px;padding-block:2px}
+ body #app .settingsPage:has(#wardrobe) .releaseInfo{margin:4px 0}
+ body #app .settingsPage:has(#wardrobe){padding:5px}
+}
+@media(max-height:600px) and (max-width:700px){
+ body #app #progressPage .progressLevels .row{font-size:11.5px;gap:3px}
+ body #app #progressPage .metricStrip strong{margin:0}
+ body #app #progressPage .metricStrip span{font-size:11px}
+ body #app #progressPage .progressFilters button{min-height:32px}
+ body #app #progressPage .progressOverview .muted{padding-right:38px}
+}
+@media(max-height:520px) and (max-width:549px){
+ body #app .settingsPage:has(#wardrobe) .themeHeading{margin:0}
+ body #app .settingsPage:has(#wardrobe) .settingsTabs{margin:3px 0}
+ body #app .settingsPage:has(#wardrobe) .settingsTabs button{font-size:12px;padding:2px}
+ body #app .settingsPage #wardrobe .closet{grid-template-rows:auto auto 136px auto;gap:3px}
+ body #app #wardrobe .wares{gap:3px}
+ body #app #wardrobe .wares button{font-size:11px;padding:2px;gap:1px}
+ body #app #wardrobe .stockNav button,body #app #wardrobe .shopTabs button{min-height:31px}
+}
+@media(min-width:550px) and (max-height:490px){
+ body #app .settingsPage:has(#wardrobe)>.outline{grid-column:1/-1}
+ body #app #wardrobe .purchase,body #app #wardrobe .purchase button{min-height:30px;padding:2px 6px;font-size:12px}
+ body #app #wardrobe .wares canvas{height:30px}
+ body #app #wardrobe .wares .audience{font-size:10px}
+ body #app .settingsPage:has(#wardrobe){display:grid;grid-template-columns:32% 1fr;gap:3px;align-items:start;grid-template-rows:auto auto 1fr}
+ body #app .settingsPage:has(#wardrobe) .themeHeading{flex-wrap:wrap;gap:5px}
+ body #app .settingsPage:has(#wardrobe) .settingsTabs{grid-template-columns:1fr;display:grid;gap:3px;margin:0}
+ body #app .settingsPage:has(#wardrobe) .settingsTabs button{min-height:30px;font-size:12px;padding:3px}
+ body #app .settingsPage:has(#wardrobe) .settingsContent{grid-area:1/2/4/3;grid-template-columns:1fr;align-content:start}
+ body #app .settingsPage #wardrobe .closet{grid-template-rows:auto auto clamp(112px,calc(100dvh - 236px),150px) auto;gap:3px;grid-template-columns:1.2fr 1fr}
+ body #app #wardrobe .catalog{display:contents}
+ body #app #wardrobe .wares button{font-size:12px;padding:2px;gap:1px}
+ body #app #wardrobe .stockNav button,body #app #wardrobe .shopTabs button{min-height:31px}
+}
