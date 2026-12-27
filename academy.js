@@ -376,5 +376,5 @@ function study(t,mode,back,next=null,day=null){
    const t=group==='story'?story(i):syllabus[group]?.[i];
    if(t)study(t,mode,launchHome);else launchHome()
  }
- return {reading,texts,revisit,fables,readingNext,pick,tools,intro,shortcuts,shelf,list,plan,defer,reminder,schedule};
+ return {readingLabel:()=>levels[bookLevel(readingNext())]+" · "+(bookOrder.indexOf(readingNext())%17+4),reading,texts,revisit,fables,readingNext,pick,tools,intro,shortcuts,shelf,list,plan,defer,reminder,schedule};
 })();
