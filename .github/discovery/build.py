@@ -54,7 +54,7 @@ html = html.replace(app[0], f'<link rel="preload" as="script" href="{jsfile}">')
 html = html.replace(loader, f"script.src='{jsfile}';")
 html = html.replace('<script>startTikLiona()</script>', "<script>document.addEventListener('DOMContentLoaded',startTikLiona,{once:true})</script>")
 html = html.replace('<script src=', '<script defer src=')
-for path in ['robots.txt','academy.js','lessons.js','academy.css','anthology.js','travellers.js','listening-data.js','tikliona/index.html']:
+for path in ['tik-splash.webp','icon.png','icon192.png','tikliona.webmanifest','robots.txt','academy.js','lessons.js','academy.css','anthology.js','travellers.js','listening-data.js','tikliona/index.html']:
     write(path, Path(path).read_bytes())
 shutil.copytree('mascots', out/'mascots', dirs_exist_ok=True)
 write('catalog.css', (here/'catalog.css').read_text())
@@ -132,7 +132,7 @@ def metadata(path, title, desc, image=0, category='WebPage', level=None, trail=(
         if level:
             data['educationalLevel']=level
     encoded = json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('<',r'\u003c')
-    return f'''<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    return f'''<link rel="icon" href="/icon192.png" type="image/png">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:site_name" content="TikLiona"><meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">

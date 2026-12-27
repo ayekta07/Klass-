@@ -10,6 +10,7 @@ sha = os.environ['GITHUB_SHA']
 version = Path('index.html').read_text().split('name="app-version" content="')[1].split('"')[0]
 checks = {
     'version.txt': sha,
+    'tikliona.webmanifest': 'icon192.png',
     'academy.js': '30 günlük plan',
     'lessons.js': 'Mezuniyet ve burs',
     'anthology.js': 'MAKING A DIFFERENCE',
@@ -34,6 +35,11 @@ for attempt in range(6):
                 raise ValueError('Unexpected document for '+root+path)
             if path in ['robots.txt','sitemap.xml','llms.txt'] and doc!=Path('_site',path).read_text():
                 raise ValueError('Stale '+path)
+        for asset in ('icon.png','icon192.png','tik-splash.webp'):
+            with urlopen(root+asset+'?check='+sha,timeout=12) as response:
+                if response.read()!=Path('_site',asset).read_bytes():
+                    raise ValueError('Stale '+asset)
+        print('App icons and splash image verified')
         print(f'Live {version} {sha[:7]} · {len(checks)} public responses verified')
         break
     except (URLError,TimeoutError,ValueError) as err:
