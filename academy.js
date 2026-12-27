@@ -34,17 +34,16 @@ const Academy=(()=>{
    return `<div class="studyCards">${items.map(([a,b],i)=>btn(`<small>${esc(a)}</small><strong>${esc(b)}</strong>`,()=>fn(i),'box studyCard')).join('')}</div>`;
  }
  const sentence=t=>t.chunks.join(' ');
-function hear(text,lesson){
-   return btn('▷ Dinle',b=>{
-     readEnglish(text,{fail:()=>{
-       const unavailable=()=>{if(b.isConnected)b.textContent=englishMode?'Voice unavailable':'Ses kullanılamıyor'};
-       if(!b.isConnected||lesson?.group!=='ear')return unavailable();
-       setMediaLevel(voiceSample,appVolume());
-       voiceSample.src=audioPath(lesson.i+'-guided');
-       voiceSample.playbackRate=Number(state.englishRate)||1;
-       voiceSample.play().catch(unavailable);
+ function hear(text,lesson){
+   const listen=(label,pace)=>btn(label,b=>{
+     readEnglish(text,{pace,fail:()=>{
+       if(b.isConnected)b.textContent=englishMode?'Voice unavailable':'Ses kullanılamıyor';
      }});
    });
+   if(lesson&&(lesson.id==='core0'||lesson.group==='ear')){
+     return listen(englishMode?'▷ Normal':'▷ Normal dinle',1)+listen(englishMode?'Slow':'Yavaş dinle',.8)
+   }
+   return listen('▷ Dinle',1);
  }
  const glossary=t=>`<div class="studyTerms">${t.words.map(([a,b])=>`<div><strong lang="en">${esc(a)}</strong><span>${esc(b)}</span>${hear(a)}</div>`).join('')}</div>`;
  function note(t){
@@ -62,7 +61,7 @@ function hear(text,lesson){
    ${cards([['Adım adım','Rehberli ders'],['Anlam ve tekrar','Sadece kelime'],['Kural ve örnek','Sadece gramer'],['Parçaları sırala','Cümle kur'],['Sesli tekrar','Telaffuz'],['Mevcut etkinlikler',group==='school'?'Sınıf seç':group==='ear'?'Dinleme dersleri':group==='core'?'Okuma atölyesi · 120 metin':'Karma çalışma']],i=>i===5?go(areas[group]):list(group,i))}</div>`,labels[group]);
  }
  function shortcuts(){
-   return `<div class="studyBar"><button class="primary" onclick="Academy.plan()">30 günlük plan</button><button onclick="Academy.shelf()">Kitaplarım</button><button onclick="Academy.list('social')">Günlük ve sosyal</button></div>`;
+   return `<div class="studyBar"><button class="classLaunch" onclick="Classroom.open('core0')">${Classroom.label('core0')}</button><button class="primary" onclick="Academy.plan()">30 günlük plan</button><button onclick="Academy.shelf()">Kitaplarım</button><button onclick="Academy.list('social')">Günlük ve sosyal</button></div>`;
  }
  function shelf(){
    const books=[['Temel gramer','A1–A2'],['Orta düzey gramer','B1–B2'],['Karma gramer','A1–C2'],['Kelime çalışması','A1–C2'],['İş İngilizcesi','Ofis ve e-posta'],['Okuma atölyesi','102 + 18 metin'],['Günlük ve sosyal','30 ders']];
@@ -261,7 +260,7 @@ function study(t,mode,back,next=null,day=null){
    }
    function draw(top=true){
      if(step===seq.length)return done();
-     screen(t.title,back,()=>`<div class="box"><progress max="${seq.length}" value="${step+1}"></progress>${task()}</div>`,t.level+' · '+modes[mode]+' · '+(step+1)+' / '+seq.length,top);
+     screen(t.title,back,()=>`${step===0&&t.id==='core0'?btn(Classroom.label(t.id),()=>Classroom.open(t.id),'classLaunch'):''}<div class="box"><progress max="${seq.length}" value="${step+1}"></progress>${task()}</div>`,t.level+' · '+modes[mode]+' · '+(step+1)+' / '+seq.length,top);
    }
    draw();
  }

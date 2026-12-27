@@ -1,0 +1,102 @@
+{
+  "id": "core0",
+  "level": "A1",
+  "title": "Tanışma",
+  "location": "Londra · 1893",
+  "chapters": [
+    {
+      "name": "Zaman yolculuğu",
+      "cards": [
+        ["23.59", "Son tren", [
+          ["tr","Merhaba, ben Zaman Profesörü. Cep saatimin kapağını açar mısın?","Hello, I’m Professor Time. Can you open my pocket watch?"],
+          ["tr","Akrep geriye dönüyor. Birazdan bir tren istasyonunda olacağız.","The hour hand is going backwards. We’ll be at a train station soon."],
+          ["tr","Üç, iki, bir… İşte geldik!","Three, two, one… Here we are!"]
+        ]],
+        ["London", "1893", [
+          ["tr","Londra’dayız. Yıl bin sekiz yüz doksan üç. Son tren kalkmak üzere.","We’re in London in 1893. The last train is about to leave."],
+          ["tr","Biletimiz iki parça. Bir yarısı bizde, diğer yarısı perondaki bir yolcuda.","Our ticket has two halves. We have one. A traveller on the platform has the other."],
+          ["tr","Onu bulmak için İngilizce tanışmamız gerekiyor. İlk sözü sen söyleyeceksin.","We need to introduce ourselves in English to find the traveller. You’ll speak first."]
+        ]]
+      ]
+    },
+    {
+      "name": "Konu anlatımı",
+      "cards": [
+        ["Hello!", "Merhaba!", [
+          ["tr","Biriyle ilk kez karşılaştığında tek kelimeyle başlayabilirsin.","When you meet someone for the first time, start with one word."],
+          ["en","Merhaba!","Hello!"],
+          ["tr","Şimdi adını ekleyelim. Örnek olarak bu yolculukta adım Ada olsun.","Now add your name. Let’s say my name is Ada on this trip."]
+        ]],
+        ["I am Ada.", "Ben Ada.", [
+          ["en","Ben Ada.","I am Ada."],
+          ["tr","İlk kelime ben demek. İkinci kelime, kendini tanıtırken adını sana bağlar.","The first word means “I”. The second connects you to your name."],
+          ["tr","Adın değişse de ilk iki kelime aynı kalır. Dinle.","The first two words stay the same, even if the name changes. Listen."],
+          ["en","Ben Tom.","I am Tom."],
+          ["en","Ben Ada.","I am Ada."]
+        ]],
+        ["I am → I’m", "Uzun ve kısa biçim", [
+          ["tr","Günlük konuşmada bu iki kelimeyi çoğu zaman birleştiririz.","In everyday speech, we often join these two words."],
+          ["en","Ben Ada. Ben Ada.","I am Ada. I’m Ada."],
+          ["tr","İkinci cümle daha kısa. Yazarken araya bir kesme işareti koyuyoruz.","The second sentence is shorter. We use an apostrophe when we write it."],
+          ["en","Merhaba, ben Ada.","Hello, I’m Ada."]
+        ]],
+        ["What’s your name?", "Adın ne?", [
+          ["tr","Kendini tanıttın. Peki karşındaki kişinin adını nasıl sorarsın?","You’ve introduced yourself. How do you ask the other person’s name?"],
+          ["en","Adın ne?","What’s your name?"],
+          ["tr","Son kelime, ad demek. Bu soruyu duyarsan kendi adınla cevap ver.","The last word means “name”. When you hear this question, answer with your own name."]
+        ]]
+      ]
+    },
+    {
+      "name": "Örnekler",
+      "cards": [
+        ["Ada & Tom", "Peronda ilk karşılaşma", [
+          ["tr","Perondaki yolcu bize el sallıyor. Konuşmanın iki tarafını da dinle.","The traveller on the platform is waving. Listen to both sides of the conversation."],
+          ["en","Merhaba, ben Ada. Adın ne?","Hello, I’m Ada. What’s your name?"],
+          ["en","Selam, ben Tom. Tanıştığıma memnun oldum.","Hi, I’m Tom. Nice to meet you."],
+          ["en","Ben de memnun oldum.","Nice to meet you, too."],
+          ["tr","Sonuna eklediğim küçük kelimeyi duydun mu? Ben de dememi sağladı.","Did you hear the little word I added at the end? It let me say “me too”."]
+        ]],
+        ["a new friend", "yeni bir arkadaş", [
+          ["tr","Tom biletin diğer yarısını gösteriyor. Üzerinde kısa bir mesaj var.","Tom shows us the other half of the ticket. There’s a short message on it."],
+          ["en","Ben senin yeni arkadaşınım.","I am your new friend."],
+          ["tr","Türkçede olduğu gibi, yeni kelimesi arkadaş kelimesinden önce geliyor.","Just like in Turkish, “new” comes before “friend”."],
+          ["en","Yeni bir arkadaş. Senin yeni arkadaşın.","A new friend. Your new friend."],
+          ["tr","İki yarı tam oturdu! Şimdi vagona geçelim.","The halves fit perfectly! Let’s get on the train."]
+        ]]
+      ]
+    },
+    {
+      "name": "Sesli tekrar",
+      "cards": [
+        ["Listen & repeat", "Dinle ve sesli söyle", [
+          ["tr","Şimdi sıra sende. Ben sustuğumda duyduğun cümleyi yüksek sesle tekrarla.","Your turn. When I stop, repeat the sentence out loud."],
+          ["tr","İlk cümlede Ada yerine kendi adını söyle.","Use your own name instead of Ada in the first sentence."]
+        ]],
+        ["Hello, I’m …", "Kendi adını ekle", [["en","Merhaba, ben Ada.","Hello, I’m Ada.",5]]],
+        ["What’s your name?", "Karşındakinin adını sor", [["en","Adın ne?","What’s your name?",5]]],
+        ["Nice to meet you.", "Memnun oldum.", [["en","Tanıştığıma memnun oldum.","Nice to meet you.",5]]],
+        ["I’m your new friend.", "Yeni arkadaşınım.", [["en","Ben senin yeni arkadaşınım.","I’m your new friend.",5]]],
+        ["Your turn!", "Tom’a cevap ver", [
+          ["tr","Bu kez tekrar etme. Tom sana bir soru soracak. Onu kendi adınla yanıtla.","This time, don’t repeat. Tom will ask you a question. Answer with your name."],
+          ["en","Selam, ben Tom. Adın ne?","Hi, I’m Tom. What’s your name?",6],
+          ["tr","Harika! Yolculuğun başında tek bir selamla başladın. Şimdi bir sohbet kurabiliyorsun.","Great! You started with a greeting. Now you can have a conversation."]
+        ]]
+      ]
+    },
+    {
+      "name": "Mini test",
+      "cards": [
+        ["3 questions", "Dönüş bileti", [
+          ["tr","Tren eve dönüyor. Saatin kapağında üç küçük soru belirdi.","The train is heading home. Three little questions have appeared on the watch."],
+          ["tr","Selamlaşmayı, isim sormayı ve yeni arkadaşını hatırla. Hazırsan başlayalım.","Remember the greeting, how to ask a name and your new friend. Let’s begin."]
+        ]]
+      ]
+    }
+  ],
+  "questions": [
+    {"prompt":"Tom’a adını söylüyorsun. Hangi kelime eksik?","line":"Hello, I ___ Ada.","choices":["is","am","are"],"answer":1,"why":"Kendinden söz ederken “I am” ya da kısaca “I’m” dersin."},
+    {"prompt":"Tom’un adını öğrenmek için ne sorarsın?","line":"Hello, I’m Ada. …","choices":["How are you?","Where are you?","What’s your name?"],"answer":2,"why":"“What’s your name?” adını sorar. “How are you?” ise nasıl olduğunu sorar."},
+    {"prompt":"Biletin üzerindeki mesajı tamamla.","line":"I’m your ___.","choices":["new friend","friend new","name new"],"answer":0,"why":"“New” sıfattır. Nitelediği “friend” isminden önce gelir."}
+  ]
+}
