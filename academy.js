@@ -15,9 +15,9 @@ const Academy=(()=>{
  };
  let links=[],bookPromise;
  const btn=(text,fn,cls='outline',attrs='')=>`<button class="${cls}" data-act="${links.push(fn)-1}" ${attrs}>${text}</button>`;
- function screen(title,back,make,kicker='İngilizce Kitaplığı',top=true,source=null){
+ function screen(title,back,make,kicker='İngilizce Kitaplığı',top=true){
    stop();page=medContext=0;header();links=[];
-   app.innerHTML=`<section id="academy"><div class="studyHead">${btn('‹ Geri',back)}<span>${source?btn(englishMode?'Resources':'Kaynaklar',()=>openOER(...source),'outline oerEntry'):esc(kicker)}</span>${btn('Ana sayfa',launchHome)}</div><h1>${esc(title)}</h1>${make()}</section>`;
+   app.innerHTML=`<section id="academy"><div class="studyHead">${btn('‹ Geri',back)}<span>${esc(kicker)}</span>${btn('Ana sayfa',launchHome)}</div><h1>${esc(title)}</h1>${make()}</section>`;
    ea('academy').onclick=e=>{
     const b=e.target.closest('button[data-act]');
     if(b&&!b.disabled)links[b.dataset.act]?.(b);
@@ -51,19 +51,19 @@ function hear(text,lesson){
    return `<details class="box"><summary>Önce öğren · ${esc(t.title)}</summary><p>${t.words.map(w=>esc(w.join(' — '))).join(' · ')}</p><p>${esc(t.rule)}</p><strong lang="en">${esc(sentence(t))}</strong><p>${esc(t.tr)}</p></details>`;
  }
  function tools(group){
-   return `<div class="studyBar oerTools"><button onclick="openOER('${group}')">${englishMode?'Resources':'Kaynaklar'}</button><button onclick="Academy.pick('${group}')">Çalışma türü</button>${group==='core'?`<button onclick="Academy.plan()">30 gün</button><button onclick="Academy.shelf()">Kitaplarım</button>`:`<button onclick="Academy.list('${group}')">Konu anlatımı</button>`}${group==='school'?'<button onclick="Academy.list(\'exam\')">12 · Sınav tekrarı</button>':''}</div>`;
+   return `<div class="studyBar"><button onclick="Academy.pick('${group}')">Çalışma türü</button>${group==='core'?`<button onclick="Academy.plan()">30 gün</button><button onclick="Academy.shelf()">Kitaplarım</button>`:`<button onclick="Academy.list('${group}')">Konu anlatımı</button>`}${group==='school'?'<button onclick="Academy.list(\'exam\')">12 · Sınav tekrarı</button>':''}</div>`;
  }
  function pick(group){
    screen(labels[group],launchHome,()=>`${group==='core'?shortcuts():''}<div class="box"><h2>Ne çalışmak istersin?</h2><p>Rehberli derste önce kelimeleri öğren, ardından kuralı incele ve cümle kur. Tek beceri seçersen yalnız o çalışmayı görürsün.</p>
-   ${cards([['Adım adım','Rehberli ders'],['Anlam ve tekrar','Sadece kelime'],['Kural ve örnek','Sadece gramer'],['Parçaları sırala','Cümle kur'],['Sesli tekrar','Telaffuz'],['Mevcut etkinlikler',group==='school'?'Sınıf seç':group==='ear'?'Dinleme dersleri':group==='core'?'Okuma atölyesi · 102 ders':'Karma çalışma']],i=>i===5?go(areas[group]):list(group,i))}</div>`,labels[group],true,[group]);
+   ${cards([['Adım adım','Rehberli ders'],['Anlam ve tekrar','Sadece kelime'],['Kural ve örnek','Sadece gramer'],['Parçaları sırala','Cümle kur'],['Sesli tekrar','Telaffuz'],['Mevcut etkinlikler',group==='school'?'Sınıf seç':group==='ear'?'Dinleme dersleri':group==='core'?'Okuma atölyesi · 120 metin':'Karma çalışma']],i=>i===5?go(areas[group]):list(group,i))}</div>`,labels[group]);
  }
  function shortcuts(){
    return `<div class="studyBar"><button class="primary" onclick="Academy.plan()">30 günlük plan</button><button onclick="Academy.shelf()">Kitaplarım</button><button onclick="Academy.list('social')">Günlük ve sosyal</button></div>`;
  }
  function shelf(){
-   const books=[['Temel gramer','A1–A2'],['Orta düzey gramer','B1–B2'],['Karma gramer','A1–C2'],['Kelime çalışması','A1–C2'],['İş İngilizcesi','Ofis ve e-posta'],['Okuma atölyesi',Object.keys(mark().readScores||{}).length+' / 102 ders'],['Açık kaynaklı okumalar','Seviyeye göre'],['Günlük ve sosyal','30 ders']];
+   const books=[['Temel gramer','A1–A2'],['Orta düzey gramer','B1–B2'],['Karma gramer','A1–C2'],['Kelime çalışması','A1–C2'],['İş İngilizcesi','Ofis ve e-posta'],['Okuma atölyesi','102 + 18 metin'],['Günlük ve sosyal','30 ders']];
    screen('Kitaplarım',()=>pick('core'),()=>`<p>Bir konu seçerek derse başla veya bir metin açıp kaldığın yerden oku.</p>`+cards(books.map(([a,b])=>[b,a]),i=>[
-    ()=>list('core',0,0,[0,1]),()=>list('core',0,2,[2,3]),()=>list('core',2),()=>list('words',1),()=>list('business'),()=>fables(),()=>openOER('core',levelIndex()),()=>list('social')
+    ()=>list('core',2,0,[0,1]),()=>list('core',2,2,[2,3]),()=>list('core',2),()=>list('words',1),()=>list('business'),()=>fables(),()=>list('social')
    ][i]()));
  }
  function story(i){
@@ -74,29 +74,74 @@ function hear(text,lesson){
    for(let n=0;n<words.length;n+=size)chunks.push(words.slice(n,n+size).join(' '));
    return {level:levels[Math.floor(i/10)],group:'story',i,id:'story'+i,title:r[0],rule:why[i*2],words:storyPairs[i],chunks,tr:'Metindeki ifadeyi aynı sırayla kur. Anahtar sözcük — '+word,passage:r[2],translation:r[3]};
  }
- function list(group,mode=0,l=levelIndex(),range=null,filter=0){
-   const basic=group==='words',school=group==='school',social=group==='social';
-   const levelled=!school&&!['exam','kids'].includes(group);
+ const kidSteps=()=>englishMode?['First steps','Colours','Stars']:['İlk Keşif','Renkli Yol','Yıldız Avı'];
+ const tag=(g,l)=>g==='kids'?kidSteps()[l]:levels[l];
+ function texts(g,l){
+  const entries=sourceShelf[g]?.[l]||[];
+  return entries.filter(x=>x[2]).map(([title,url,text,owner,license],i)=>({g,l,i,title,url,text,owner,license,id:'reading-'+g+'-'+l+'-'+i,extra:entries.filter(x=>!x[2])[i]}))
+ }
+ const finished=r=>!!mark().completed[r.id];
+ function reading(group,l,i=0,back=launchHome){
+  const readings=texts(group,l),r=readings[i];if(!r)return back();
+  const en=englishMode,tr=(a,b)=>en?b:a;
+  const attr=()=>'<details><summary>'+tr('Metin bilgisi','Text credits')+'</summary><small>'+esc(r.owner)+(r.owner.includes('Wikipedia')?tr(' katkıda bulunanları',' contributors'):'')+' · '+tr('Alıntı, dipnotlar çıkarıldı','Excerpt, references omitted')+' · <a target="_blank" rel="noopener noreferrer" href="'+r.url+'">'+tr('Orijinal','Original')+' ↗</a> · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/'+r.license+'/">CC '+r.license.replace('/',' ').toUpperCase()+'</a></small></details>';
+  const line=r.text,parts=line.split(/\s+/),indices=parts.map((_,j)=>j).filter(j=>/^[A-Za-z]{3,}[.,!?]?$/.test(parts[j])&&!/^(the|and|are|that|this|with|from|for|have|has)$/i.test(parts[j]));
+  const at=indices[Math.floor(indices.length/2)]??parts.length-1;
+  const key=parts[at].replace(/[^a-zA-Z'-]/g,'');
+  const listen=()=>hear(line);
+  const child=group==='kids',area=child?'kid':group==='medical'?'med':group==='software'?'dev':'book';
+  const title=tag(group,l)+' · '+(labels[group]||({words:tr('Kelime ve gramer','Words and grammar'),trip:tr('Zaman yolculuğu','Time travel')})[group]);
+  function done(){
+    mark().completed[r.id]=true;save();
+    screen(r.title,back,()=>'<div class="box embeddedText"><strong>✓ '+tr('Okuma tamamlandı','Reading complete')+'</strong><p lang="en">'+esc(line)+'</p>'+btn(tr('Derslere dön','Back to lessons'),back,'primary')+(i+1<readings.length?btn(esc(readings[i+1].title)+' →',()=>reading(group,l,i+1,back)):'')+'</div>',title)
+  }
+  function quiz(){
+    const hidden=parts.map((part,j)=>j===at?part.replace(key,'_____'):part).join(' ');
+    const options=[...new Set([key,...readings.filter(x=>x!==r).map(x=>x.text.match(/[A-Za-z]{3,}/g)?.at(-1)),...parts.map(s=>s.replace(/[^a-zA-Z'-]/g,''))].filter(x=>x&&x.length>1))].filter((x,j,a)=>a.findIndex(y=>x.toLowerCase()===y.toLowerCase())===j).slice(0,3);
+    let locked=false;
+    function check(b,x){
+      if(locked)return;locked=true;const ok=x===key;
+      ea('readChoices').querySelectorAll('button').forEach(n=>{n.disabled=true;if(n.textContent===key)n.classList.add('good')});
+      if(!ok)b.classList.add('bad');
+      ea('readResult').textContent=(ok?'✓ ':tr('Doğru kelime','Correct word')+' · '+key+' — ')+line;
+      ea('readDone').hidden=false;
+      voyageLog('Reading',tag(group,l)+' · '+r.title,ok,['excerpt',group,l,i]);travelCheer(ok)
+    }
+    screen(r.title,back,()=>'<div class="box embeddedText"><p lang="en">'+esc(hidden)+'</p>'+listen()+'<div id="readChoices" class="studyActions">'+mix(options).map(x=>btn(esc(x),b=>check(b,x))).join('')+'</div><p id="readResult" role="status" lang="en"></p><div id="readDone" hidden>'+btn(tr('Bitir','Finish'),done,'primary')+btn(tr('Sesli tekrar','Say it aloud'),()=>oralFinal([line],done,area))+'</div></div>',title)
+  }
+  screen(r.title,back,()=>'<article class="box embeddedText'+(child?' childReading':'')+'" data-language="excerpt"><p lang="en">'+esc(line)+'</p><div class="studyActions">'+listen()+btn(tr('Kendini dene →','Practise →'),quiz,'primary')+'</div>'+attr()+(r.extra?'<a target="_blank" rel="noopener noreferrer" href="'+r.extra[1]+'">'+esc(r.extra[0])+' ↗</a>':'')+'</article>',title)
+ }
+ function list(group,mode=0,l=group==='school'||group==='exam'?2:group==='kids'?0:levelIndex(),range=null,filter=0,p=0){
+   const basic=group==='words',school=group==='school',social=group==='social',kids=group==='kids',exam=group==='exam';
    const topics=school?['9. sınıf','10. sınıf','11. sınıf','12. sınıf']:social?['Tümü','Günlük','WhatsApp','Gmail','Instagram','X','Facebook']:null;
+   const indices=kids?[0,1,2]:range||[0,1,2,3,4,5];
+   if(!indices.includes(l))l=indices[0];
    let lessons=basic?[...syllabus.core,...Array.from({length:60},(_,i)=>story(i))]:syllabus[group].slice();
    if(group==='business')lessons.push(...syllabus.social.filter(t=>t.title.startsWith('Gmail')));
-   if(levelled)lessons=lessons.filter(t=>t.level===levels[l]);
-   if(school)lessons=lessons.filter(t=>Math.floor(t.i/8)===filter);
-   if(social&&filter)lessons=syllabus.social.filter(t=>t.title.startsWith(topics[filter]));
-   const reload=()=>list(group,mode,l,range,filter);
-   const indices=range||[0,1,2,3,4,5];
-   const back=()=>range||basic||['social','business'].includes(group)?shelf():group==='exam'?liseHome():pick(group);
+   if(school)lessons=lessons.filter(t=>Math.floor(t.i/8)===filter&&t.level===levels[l]);
+   else if(kids)lessons=lessons.filter(t=>Math.floor(t.i/2)===l);
+   else lessons=lessons.filter(t=>t.level===levels[l]);
+   if(social&&filter)lessons=lessons.filter(t=>t.title.startsWith(topics[filter]));
+   const levelsHere=[l];
+   const readings=levelsHere.flatMap(j=>texts(group,j));
+   if(mode===2&&group==='core')readings.push(...texts('words',l));
+   const items=[...lessons];
+   readings.forEach((r,j)=>items.splice(Math.min(j*2+1,items.length),0,r));
+   const size=innerWidth<700||innerHeight<720?3:6,pages=Math.max(1,Math.ceil(items.length/size));
+   p=Math.min(p,pages-1);
+   const reload=()=>list(group,mode,l,range,filter,p);
+   const back=()=>range||basic||['social','business'].includes(group)?shelf():exam?liseHome():pick(group);
+   function open(i){const item=items[i];if(item.url)return reading(item.g,item.l,item.i,reload);study(item,mode,reload,i+1<items.length?()=>open(i+1):null)}
    screen(labels[group]||'Kelime çalışması',back,()=>`
-    ${basic?'<p>Kelime kartları ve anlam soruları</p>':choices(modes,mode,i=>list(group,i,l,range,filter))}
-    ${topics?choices(topics,filter,i=>list(group,mode,l,range,i)):''}
-    ${levelled&&!(social&&filter)?choices(indices.map(i=>levels[i]),indices.indexOf(l),i=>list(group,mode,indices[i],range,filter)):''}
-    ${school?btn('12. sınıf · 10 temada sınav tekrarı',()=>list('exam',mode)):''}
-    ${group==='exam'?'<p>OGM temalarına göre ek tekrar. Düzenli lise programındaki altı temadan ayrı çalışılır.</p>':''}
-    ${cards(lessons.map(t=>[t.level+' · '+(mark().completed[t.id+'-'+mode]?'✓ Tamamlandı':modes[mode]),t.title]),i=>study(lessons[i],mode,reload,lessons[i+1]?()=>studyNext(i+1):null))}
-    ${group==='core'?shortcuts():''}`,modes[mode],true,[group,school?[1,2,3,4][filter]:group==='kids'?0:group==='exam'?3:l]);
-   function studyNext(i){study(lessons[i],mode,reload,i+1<lessons.length?()=>studyNext(i+1):null)}
+    ${basic?'':choices(modes,mode,i=>list(group,i,l,range,filter))}
+    ${topics?choices(topics,filter,i=>list(group,mode,school?2:l,range,i)):''}
+    ${choices(indices.map(i=>tag(group,i)),indices.indexOf(l),i=>list(group,mode,indices[i],range,filter))}
+    ${school?btn('12. sınıf · Sınav tekrarı',()=>list('exam',mode,2)):''}
+    ${cards(items.slice(p*size,p*size+size).map(t=>t.url?[tag(t.g,t.l)+' · '+(finished(t)?'✓ ':'')+(englishMode?'Reading':'Okuma'),t.title]:[ (kids?tag(group,l):t.level)+' · '+(mark().completed[t.id+'-'+mode]?'✓ Tamamlandı':modes[mode]),t.title]),i=>open(p*size+i))}
+    ${pages>1?'<div class="studyActions">'+btn('‹',()=>{p--;reload()},'outline',p?'aria-label="Previous"':'disabled')+'<b>'+(p+1)+' / '+pages+'</b>'+btn('›',()=>{p++;reload()},'outline',p+1<pages?'aria-label="Next"':'disabled')+'</div>':''}
+    ${group==='core'?shortcuts():''}`,modes[mode]);
  }
- function study(t,mode,back,next=null,day=null){
+function study(t,mode,back,next=null,day=null){
    let selected=[],step=0;
    const seq=mode===0?['terms',...t.words.map((_,i)=>i),'rule','grammar','build']:mode===1?['terms',...t.words.map((_,i)=>i)]:mode===2?['rule','grammar']:mode===3?['build']:['speak'];
    const order=mix(seq.filter(Number.isInteger));
@@ -147,7 +192,7 @@ function hear(text,lesson){
    }
    function draw(top=true){
      if(step===seq.length)return done();
-     screen(t.title,back,()=>`<div class="box"><progress max="${seq.length}" value="${step+1}"></progress>${task()}</div>`,t.level+' · '+modes[mode]+' · '+(step+1)+' / '+seq.length,top,[t.group==='story'?'core':t.group,t.group==='kids'?Math.floor(t.i/2):Math.max(0,levels.indexOf(t.level))]);
+     screen(t.title,back,()=>`<div class="box"><progress max="${seq.length}" value="${step+1}"></progress>${task()}</div>`,t.level+' · '+modes[mode]+' · '+(step+1)+' / '+seq.length,top);
    }
    draw();
  }
@@ -179,21 +224,7 @@ function hear(text,lesson){
      <div class="studyActions">${next<0?'<strong>Tüm günleri tamamladın!</strong>':btn(`Devam et · ${next+1}. gün`,()=>open(next),'primary')}${btn('Seviyeme göre oku',()=>sources(l))}${btn('102 metinden seç',()=>fables())}</div></div>
     ${cards(days.map((t,i)=>[`${history[id(i)]?'✓ ':''}${i+1}. gün · ${tags[t.group]}`,t.title]),open)}`,levels[l]+' · Öğrenme planı');
  }
- const library=[
- [['I like to read!','0087'],['Feelings','0030']],
- [['Children of wax','0337'],['Donkey Child','0201']],
- [['Anansi and Wisdom','0006'],['The Honeyguide’s revenge','0072']],
- [['Simbegwire','0052'],['Magozwe','0262'],['Aesop’s Fables',21]],
- [['Alice’s Adventures in Wonderland',11],['The Adventures of Sherlock Holmes',1661]],
- [['Pride and Prejudice',1342],['Glance at Genre · Rhetorical Strategies',0]]];
- function sources(l=levelIndex()){
-   screen('Açık kaynaklı okumalar',shelf,()=>choices(levels,l,sources)+`<p>Seviye eşleştirmeleri TikLiona önerisidir. Metin kendi kaynağında açılır.</p>`+
-    library[l].map(([title,n])=>{
-      const [name,url]=typeof n==='string'?['Storybooks Canada','https://www.storybookscanada.ca/stories/en/'+n+'/']:n?['Project Gutenberg','https://www.gutenberg.org/ebooks/'+n]:['OpenStax','https://openstax.org/books/writing-guide/pages/9-3-glance-at-genre-rhetorical-strategies'];
-      return `<a class="box studyCard" href="${url}" target="_blank" rel="noopener noreferrer"><small>${name}</small><strong>${title} ↗</strong></a>`;
-    }).join('')+`<div class="box">${['Bildiğin nesneleri bul ve adlarını söyle.','Karakterleri ve eylemlerini listele.','İki olayı because ile bağla.','Bir karakterin kararını gerekçelendir.','Anlatıcının tutumunu gösteren üç sözcük seç.','İroni veya ikna araçlarını iki örnekle değerlendir.'][l]}</div>`);
- }
-function termsFor(text){
+ function termsFor(text){
    const words=[...new Set(text.toLowerCase().match(/[a-z]+/g))];
    return words.filter(w=>w.length>=4&&Object.hasOwn(dict,w)&&dict[w]&&!['that','then','there','this','with','they','their','from','were','them','said','would','when','what','which','have','been','will','some'].includes(w))
      .sort((a,b)=>b.length-a.length).slice(0,5).map(w=>[w,dict[w]]);
@@ -221,22 +252,26 @@ function termsFor(text){
  async function fables(query='',unread=false,direct=null){
   const en=englishMode,tr=(a,b)=>en?b:a,m=mark(),scores=m.readScores??={},resume=m.readProgress??={};
   m.notes??={};
-  const label=tr('100 metin + 2 masal','100 readings + 2 tales');
+  const label=tr('Okuma çalışmaları','Reading practice');
   screen(label,shelf,()=>'<p id="fetchBooks">…</p>');
   const pending=ea('fetchBooks');
   try{await books()}catch{if(pending.isConnected)pending.textContent=tr('Metinler yüklenemedi. Tekrar dene.','Could not load readings. Try again.');return}
   if(!pending.isConnected)return;
   const all=anthology.concat(extraReadings),day=i=>Math.floor(i/3)+1;
   let p=Math.floor((direct??readingNext())/3);
+  let levelFilter=-1;
   function catalog(){
-   const subset=all.map((_,i)=>i).filter(i=>(!unread||!scores[i])&&(!query||String(i+1)===query||all[i].join(' ').toLowerCase().includes(query.toLowerCase())));
+   const subset=levelFilter<0?all.map((_,i)=>i).filter(i=>(!unread||!scores[i])&&(!query||String(i+1)===query||all[i].join(' ').toLowerCase().includes(query.toLowerCase()))):[];
+   const add=levels.flatMap((_,k)=>levelFilter<0||levelFilter===k?texts('core',k):[]).filter(r=>(!unread||!finished(r))&&(!query||(r.title+' '+r.text).toLowerCase().includes(query.toLowerCase())));
+   subset.push(...add);
    const pages=Math.max(1,Math.ceil(subset.length/3));p=Math.max(0,Math.min(p,pages-1));
    screen(tr('Okuma atölyesi','Reading workshop'),launchHome,()=>`
    <div class="rc"><div class="rcTop"><b>${Object.keys(scores).length} / 102 · ${tr('34 gün','34 days')}</b>${btn(tr('Devam et','Continue')+' →',()=>read(readingNext()),'primary')}${btn(tr('Çalışmalar','Activities'),()=>pick('core'))}</div>
-   <div class="rcTop"><input id="rcSearch" type="search" placeholder="${tr('Başlık, numara veya kelime','Title, number or word')}" aria-label="${tr('Metin ara','Search readings')}">${btn(unread?tr('Tümü','All'):tr('Kalanlar','Remaining'),()=>{unread=!unread;p=0;catalog()})}</div>
-   ${subset.slice(p*3,p*3+3).map(i=>btn('<small>'+ (scores[i]?'✓ '+scores[i].best+'/6':resume[i]?'◷ ':m.read.includes(i)?tr('Okundu','Read'):'')+' · '+(i+1)+'</small><strong>'+esc(all[i][0])+'</strong><span>→</span>',()=>read(i),'outline rcTile')).join('')||tr('Sonuç yok','No results')}
-   <div class="rcTop">${btn('‹',()=>{p--;catalog()},'outline',p?'aria-label="Previous"':'disabled')}<b>${!query&&!unread?tr('Gün ','Day '):''}${p+1} / ${pages}</b>${btn('›',()=>{p++;catalog()},'outline',p+1<pages?'aria-label="Next"':'disabled')}${btn(tr('Gramer','Grammar'),grammarHome)}${btn(tr('Kaynaklar','Resources'),()=>openOER('core',levelIndex()))}</div>
-   <small>${tr('Günde 3 metin · Her metinde 6 soru ve 3 sesli tekrar','3 readings daily · 6 questions and 3 spoken repeats each')}</small></div>`,label);
+   <div class="rcTop"><select id="rcLevel" aria-label="${tr('Seviye','Level')}">${[tr('Tümü','All'),...levels].map((s,i)=>'<option value="'+(i-1)+'" '+(i-1===levelFilter?'selected':'')+'>'+s+'</option>').join('')}</select><input id="rcSearch" type="search" placeholder="${tr('Metin ara','Search readings')}" aria-label="${tr('Metin ara','Search readings')}">${btn(unread?tr('Tümü','All'):tr('Kalanlar','Remaining'),()=>{unread=!unread;p=0;catalog()})}</div>
+   ${subset.slice(p*3,p*3+3).map(i=>typeof i==='object'?btn('<small>'+levels[i.l]+' '+(finished(i)?'✓':'')+'</small><strong>'+esc(i.title)+'</strong><span>→</span>',()=>reading('core',i.l,i.i,catalog),'outline rcTile'):btn('<small>'+ (scores[i]?'✓ '+scores[i].best+'/6':resume[i]?'◷ ':m.read.includes(i)?tr('Okundu','Read'):'')+' · '+(i+1)+'</small><strong>'+esc(all[i][0])+'</strong><span>→</span>',()=>read(i),'outline rcTile')).join('')||tr('Sonuç yok','No results')}
+   <div class="rcTop">${btn('‹',()=>{p--;catalog()},'outline',p?'aria-label="Previous"':'disabled')}<b>${p+1} / ${pages}</b>${btn('›',()=>{p++;catalog()},'outline',p+1<pages?'aria-label="Next"':'disabled')}${btn(tr('Gramer','Grammar'),grammarHome)}</div>
+   <small>${tr('102 uzun metin ve 18 kısa okuma · Seviyeni seçerek kısa okumaları bul.','102 long texts and 18 short readings · Select your level for short readings.')}</small></div>`,label);
+   ea('rcLevel').onchange=e=>{levelFilter=+e.target.value;p=0;catalog()};
    const search=ea('rcSearch');search.value=query;search.oninput=()=>{query=search.value;p=0;catalog();ea('rcSearch').focus()};
   }
   function read(i){
@@ -317,5 +352,5 @@ function termsFor(text){
    const t=group==='story'?story(i):syllabus[group]?.[i];
    if(t)study(t,mode,launchHome);else launchHome()
  }
- return {revisit,fables,readingNext,pick,tools,intro,shortcuts,shelf,list,plan,defer,reminder,schedule};
+ return {reading,texts,revisit,fables,readingNext,pick,tools,intro,shortcuts,shelf,list,plan,defer,reminder,schedule};
 })();
