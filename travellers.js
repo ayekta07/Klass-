@@ -119,8 +119,24 @@ function seatCrown(ctx,icons,id,frame,age,side){
  ctx.restore()
 }
 // Render each angle directly from native pixels for both studio and zoom.
+function detailPortrait(src){
+ const w=src.width,h=src.height,canvas=canvasOf(w,h),ctx=canvas.getContext('2d');
+ ctx.drawImage(src,0,0);
+ const frame=ctx.getImageData(0,0,w,h),p=frame.data;
+ const y=new Float32Array(w*h);
+ for(let i=0;i<y.length;i++)y[i]=.2126*p[4*i]+.7152*p[4*i+1]+.0722*p[4*i+2];
+ for(let row=1;row<h-1;row++)for(let col=1;col<w-1;col++){
+  const i=row*w+col,k=i*4;
+  if(p[k+3]<250||p[k-1]<250||p[k+7]<250||p[k-4*w+3]<250||p[k+4*w+3]<250)continue;
+  const mean=(2*(y[i-1]+y[i+1]+y[i-w]+y[i+w])+y[i-w-1]+y[i-w+1]+y[i+w-1]+y[i+w+1])/12;
+  const d=y[i]-mean;if(Math.abs(d)<2)continue;
+  const gain=Math.max(-19,Math.min(19,d*.86));
+  for(let c=0;c<3;c++)p[k+c]+=gain
+ }
+ ctx.putImageData(frame,0,0);return canvas
+}
 function travellerPainter(age,look,icons,front,turns){
- const cache=[];
+ const cache=[];let crisp;
  const height=620,bottom=696;
  function make(side){
   let src=figureSource(side?turns:front,age,side);
@@ -132,7 +148,7 @@ function travellerPainter(age,look,icons,front,turns){
   }
   return look.crown==null?src:bareFigure(src,age,side)
  }
- function paint(ctx,step){
+ function paint(ctx,step,portrait=false){
   const side=Math.min(step,8-step),f=travellerFrames[age][side];
   const [x,y,w,h,,,,px,py]=f;
   const src=cache[side]??=make(side);
@@ -143,7 +159,7 @@ function travellerPainter(age,look,icons,front,turns){
   const scale=height/h;
   ctx.scale(step>4?-scale:scale,scale);
   ctx.translate(-w/2,0);
-  ctx.drawImage(src,0,0);
+  ctx.drawImage(portrait?(crisp??=detailPortrait(src)):src,0,0);
   if(look.crown!=null)seatCrown(ctx,icons,look.crown,f,age,side);
   const owner=travelGoods[look.outfit]?.owner;
   if(px!=null){
@@ -154,15 +170,17 @@ function travellerPainter(age,look,icons,front,turns){
  }
  paint.portrait=(banner=false)=>{
   const [x,y,w,h]=travellerFrames[age][0],[cx,cy,size]=travellerFaces[age];
-  const out=canvasOf(400,400),ctx=out.getContext('2d');
+  const pixels=banner?400:Math.min(1200,Math.max(800,Math.ceil(365*devicePixelRatio)));
+  const out=canvasOf(pixels,pixels),ctx=out.getContext('2d');
+  ctx.scale(pixels/400,pixels/400);
   const crop=(size*(banner?1.44:1)+(look.crown==null?0:60))*height/h;
   const gradient=ctx.createRadialGradient(220,150,20,190,200,275);
   gradient.addColorStop(0,'#8675bb');gradient.addColorStop(1,'#282045');
   if(!banner){ctx.fillStyle=gradient;ctx.fillRect(0,0,400,400)}
   ctx.translate(200,banner?152:200);ctx.scale(400/crop,400/crop);
   ctx.translate(-240-(cx-x-w/2)*height/h,-bottom+height-(cy-y-(look.crown==null?0:16))*height/h);
-  paint(ctx,0);
-  return out.toDataURL('image/webp',.96)
+  paint(ctx,0,true);
+  return out.toDataURL('image/png')
  };
  return paint
 }

@@ -15,9 +15,9 @@ const Academy=(()=>{
  };
  let links=[],bookPromise;
  const btn=(text,fn,cls='outline',attrs='')=>`<button class="${cls}" data-act="${links.push(fn)-1}" ${attrs}>${text}</button>`;
- function screen(title,back,make,kicker='İngilizce Kitaplığı',top=true){
+ function screen(title,back,make,kicker='İngilizce Kitaplığı',top=true,source=null){
    stop();page=medContext=0;header();links=[];
-   app.innerHTML=`<section id="academy"><div class="studyHead">${btn('‹ Geri',back)}<span>${esc(kicker)}</span>${btn('Ana sayfa',launchHome)}</div><h1>${esc(title)}</h1>${make()}</section>`;
+   app.innerHTML=`<section id="academy"><div class="studyHead">${btn('‹ Geri',back)}<span>${source?btn(englishMode?'Resources':'Kaynaklar',()=>openOER(...source),'outline oerEntry'):esc(kicker)}</span>${btn('Ana sayfa',launchHome)}</div><h1>${esc(title)}</h1>${make()}</section>`;
    ea('academy').onclick=e=>{
     const b=e.target.closest('button[data-act]');
     if(b&&!b.disabled)links[b.dataset.act]?.(b);
@@ -51,11 +51,11 @@ function hear(text,lesson){
    return `<details class="box"><summary>Önce öğren · ${esc(t.title)}</summary><p>${t.words.map(w=>esc(w.join(' — '))).join(' · ')}</p><p>${esc(t.rule)}</p><strong lang="en">${esc(sentence(t))}</strong><p>${esc(t.tr)}</p></details>`;
  }
  function tools(group){
-   return `<div class="studyBar"><button onclick="Academy.pick('${group}')">Çalışma türü</button>${group==='core'?`<button onclick="Academy.plan()">30 gün</button><button onclick="Academy.shelf()">Kitaplarım</button>`:`<button onclick="Academy.list('${group}')">Konu anlatımı</button>`}${group==='school'?'<button onclick="Academy.list(\'exam\')">12 · Sınav tekrarı</button>':''}</div>`;
+   return `<div class="studyBar oerTools"><button onclick="openOER('${group}')">${englishMode?'Resources':'Kaynaklar'}</button><button onclick="Academy.pick('${group}')">Çalışma türü</button>${group==='core'?`<button onclick="Academy.plan()">30 gün</button><button onclick="Academy.shelf()">Kitaplarım</button>`:`<button onclick="Academy.list('${group}')">Konu anlatımı</button>`}${group==='school'?'<button onclick="Academy.list(\'exam\')">12 · Sınav tekrarı</button>':''}</div>`;
  }
  function pick(group){
    screen(labels[group],launchHome,()=>`${group==='core'?shortcuts():''}<div class="box"><h2>Ne çalışmak istersin?</h2><p>Rehberli derste önce kelimeleri öğren, ardından kuralı incele ve cümle kur. Tek beceri seçersen yalnız o çalışmayı görürsün.</p>
-   ${cards([['Adım adım','Rehberli ders'],['Anlam ve tekrar','Sadece kelime'],['Kural ve örnek','Sadece gramer'],['Parçaları sırala','Cümle kur'],['Sesli tekrar','Telaffuz'],['Mevcut etkinlikler',group==='school'?'Sınıf seç':group==='ear'?'Dinleme dersleri':group==='core'?'Okuma atölyesi · 102 ders':'Karma çalışma']],i=>i===5?go(areas[group]):list(group,i))}</div>`,labels[group]);
+   ${cards([['Adım adım','Rehberli ders'],['Anlam ve tekrar','Sadece kelime'],['Kural ve örnek','Sadece gramer'],['Parçaları sırala','Cümle kur'],['Sesli tekrar','Telaffuz'],['Mevcut etkinlikler',group==='school'?'Sınıf seç':group==='ear'?'Dinleme dersleri':group==='core'?'Okuma atölyesi · 102 ders':'Karma çalışma']],i=>i===5?go(areas[group]):list(group,i))}</div>`,labels[group],true,[group]);
  }
  function shortcuts(){
    return `<div class="studyBar"><button class="primary" onclick="Academy.plan()">30 günlük plan</button><button onclick="Academy.shelf()">Kitaplarım</button><button onclick="Academy.list('social')">Günlük ve sosyal</button></div>`;
@@ -63,7 +63,7 @@ function hear(text,lesson){
  function shelf(){
    const books=[['Temel gramer','A1–A2'],['Orta düzey gramer','B1–B2'],['Karma gramer','A1–C2'],['Kelime çalışması','A1–C2'],['İş İngilizcesi','Ofis ve e-posta'],['Okuma atölyesi',Object.keys(mark().readScores||{}).length+' / 102 ders'],['Açık kaynaklı okumalar','Seviyeye göre'],['Günlük ve sosyal','30 ders']];
    screen('Kitaplarım',()=>pick('core'),()=>`<p>Bir konu seçerek derse başla veya bir metin açıp kaldığın yerden oku.</p>`+cards(books.map(([a,b])=>[b,a]),i=>[
-    ()=>list('core',0,0,[0,1]),()=>list('core',0,2,[2,3]),()=>list('core',2),()=>list('words',1),()=>list('business'),()=>fables(),()=>sources(),()=>list('social')
+    ()=>list('core',0,0,[0,1]),()=>list('core',0,2,[2,3]),()=>list('core',2),()=>list('words',1),()=>list('business'),()=>fables(),()=>openOER('core',levelIndex()),()=>list('social')
    ][i]()));
  }
  function story(i){
@@ -93,7 +93,7 @@ function hear(text,lesson){
     ${school?btn('12. sınıf · 10 temada sınav tekrarı',()=>list('exam',mode)):''}
     ${group==='exam'?'<p>OGM temalarına göre ek tekrar. Düzenli lise programındaki altı temadan ayrı çalışılır.</p>':''}
     ${cards(lessons.map(t=>[t.level+' · '+(mark().completed[t.id+'-'+mode]?'✓ Tamamlandı':modes[mode]),t.title]),i=>study(lessons[i],mode,reload,lessons[i+1]?()=>studyNext(i+1):null))}
-    ${group==='core'?shortcuts():''}`,modes[mode]);
+    ${group==='core'?shortcuts():''}`,modes[mode],true,[group,school?[1,2,3,4][filter]:group==='kids'?0:group==='exam'?3:l]);
    function studyNext(i){study(lessons[i],mode,reload,i+1<lessons.length?()=>studyNext(i+1):null)}
  }
  function study(t,mode,back,next=null,day=null){
@@ -147,7 +147,7 @@ function hear(text,lesson){
    }
    function draw(top=true){
      if(step===seq.length)return done();
-     screen(t.title,back,()=>`<div class="box"><progress max="${seq.length}" value="${step+1}"></progress>${task()}</div>`,t.level+' · '+modes[mode]+' · '+(step+1)+' / '+seq.length,top);
+     screen(t.title,back,()=>`<div class="box"><progress max="${seq.length}" value="${step+1}"></progress>${task()}</div>`,t.level+' · '+modes[mode]+' · '+(step+1)+' / '+seq.length,top,[t.group==='story'?'core':t.group,t.group==='kids'?Math.floor(t.i/2):Math.max(0,levels.indexOf(t.level))]);
    }
    draw();
  }
@@ -235,7 +235,7 @@ function termsFor(text){
    <div class="rc"><div class="rcTop"><b>${Object.keys(scores).length} / 102 · ${tr('34 gün','34 days')}</b>${btn(tr('Devam et','Continue')+' →',()=>read(readingNext()),'primary')}${btn(tr('Çalışmalar','Activities'),()=>pick('core'))}</div>
    <div class="rcTop"><input id="rcSearch" type="search" placeholder="${tr('Başlık, numara veya kelime','Title, number or word')}" aria-label="${tr('Metin ara','Search readings')}">${btn(unread?tr('Tümü','All'):tr('Kalanlar','Remaining'),()=>{unread=!unread;p=0;catalog()})}</div>
    ${subset.slice(p*3,p*3+3).map(i=>btn('<small>'+ (scores[i]?'✓ '+scores[i].best+'/6':resume[i]?'◷ ':m.read.includes(i)?tr('Okundu','Read'):'')+' · '+(i+1)+'</small><strong>'+esc(all[i][0])+'</strong><span>→</span>',()=>read(i),'outline rcTile')).join('')||tr('Sonuç yok','No results')}
-   <div class="rcTop">${btn('‹',()=>{p--;catalog()},'outline',p?'aria-label="Previous"':'disabled')}<b>${!query&&!unread?tr('Gün ','Day '):''}${p+1} / ${pages}</b>${btn('›',()=>{p++;catalog()},'outline',p+1<pages?'aria-label="Next"':'disabled')}${btn(tr('Gramer','Grammar'),grammarHome)}</div>
+   <div class="rcTop">${btn('‹',()=>{p--;catalog()},'outline',p?'aria-label="Previous"':'disabled')}<b>${!query&&!unread?tr('Gün ','Day '):''}${p+1} / ${pages}</b>${btn('›',()=>{p++;catalog()},'outline',p+1<pages?'aria-label="Next"':'disabled')}${btn(tr('Gramer','Grammar'),grammarHome)}${btn(tr('Kaynaklar','Resources'),()=>openOER('core',levelIndex()))}</div>
    <small>${tr('Günde 3 metin · Her metinde 6 soru ve 3 sesli tekrar','3 readings daily · 6 questions and 3 spoken repeats each')}</small></div>`,label);
    const search=ea('rcSearch');search.value=query;search.oninput=()=>{query=search.value;p=0;catalog();ea('rcSearch').focus()};
   }
