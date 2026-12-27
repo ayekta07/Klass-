@@ -57,6 +57,7 @@ html = html.replace('<script src=', '<script defer src=')
 for path in ['tik-splash.webp','icon.png','icon192.png','tikliona.webmanifest','robots.txt','academy.js','lessons.js','academy.css','classroom.js','classroom.css','anthology.js','travellers.js','listening-data.js','tikliona/index.html']:
     write(path, Path(path).read_bytes())
 shutil.copytree('mascots', out/'mascots', dirs_exist_ok=True)
+shutil.copytree('catalog', out/'catalog', dirs_exist_ok=True)
 write('catalog.css', (here/'catalog.css').read_text())
 write('.nojekyll', '')
 write('favicon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#253958"/><path fill="#af93ff" d="M6 10l17 5v25L6 35z"/><path fill="#deceff" d="M42 10l-17 5v25l17-5z"/></svg>')

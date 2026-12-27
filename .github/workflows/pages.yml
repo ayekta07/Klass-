@@ -78,7 +78,7 @@ jobs:
         id: teacher
         with:
           path: narration/classroom
-          key: classroom-${{ hashFiles('classroom/*.json', '.github/render_classroom.py') }}
+          key: classroom-${{ hashFiles('classroom/*.json', '.github/render_classroom.py', 'catalog/material.js') }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

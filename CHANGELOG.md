@@ -1,5 +1,11 @@
 # TikLiona sürüm geçmişi
 
+## 1.23.0
+
+- Okuma atölyesi altı seviyede 360 derse çıktı. Rehberli dersler, kısa okumalar ve kelime setleri genişledi.
+- Ders kartlarına özgün WebP çizimler, sıra numarası ve soru sayısı eklendi.
+- Küçük ekranlarda ve bilgisayarda listeler sağ ve sol oklarla değişiyor. Önceki derslerin kayıt anahtarları korundu.
+
 ## 1.22.0
 
 - Zaman Profesörü ile A1 Tanışma dersi eklendi. Türkçe ve İngilizce altyazılar, sesli tekrar, bölüm seçimi ve üç soruluk mini test içerir.

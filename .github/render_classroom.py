@@ -72,6 +72,34 @@ def validate(path):
     assert (ROOT / (path.stem + ".mp3")).stat().st_size > 1000000
 
 
+def ear_lines():
+    source = Path("catalog/material.js").read_text()
+    guided, briefs = source.split("const briefsMaterial")
+    for i, row in enumerate(guided.split("\n@ear\n")[1].split("\n@")[0].splitlines(), 12):
+        parts = row.split("|")[1].split("/")
+        yield f"ear{i}", " ".join(parts)
+        for j, part in enumerate(parts):
+            yield f"ear{i}-{j}", part.rstrip(".")
+    for i, row in enumerate(briefs.split("\n@ear\n")[1].split("`")[0].splitlines()):
+        yield f"read{i}", row.split(" ", 1)[1].replace("*", "")
+
+
+def record(text, path, tts, voice):
+    import lameenc
+    import numpy as np
+
+    samples, _ = tts.synthesize(text=text, lang="en", voice_style=voice, speed=.88, total_steps=7)
+    wave = np.asarray(samples, dtype=np.float32).flatten()
+    peak = np.max(np.abs(wave))
+    assert np.isfinite(peak) and peak > .001
+    wave *= min(.92 / peak, .135 / np.sqrt(np.mean(wave**2)))
+    enc = lameenc.Encoder()
+    enc.set_channels(1)
+    enc.set_in_sample_rate(RATE)
+    enc.set_bit_rate(96)
+    path.write_bytes(enc.encode((wave * 32767).astype("<i2").tobytes()) + enc.flush())
+
+
 if __name__ == "__main__":
     render = "--validate" not in sys.argv
     if render:
@@ -82,3 +110,11 @@ if __name__ == "__main__":
         if render:
             compile_lesson(path, tts, voice)
         validate(path)
+
+    lines = dict(ear_lines())
+    assert len(lines) == 132
+    for name, text in lines.items():
+        target = ROOT / f"addon-{name}.mp3"
+        if render:
+            record(text, target, tts, voice)
+        assert target.stat().st_size > 1000
