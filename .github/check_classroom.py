@@ -14,9 +14,6 @@ def check(browser, origin, width, height):
     page.set_default_timeout(12000)
     page.route("https://**/*", lambda route: route.abort())
     page.on("pageerror", lambda error: print("JS:", error))
-    page.add_init_script("""window.Audio = class extends Audio {
-      constructor(...args) { super(...args); window.latestAudio = this }
-    }""")
     page.goto(origin + "/#ders=zaman-0")
     dialog = page.locator("#timeClass")
     bar = dialog.locator("input")
@@ -24,8 +21,8 @@ def check(browser, origin, width, height):
     play.click()
     page.wait_for_function("document.querySelector('#timeClass input').valueAsNumber > 0.45")
     play.click()
-    assert page.evaluate("latestAudio.paused")
-    assert abs(page.evaluate("latestAudio.duration") - lesson["duration"]) < .2
+    assert page.evaluate("document.querySelector('#timeClass audio').paused")
+    assert abs(page.evaluate("document.querySelector('#timeClass audio').duration") - lesson["duration"]) < .2
     assert dialog.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
     start = float(bar.input_value())
     dialog.locator('[aria-label="10 saniye ileri"]').click()
@@ -33,7 +30,7 @@ def check(browser, origin, width, height):
     dialog.locator('[aria-label="10 saniye geri"]').click()
     assert abs(float(bar.input_value()) - start) < .3
     dialog.locator("select").first.select_option("0.75")
-    assert page.evaluate("latestAudio.playbackRate") == .75
+    assert page.evaluate("document.querySelector('#timeClass audio').playbackRate") == .75
     dialog.locator("select").last.select_option("en")
     assert not dialog.locator(".tcCaption [lang=tr]").is_visible()
     dialog.locator(".tcChapters button").nth(3).click()
@@ -44,7 +41,9 @@ def check(browser, origin, width, height):
     page.wait_for_selector("#timeClass", state="detached")
     page.goto(origin + "/#ders=zaman-0")
     play.wait_for()
-    page.wait_for_function("t => Math.abs(latestAudio.currentTime - t) < .25", arg=expected["at"])
+    page.wait_for_function("document.querySelector('#timeClass audio').readyState >= 2")
+    print("Restoring", expected["at"], bar.input_value(), page.evaluate("document.querySelector('#timeClass audio').currentTime"), flush=True)
+    page.wait_for_function("t => Math.abs(document.querySelector('#timeClass audio').currentTime - t) < .25", arg=expected["at"])
     assert dialog.locator("select").first.input_value() == "0.75"
     assert dialog.locator("select").last.input_value() == "en"
     dialog.locator(".tcFoot button").click()

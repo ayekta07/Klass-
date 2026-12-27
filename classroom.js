@@ -38,19 +38,28 @@ const Classroom=(()=>{
    const data=await response.json();
    if(!box.open)return;
    if(data.id!==id||!data.cues?.length)throw Error('Invalid lesson');
-   show(box,get,data,controller.signal)
+   // Load this short track only on demand. A local blob permits precise
+   // seeking even on servers that reply to Range requests with a full 200.
+   get('.tcLoad').textContent='Ders sesi yükleniyor…';
+   const track=await fetch(file(id,'mp3'),{signal:controller.signal});
+   if(!track.ok)throw Error(track.status);
+   const bytes=await track.blob();
+   if(!box.open)return;
+   const url=URL.createObjectURL(bytes);
+   controller.signal.addEventListener('abort',()=>URL.revokeObjectURL(url));
+   show(box,get,data,controller.signal,url)
   }catch(error){
    if(!box.open)return;
    console.error(error);
    const retry=document.createElement('button');
    retry.textContent='Tekrar dene';
    retry.onclick=()=>{box.addEventListener('close',()=>open(id),{once:true});close()};
-   const message=get('.tcLoad')||box;
+   const message=get('.tcLoad')||box.appendChild(document.createElement('p'));
    message.textContent='Ders yüklenemedi. ';
    message.append(retry)
   }
  }
- function show(box,get,data,signal){
+ function show(box,get,data,signal,url){
   const {id,duration,cues,questions,chapters}=data;
   const record=(state.classes??={})[id]??={time:0,answers:[]};
   get('#classTitle').textContent=data.level+' · '+data.title;
@@ -152,7 +161,7 @@ const Classroom=(()=>{
   function applyPosition(){
    if(pending==null||!player.readyState)return;
    const ranges=player.seekable;
-   if(pending>0&&(!ranges.length||ranges.end(ranges.length-1)+.1<pending))return;
+   if(pending>0&&player.readyState<3&&(!ranges.length||ranges.end(ranges.length-1)+.1<pending))return;
    const target=pending;
    player.currentTime=target;
    if(Math.abs(player.currentTime-target)<.2)pending=null
@@ -252,7 +261,8 @@ const Classroom=(()=>{
    player.pause();player.removeAttribute('src');player.load()
   });
   player.preload='auto';
-  player.src=file(id,'mp3');
+  box.append(player);
+  player.src=url;
   updateResult();draw();
   if(position()>=duration)quiz()
  }
