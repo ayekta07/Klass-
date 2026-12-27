@@ -30,7 +30,7 @@ document.documentElement.classList.add('starting');
 try{if(localStorage.getItem('tikTheme')==='night')document.documentElement.classList.add('dim')}catch{}
 function showTik(){document.getElementById('tkIntro')?.remove();document.documentElement.classList.remove('starting','dim')}
 window.addEventListener('DOMContentLoaded',()=>setTimeout(showTik,20000),{once:true})
-</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="app-version" content="1.24.0"><title>TikLiona | Ücretsiz İngilizce Öğren · A1–C2 Hikâyeler</title>
+</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="app-version" content="1.24.1"><title>TikLiona | Ücretsiz İngilizce Öğren · A1–C2 Hikâyeler</title>
 <meta name="description" content="İngilizce seviyeni bul, Türkçe çevirili hikâyeler oku ve kelime eşleştir. A1’den C2’ye dinleme, gramer, tıp ve yazılım İngilizcesi derslerini ücretsiz dene.">
 <link rel="canonical" href="https://tikliona.site/">
 <!-- discovery:head --><style id="winterLessons27">
@@ -2295,6 +2295,61 @@ body #app #guideMix output{color:var(--night-label,#284764)}
 @media(max-height:590px){#journal .jintro .jmore{display:none}}
 #journal .jflow:has(.jintro){justify-content:safe center}
 #journal .jnote{max-height:16dvh;overflow:auto}
+/* The date and Calendar shortcut share the same month and selected day. */
+body #journal .jtoolbar .jdate{background:var(--wash)!important;color:var(--accent)!important;border:1px solid transparent;gap:7px;border-radius:10px;white-space:nowrap}
+#journal .jdate svg{height:16px;width:16px;flex:none}
+#journal .jdate b{font-size:14px;line-height:1.3}
+#journal .jmonth b{text-transform:capitalize}
+#journal .jsky{display:none}
+#journal .jdays button:disabled{opacity:.35}
+body #journal .jdays button:not(:disabled):not([aria-current]):hover{background:var(--wash)!important}
+body #journal .jdays button[aria-current=date]{background:var(--accent)!important;color:var(--on)!important}
+#journal[data-cal] .jbody{display:block;overflow:auto;background:var(--tint);padding:clamp(10px,3vh,26px) 12px}
+#journal[data-cal] .jmain{display:none}
+#journal[data-cal] .jside{display:block;overflow:visible;width:min(100%,448px);margin:auto;border-radius:20px;border:1px solid var(--edge);background:var(--paper);padding:0 14px 4px;box-shadow:0 10px 32px #0a203414}
+#journal[data-cal] .jsky{display:flex;align-items:center;isolation:isolate;position:relative;overflow:hidden;margin:0 -14px 12px;padding:15px 17px;min-height:76px;border-radius:19px 19px 0 0;background:linear-gradient(130deg,#d9f5f4,#ffefc7)}
+#journal .jsky:before,#journal .jsky:after{content:"";position:absolute;z-index:-1;pointer-events:none}
+#journal .jsky:before{right:12%;top:18%;height:38px;width:38px;border-radius:50%;background:#ffbb35;box-shadow:0 0 0 7px #ffdc7866,0 0 0 14px #ffdc7840}
+#journal .jsky:after{inset:0;background:linear-gradient(164deg,transparent 67%,#78bfb9 67.4%),linear-gradient(205deg,transparent 50%,#b2dfcf 50.4%);clip-path:polygon(0 99%,28% 86%,55% 60%,70% 82%,90% 50%,100% 63%,100% 100%,0 100%)}
+body.night #journal .jsky{background:radial-gradient(circle at 51% 30%,white 1px,transparent 1.7px),radial-gradient(circle at 64% 59%,#cae7ff 1px,transparent 1.7px),radial-gradient(circle at 73% 18%,#fff 1px,transparent 1.7px),radial-gradient(circle at 94% 33%,#fff 1px,transparent 1.7px),linear-gradient(123deg,#152e4c,#38487e)}
+body.night #journal .jsky:before{background:transparent;box-shadow:-9px 6px 0 0 #fff2be;top:8%;right:10%}
+body.night #journal .jsky:after{background:linear-gradient(164deg,transparent 67%,#153250 67.4%),linear-gradient(205deg,transparent 50%,#395a87 50.4%)}
+#journal[data-cal] .jdays{gap:4px;margin:10px 0 6px}
+#journal[data-cal] .jdays button{min-height:clamp(32px,5.4dvh,46px);font-size:15px;border-radius:12px}
+#journal[data-cal] .jmonth b{font-size:18px}
+#journal[data-cal] .jmonth button{font-size:22px;width:38px;padding:0}
+#journal[data-cal] .jside>small{margin:8px 2px}
+#journal[data-cal] .jside>[data-act=now]{color:var(--accent)!important;background:var(--wash)!important;border:0}
+#journal[data-cal] .jh .jcal{display:none}
+@media(max-width:390px){
+ #journal .jtoolbar .jdate{padding:5px 6px;gap:4px}
+ #journal .jdate b{font-size:13px}
+ #journal .jtoolbar .jrow{gap:4px}
+ #journal .jtoolbar button{padding-inline:6px}
+ #journal[data-cal] .jside{padding-inline:9px}
+ #journal[data-cal] .jsky{margin-inline:-9px}
+}
+@media(max-height:670px){
+ #journal[data-cal] .jsky{min-height:48px;padding:6px 12px;margin-bottom:6px}
+ #journal[data-cal] .jsky:before{height:26px;width:26px}
+ #journal[data-cal] .jbody{padding-block:6px}
+ #journal[data-cal] .jdays{gap:1px;margin-block:4px}
+ #journal[data-cal] .jside>small{margin:5px 2px}
+}
+@media(max-height:490px) and (min-width:560px){
+ #journal[data-cal] .jside{width:min(100%,660px);display:grid;grid-template-columns:155px 1fr;column-gap:12px;padding:6px 10px;align-items:center}
+ #journal[data-cal] .jsky{margin:0;grid-area:1/1/3/2;border-radius:12px;align-self:stretch;align-items:flex-end;padding:8px}
+ #journal[data-cal] .jsky:before{top:10%}
+ #journal[data-cal] .jmonth{grid-area:1/2}
+ #journal[data-cal] .jdays{grid-area:2/2/6/3}
+ #journal[data-cal] .jdays button{min-height:clamp(25px,7.6dvh,35px);font-size:13px}
+ #journal[data-cal] .jside>small:last-child{display:none}
+ #journal[data-cal] .jside>small{grid-area:3/1}
+ #journal[data-cal] .jside>[data-act=now]{grid-area:4/1}
+}
+@media(max-height:490px) and (min-width:560px){
+ #journal[data-cal] .jsky{min-height:94px}
+}
 </style><script src="listening-data.js?v=1.6.0"></script>
 <script src="travellers.js?v=1.23.2"></script>
 <link rel="stylesheet" href="academy.css?v=1.21.0">
@@ -5422,8 +5477,8 @@ async function loadGuideModel(){
  const btn=(id,label,alt='')=>'<button type="button" data-act="'+id+'" '+(alt?'aria-label="'+alt+'"':'')+'>'+label+'</button>';
  const closeLabel=T('Kapat','Close'),talk=T('Konuş','Speak'),sendLabel=T('Gönder','Send');
  d.innerHTML='<div class="jh"><img alt=""><div><b>'+title+'</b><small></small></div>'+btn('cal',T('Takvim','Calendar'))+btn('options','⚙',T('Günlük ayarları','Diary settings'))+btn('exit','✕',closeLabel)+'</div>'+
- '<div class="jbody"><div class="jside"><div class="jrow jmonth">'+btn('prev','‹',T('Önceki ay','Previous month'))+'<b></b>'+btn('next','›',T('Sonraki ay','Next month'))+'</div><div class="jdays"></div><small>'+T('• Günlük kaydı olan günler','• Days with entries')+'</small>'+btn('now',T('Bugüne dön','Back to today'))+'<small>'+T('Yazıların bu tarayıcıda saklanır. Tarayıcı verilerini silersen günlüğün de silinir.','Entries stay in this browser. Clearing its data also clears your diary.')+'</small></div>'+
- '<div class="jmain"><div class="jrow jtoolbar"><b></b><div class="jrow">'+btn('view','')+btn('voice','')+'</div></div><div class="jflow" role="log" aria-live="polite" tabindex="0"></div>'+
+ '<div class="jbody"><div class="jside" id="diaryCalendar"><div class="jsky">'+btn('returnDay',T('‹ Günlüğe dön','‹ Back to diary'))+'</div><div class="jrow jmonth" aria-live="polite">'+btn('prev','‹',T('Önceki ay','Previous month'))+'<b></b>'+btn('next','›',T('Sonraki ay','Next month'))+'</div><div class="jdays"></div><small>'+T('• Günlük kaydı olan günler','• Days with entries')+'</small>'+btn('now',T('Bugüne dön','Back to today'))+'<small>'+T('Yazıların bu tarayıcıda saklanır. Tarayıcı verilerini silersen günlüğün de silinir.','Entries stay in this browser. Clearing its data also clears your diary.')+'</small></div>'+
+ '<div class="jmain"><div class="jrow jtoolbar"><button type="button" class="jdate" data-act="date" aria-controls="diaryCalendar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg><b></b></button><div class="jrow">'+btn('view','')+btn('voice','')+'</div></div><div class="jflow" role="log" aria-live="polite" tabindex="0"></div>'+
  '<div class="jfoot"><small role="status"></small><div class="jnote" aria-live="polite"></div><textarea autocorrect="off" spellcheck="true" maxlength="12000"></textarea><div class="jrow">'+btn('mic',talk)+btn('undo',T('Geri al','Undo'))+btn('cancel',T('Vazgeç','Cancel'))+btn('send',sendLabel)+'</div></div></div></div>'+
  '<div class="joptions" hidden><b>'+T('Günlük ayarları','Diary settings')+'</b><small>'+T('Günlüğün bu cihazın tarayıcısında tutulur. Misafir veya yerel profili kullanan başkaları da aynı tarayıcıda bu kayıtları okuyabilir. Tarayıcı verilerini silersen yazıların kaybolur.','Your diary stays in this browser. Anyone using the same guest or local profile can read it. Clearing browser data erases your entries.')+'</small><small>'+T('Mikrofonla konuştuğunda sesin tarayıcının tanıma hizmetine gidebilir. Sesli yanıtlar cihazdaki sesleri kullanır. TikLiona ses kaydı tutmaz.','Your browser may send speech to its recognition service. Replies use device voices. TikLiona does not store audio.')+'</small><small class="jmodel"></small>'+btn('ai','')+btn('erase',T('Bu günün kaydını sil','Delete this day'))+btn('back',T('Günlüğe dön','Back to diary'))+'</div>';
  act('cal').className='jcal';act('send').className='jSend';
@@ -5483,10 +5538,11 @@ async function loadGuideModel(){
   undo=null;confused=[];notice.replaceChildren();controls()
  }
  function select(k,reading=false){
+  const fromCalendar=d.hasAttribute('data-cal');
   abortMic();mute();replyId++;busy=false;edit=-1;day=k;month=k.slice(0,7);read=reading;
-  record=readDay(day);field.value=record.draft||'';cancelEdit();d.removeAttribute('data-cal');
+  record=readDay(day);field.value=record.draft||'';cancelEdit();setCalendar(false);
   $('.joptions').hidden=true;$('.jbody').hidden=false;
-  calendar();render();tell(record.draft?T('Taslağın duruyor.','Draft restored.'):T('Bu tarayıcıya kaydedilir.','Saved in this browser.'))
+  calendar();render();if(fromCalendar)act('date').focus({preventScroll:true});tell(record.draft?T('Taslağın duruyor.','Draft restored.'):T('Bu tarayıcıya kaydedilir.','Saved in this browser.'))
  }
  function controls(){
   act('send').disabled=busy||!!rec||!field.value.trim()||field.value.length>12000;
@@ -5502,6 +5558,8 @@ async function loadGuideModel(){
  }
  function render(){
   const log=record.turns;
+  act('date').title=T('Takvimi aç','Open calendar');
+  act('date').setAttribute('aria-label',act('date').title+' · '+fmt(day,{dateStyle:'long'}));
   $('.jtoolbar b').textContent=(day===today()?T('Bugün · ','Today · '):'')+fmt(day,{day:'numeric',month:'short',...(day.slice(0,4)!==today().slice(0,4)?{year:'numeric'}:{})});
   flow.replaceChildren();controls();
   const name=String(state.profileName||'').trim().split(/\s+/)[0];
@@ -5671,10 +5729,26 @@ async function loadGuideModel(){
  for(const [k,dir] of [['prev',-1],['next',1]])act(k).onclick=()=>{
   const m=asDate(month+'-01');m.setMonth(m.getMonth()+dir);month=stamp(m).slice(0,7);calendar()
  };
- act('cal').onclick=()=>{
-  abortMic();mute();act('back').click();
-  d.toggleAttribute('data-cal');calendar()
+ function setCalendar(open){
+  d.toggleAttribute('data-cal',open);
+  for(const id of ['date','cal'])act(id).setAttribute('aria-expanded',String(open));
+  if(!open)return;
+  month=day.slice(0,7);calendar();$('.jbody').scrollTop=0;
+  (days.querySelector('[aria-current]')||act('returnDay')).focus({preventScroll:true})
+ }
+ act('cal').setAttribute('aria-controls','diaryCalendar');
+ act('cal').onclick=act('date').onclick=()=>{
+  abortMic();mute();act('back').click();setCalendar(true)
  };
+ act('returnDay').onclick=()=>{
+  setCalendar(false);month=day.slice(0,7);calendar();act('date').focus({preventScroll:true})
+ };
+ d.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&d.hasAttribute('data-cal')){e.preventDefault();e.stopPropagation();act('returnDay').click()}
+ });
+ d.addEventListener('cancel',e=>{
+  if(d.hasAttribute('data-cal')){e.preventDefault();act('returnDay').click()}
+ });
  function modelLabel(){
   act('ai').hidden=childMode();$('.jmodel').hidden=childMode();
   $('.jmodel').textContent=T('Daha kişisel yanıtlar için cihazdaki sohbet modelini açabilirsin. İlk indirme birkaç yüz MB. Model hata yapabilir. Kapalıyken konuya göre kısa hazır yanıtlar verilir.','For more personal replies, enable the on-device model. First download is several hundred MB. It can make mistakes. When off, brief replies are matched to topics.');
@@ -5692,7 +5766,7 @@ async function loadGuideModel(){
   if(!generator)$('.jmodel').textContent=T('Model açılamadı. Kısa yanıtlarla devam edebilirsin.','Model unavailable. Short replies are still available.')
  };
  act('options').onclick=()=>{
-  abortMic();mute();d.removeAttribute('data-cal');$('.jbody').hidden=true;$('.joptions').hidden=false;
+  abortMic();mute();setCalendar(false);$('.jbody').hidden=true;$('.joptions').hidden=false;
   act('erase').disabled=!record.turns.length&&!record.draft;modelLabel()
  };
  act('back').onclick=()=>{$('.jbody').hidden=false;$('.joptions').hidden=true};
