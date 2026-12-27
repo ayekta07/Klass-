@@ -58,6 +58,14 @@ const Classroom=(()=>{
    <div class="tcScreen">
     <div class="tcSky">
      <div class="tcOrbit" aria-hidden="true"><i></i><i></i></div>
+     <svg viewBox="0 0 900 115" aria-hidden="true">
+      <g fill="#0f112e" opacity=".55">
+       <path d="M0 115V76h23v-8h4v8h24V57h8v19h30V63h11v17h21V58l20 14v-9l23 13v14h46V69h13V46l8-10 8 10v23h13V44h10v25h24V53l13-13 14 13v26h15V66h38v9h8V44h11v28h40V56l16-15 16 15v15h45V47h27V37h8v10h12V29l11-26 11 26v53h25V45h14v23h28V47h32v22h34V49h32v28h41V57h26v23h36V57h32v17h70v41Z"/>
+       <path d="M0 95h900v20H0z"/>
+      </g>
+      <circle cx="560" cy="41" r="7" fill="#ffdb91"/><path d="M560 36v5h4" fill="none" stroke="#302950" stroke-width="1.5"/>
+      <path d="M0 93h900" stroke="#ffe5a8" stroke-dasharray="3 12 3 24" stroke-width="4" opacity=".57"/>
+     </svg>
      <div class="tcEra"></div>
      <div class="tcSlide"><small></small><strong></strong><span></span></div>
      <div class="tcHost"><canvas width="480" height="714" role="img" aria-label="Zaman Profesörü"></canvas></div>
@@ -110,7 +118,7 @@ const Classroom=(()=>{
    const t=position(), cue=cues.findLast(c=>c.at<=t)||cues[0];
    bar.value=t;
    bar.style.setProperty('--tcDone',(100*t/duration)+'%');
-   get('time').textContent=clock(t);
+   if(get('time').textContent!==clock(t))get('time').textContent=clock(t);
    const turn=cue.turn!=null&&t>=cue.turn;
    const key=cue.at+':'+turn+':'+cc.value;
    if(key!==last){
@@ -131,17 +139,28 @@ const Classroom=(()=>{
      line.classList.toggle('spoken',cue.lang===lang)
     }
    }
-   play.textContent=!player.paused?'Ⅱ Duraklat':t>=duration?'↺ Baştan':t>0?'▶ Sürdür':'▶ Başlat';
+   const action=!player.paused?'Ⅱ Duraklat':t>=duration?'↺ Baştan':t>0?'▶ Sürdür':'▶ Başlat';
+   if(play.textContent!==action)play.textContent=action;
    if(Math.floor(t)!==saved){saved=Math.floor(t);persist()}
   }
   function tick(){
-   draw();
+   applyPosition();draw();
    if(!player.paused)frame=requestAnimationFrame(tick)
+  }
+  // A metadata-only response sometimes exposes just the first buffered
+  // seconds as seekable. Keep the requested position until it is available.
+  function applyPosition(){
+   if(pending==null||!player.readyState)return;
+   const ranges=player.seekable;
+   if(pending>0&&(!ranges.length||ranges.end(ranges.length-1)+.1<pending))return;
+   const target=pending;
+   player.currentTime=target;
+   if(Math.abs(player.currentTime-target)<.2)pending=null
   }
   function seek(to){
    test.hidden=true;
    to=clamp(to);
-   if(player.readyState){pending=null;player.currentTime=to}else pending=to;
+   pending=to;applyPosition();
    draw();persist();
    if(to===duration)quiz()
   }
@@ -155,8 +174,9 @@ const Classroom=(()=>{
   bar.oninput=()=>seek(+bar.value);
   back.onclick=()=>seek(position()-10);
   forward.onclick=()=>seek(position()+10);
+  player.oncanplaythrough=player.onprogress=player.oncanplay=applyPosition;
   player.onloadedmetadata=()=>{
-   if(pending!=null){player.currentTime=pending;pending=null}
+   applyPosition();
    setSpeed();draw()
   };
   player.onplaying=()=>{
@@ -175,6 +195,7 @@ const Classroom=(()=>{
    test.hidden=true;
    if(position()>=duration)seek(0);
    if(player.error){pending=position();player.load()}
+   applyPosition();
    setMediaLevel(player,appVolume());
    try{await player.play()}catch{if(box.open)notice.textContent='Ses başlatılamadı. Yeniden dene.'}
   };
@@ -227,13 +248,13 @@ const Classroom=(()=>{
   document.addEventListener('visibilitychange',()=>{if(document.hidden){player.pause();persist()}},{signal});
   signal.addEventListener('abort',()=>{
    persist();cancelAnimationFrame(frame);
-   player.onpause=player.onerror=player.onloadedmetadata=player.onended=player.onplaying=null;
+   player.oncanplaythrough=player.onprogress=player.oncanplay=player.onpause=player.onerror=player.onloadedmetadata=player.onended=player.onplaying=null;
    player.pause();player.removeAttribute('src');player.load()
   });
-  player.preload='metadata';
+  player.preload='auto';
   player.src=file(id,'mp3');
   updateResult();draw();
-  if(pending>=duration)quiz()
+  if(position()>=duration)quiz()
  }
  return {open,label}
 })();
