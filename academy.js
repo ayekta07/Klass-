@@ -95,6 +95,26 @@ function hear(text,lesson){
     mark().completed[r.id]=true;save();
     screen(r.title,back,()=>'<div class="box embeddedText"><strong>✓ '+tr('Okuma tamamlandı','Reading complete')+'</strong><p lang="en">'+esc(line)+'</p>'+btn(tr('Derslere dön','Back to lessons'),back,'primary')+(i+1<readings.length?btn(esc(readings[i+1].title)+' →',()=>reading(group,l,i+1,back)):'')+'</div>',title)
   }
+  const prompts=[["What am I doing?|Singing|Reading|Running","Who is singing?|The speaker|A dog|Two friends"],["What kind of food is mentioned?|Cat food|Bird food|Dog food","How many types are there?|Many|Only one|Exactly two"],["Where are dogs found?|All over the world|Only in cities|Only on farms","When is this true?|Today|Only in the past|Next year"],["Who carries the tray?|Tom|Sam|Ben","What is on the tray?|Ripe bananas|Green apples|Fresh bread"],["Where are these things often found?|In a park|At a station|In a shop","What can people sit on there?|Benches|Trees|Ponds"],["What form of transport is described?|Passenger trains|Buses|Ships","How is the journey usually described?|Comfortable|Dangerous|Difficult"],["Who worked with the girl?|Her mother|Her aunt|Her sister","Where did they work?|In the fields|At a market|In a school"],["How are oral tales passed on?|By word of mouth|In writing only|Through photographs","Which other form is mentioned?|Literary|Musical|Architectural"],["What has become part of English sayings?|The morals|The authors’ names|The illustrations","How familiar are many of these fables?|Well known|Almost forgotten|Known only to experts"],["Which city is the setting?|Nairobi|Lagos|Cairo","What did the boys lack?|A home|A city to live in|A group of companions"],["What kind of writing is a short story?|Narrative fiction|A factual report|A verse dictionary","How long does it typically take to read?|One sitting|Several weeks|A whole year"],["Which restriction is rejected?|Only old material counts|Only new material counts|Only songs count","What can folklore also include by implication?|Contemporary material|Obsolete material alone|Ancient texts exclusively"],["Who is the Honeyguide?|Ngede|Gingile|An unnamed man","How is Gingile described?|Greedy|Generous|Timid"],["Which larger work contains the allegory?|The Republic|The Odyssey|The Symposium","Whose example is cited?|Plato’s|Homer’s|Aristotle’s"],["What often informs new satire?|Earlier satire|Weather reports|Scientific data","What does reprising suggest here?|Reusing familiar elements|Avoiding all conventions|Discarding earlier work"],["Whose death is mentioned?|Simbegwire’s mother’s|Simbegwire’s sister’s|Simbegwire’s father’s","How did Simbegwire react?|With sorrow|With relief|With amusement"],["How do flashbacks move through time?|Backward|Forward|Without a shift","What must the audience grasp?|The underlying chronology|The author’s biography|The ending in advance"],["Which tradition does modernism often reject?|Nineteenth-century realism|Ancient epic poetry|Medieval allegory","Which qualification is central to this claim?|How realism is defined|Where a novel was printed|Who first read the text"]];
+  if(group==='core'){
+    const tasks=prompts[l*3+i].map(t=>t.split('|'));
+    const hidden=parts.map((part,j)=>j===at?part.replace(key,'_____'):part).join(' ');
+    const pool=[...new Set(parts.map(x=>x.replace(/[^a-zA-Z'-]/g,'')).filter(x=>x&&x.toLowerCase()!==key.toLowerCase()))];
+    tasks.splice(1,0,[hidden,key,...(l===0&&i===0?['running','reading']:mix(pool).slice(0,2))]);
+    const render=(n,choice)=>{
+      const [ask,answer,...rest]=tasks[n];
+      screen(r.title,back,()=>'<div class="rc"><div class="rcTop"><b>'+levels[l]+' · '+(n+1)+' / 3</b>'+listen()+'</div>'+
+        '<article class="rcText" lang="en">'+esc(n===1?ask:line)+'</article><section lang="en">'+
+        (n===1?'':'<h2>'+esc(ask)+'</h2>')+tasks[n].order.map(x=>btn(esc(x),()=>{
+          voyageLog('Reading',tag(group,l)+' · '+r.title,x===answer,['excerpt',group,l,i],null,n);
+          render(n,x);travelCheer(x===answer)
+        },'outline '+(choice?(x===answer?'rcYes':x===choice?'rcNo':''):''),choice?'disabled':'')).join('')+'</section>'+
+        (choice?'<div role="status">'+(choice===answer?'✓ '+tr('Doğru','Correct'):'✗ '+tr('Doğru cevap','Correct answer')+' · '+esc(answer)+'<p>'+esc(line)+'</p>')+'</div>'+
+        (n<2?btn(tr('Devam →','Next →'),()=>render(n+1),'primary'):'<div class="rcTop">'+btn(tr('Bitir','Finish'),done,'primary')+btn(tr('Sesli tekrar','Say it aloud'),()=>oralFinal([line],done,area))+'</div>'):'')+
+        attr()+(r.extra?'<a target="_blank" rel="noopener noreferrer" href="'+r.extra[1]+'">'+esc(r.extra[0])+' ↗</a>':'')+'</div>',title);
+    };
+    tasks.forEach(t=>t.order=mix(t.slice(1)));render(0);return
+  }
   function quiz(){
     const hidden=parts.map((part,j)=>j===at?part.replace(key,'_____'):part).join(' ');
     const options=[...new Set([key,...readings.filter(x=>x!==r).map(x=>x.text.match(/[A-Za-z]{3,}/g)?.at(-1)),...parts.map(s=>s.replace(/[^a-zA-Z'-]/g,''))].filter(x=>x&&x.length>1))].filter((x,j,a)=>a.findIndex(y=>x.toLowerCase()===y.toLowerCase())===j).slice(0,3);
@@ -248,31 +268,34 @@ function study(t,mode,back,next=null,day=null){
  ['THE GOLDEN BIRD',['Every morning the gardener counted the apples on the king’s favourite tree. They were made of gold, and each morning there was one less. His two older sons tried to guard the tree, but both fell asleep before midnight.','The youngest son wanted to catch the thief. He sat under the branches and listened to the leaves. As the clock struck twelve, a golden bird landed above him. He saw its beak close around an apple.','He fired an arrow. The visitor escaped, leaving a single feather behind. At breakfast the gardener carried it to the palace. The king took one look and decided that a feather would never be enough. Now he wanted the whole bird.']],
  ['THE TRAVELLING MUSICIANS',['An old donkey left the farm to make a living as a musician. Along the way he met a tired dog, a cat and a rooster. Each had lost a place to sleep. Together they imagined the wonderful band they could become.','At night the rooster climbed a tree and spotted a light between the branches. The four friends left the road and followed the light to a cottage. Through the window they saw robbers eating a magnificent supper.','The animals stood on one another’s backs and began their concert. The robbers heard such a terrible noise that they ran away. For the first time in days the friends had a warm meal and a roof over their heads. Their music had finally earned them a home.']]
  ];
- function readingNext(){const m=mark();return Array.from({length:102},(_,i)=>i).find(i=>!m.readScores?.[i])??0}
+ const bookOrder=[12,11,6,68,9,61,13,56,41,22,46,39,23,8,10,5,7,51,15,4,2,71,47,100,70,44,16,36,17,3,67,0,49,83,72,58,19,81,21,101,87,43,40,50,48,53,30,91,77,59,18,99,73,76,79,88,96,75,42,57,62,1,33,14,63,84,92,45,28,97,64,78,80,95,20,82,37,32,65,52,94,38,35,90,24,74,25,27,26,85,98,66,54,29,86,55,93,31,60,34,89,69];
+ const bookLevel=i=>Math.floor(bookOrder.indexOf(i)/17);
+ function readingNext(){const m=mark();return bookOrder.find(i=>m.readProgress?.[i])??bookOrder.find(i=>!m.readScores?.[i])??bookOrder[0]}
  async function fables(query='',unread=false,direct=null){
   const en=englishMode,tr=(a,b)=>en?b:a,m=mark(),scores=m.readScores??={},resume=m.readProgress??={};
   m.notes??={};
-  const label=tr('Okuma çalışmaları','Reading practice');
+  const label=tr('Okuma atölyesi','Reading workshop');
   screen(label,shelf,()=>'<p id="fetchBooks">…</p>');
   const pending=ea('fetchBooks');
   try{await books()}catch{if(pending.isConnected)pending.textContent=tr('Metinler yüklenemedi. Tekrar dene.','Could not load readings. Try again.');return}
   if(!pending.isConnected)return;
-  const all=anthology.concat(extraReadings),day=i=>Math.floor(i/3)+1;
-  let p=Math.floor((direct??readingNext())/3);
-  let levelFilter=-1;
+  const all=anthology.concat(extraReadings);
+  const rows=levels.map((_,l)=>[...texts('core',l),...bookOrder.slice(l*17,l*17+17)]);
+  const done=i=>typeof i==='object'?finished(i):!!scores[i];
+  const name=i=>typeof i==='object'?i.title:all[i][0].toLowerCase().replace(/(^|\s)[a-z]/g,x=>x.toUpperCase());
+  let l=Number.isInteger(direct)?bookLevel(direct):0,p=direct==null?0:Math.floor(rows[l].indexOf(direct)/3);
+  function open(i){if(typeof i==='object')reading('core',i.l,i.i,catalog);else read(i)}
   function catalog(){
-   const subset=levelFilter<0?all.map((_,i)=>i).filter(i=>(!unread||!scores[i])&&(!query||String(i+1)===query||all[i].join(' ').toLowerCase().includes(query.toLowerCase()))):[];
-   const add=levels.flatMap((_,k)=>levelFilter<0||levelFilter===k?texts('core',k):[]).filter(r=>(!unread||!finished(r))&&(!query||(r.title+' '+r.text).toLowerCase().includes(query.toLowerCase())));
-   subset.push(...add);
+   const row=rows[l],subset=row.filter(i=>(!unread||!done(i))&&(!query||name(i).toLowerCase().includes(query.toLowerCase())));
    const pages=Math.max(1,Math.ceil(subset.length/3));p=Math.max(0,Math.min(p,pages-1));
-   screen(tr('Okuma atölyesi','Reading workshop'),launchHome,()=>`
-   <div class="rc"><div class="rcTop"><b>${Object.keys(scores).length} / 102 · ${tr('34 gün','34 days')}</b>${btn(tr('Devam et','Continue')+' →',()=>read(readingNext()),'primary')}${btn(tr('Çalışmalar','Activities'),()=>pick('core'))}</div>
-   <div class="rcTop"><select id="rcLevel" aria-label="${tr('Seviye','Level')}">${[tr('Tümü','All'),...levels].map((s,i)=>'<option value="'+(i-1)+'" '+(i-1===levelFilter?'selected':'')+'>'+s+'</option>').join('')}</select><input id="rcSearch" type="search" placeholder="${tr('Metin ara','Search readings')}" aria-label="${tr('Metin ara','Search readings')}">${btn(unread?tr('Tümü','All'):tr('Kalanlar','Remaining'),()=>{unread=!unread;p=0;catalog()})}</div>
-   ${subset.slice(p*3,p*3+3).map(i=>typeof i==='object'?btn('<small>'+levels[i.l]+' '+(finished(i)?'✓':'')+'</small><strong>'+esc(i.title)+'</strong><span>→</span>',()=>reading('core',i.l,i.i,catalog),'outline rcTile'):btn('<small>'+ (scores[i]?'✓ '+scores[i].best+'/6':resume[i]?'◷ ':m.read.includes(i)?tr('Okundu','Read'):'')+' · '+(i+1)+'</small><strong>'+esc(all[i][0])+'</strong><span>→</span>',()=>read(i),'outline rcTile')).join('')||tr('Sonuç yok','No results')}
-   <div class="rcTop">${btn('‹',()=>{p--;catalog()},'outline',p?'aria-label="Previous"':'disabled')}<b>${p+1} / ${pages}</b>${btn('›',()=>{p++;catalog()},'outline',p+1<pages?'aria-label="Next"':'disabled')}${btn(tr('Gramer','Grammar'),grammarHome)}</div>
-   <small>${tr('102 uzun metin ve 18 kısa okuma · Seviyeni seçerek kısa okumaları bul.','102 long texts and 18 short readings · Select your level for short readings.')}</small></div>`,label);
-   ea('rcLevel').onchange=e=>{levelFilter=+e.target.value;p=0;catalog()};
-   const search=ea('rcSearch');search.value=query;search.oninput=()=>{query=search.value;p=0;catalog();ea('rcSearch').focus()};
+   screen(label,launchHome,()=>`
+   <div class="rc">
+   <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px">${levels.map((v,k)=>btn(v,()=>{l=k;p=0;query='';catalog()},l===k?'primary':'outline','aria-pressed="'+(l===k)+'" style="min-width:0;padding:6px!important"')).join('')}</div>
+   <div class="rcTop"><b>${levels[l]} · ${row.filter(done).length} / ${row.length} ${tr('ders','lessons')}</b>${btn(unread?tr('Tümü','All'):tr('Kalanlar','Remaining'),()=>{unread=!unread;p=0;catalog()})}</div>
+   ${subset.slice(p*3,p*3+3).map(i=>btn('<small>'+String(row.indexOf(i)+1).padStart(2,'0')+'</small><strong>'+esc(name(i))+'<br><small style="font-weight:500">'+(typeof i==='object'?3:6)+tr(' soru',' questions')+(done(i)?' · ✓':resume[i]?.q?' · '+tr('Devam et','Resume'):'')+'</small></strong><span>→</span>',()=>open(i),'outline rcTile')).join('')||tr('Sonuç yok','No results')}
+   <div class="rcTop">${btn('‹',()=>{p--;catalog()},'outline',p?'aria-label="Previous"':'disabled')}<b>${p+1} / ${pages}</b>${btn('›',()=>{p++;catalog()},'outline',p+1<pages?'aria-label="Next"':'disabled')}</div>
+   <details ${query?'open':''}><summary>${tr('Metin ara ve diğer çalışmalar','Search and more activities')}</summary><div class="rcTop"><input id="rcSearch" type="search" placeholder="${tr('Bu seviyede ara','Search this level')}">${btn(tr('Çalışmalar','Activities'),()=>pick('core'))}${btn(tr('Gramer','Grammar'),grammarHome)}</div></details></div>`,tr('Okuma çalışmaları','Reading practice'));
+   const search=ea('rcSearch');search.value=query;search.oninput=()=>{query=search.value;p=0;catalog();ea('rcSearch').closest('details').open=true;ea('rcSearch').focus()};
   }
   function read(i){
    const [title,paragraphs]=all[i],raw=paragraphs.join(' '),words=raw.split(/\s+/).filter(Boolean);
@@ -281,19 +304,20 @@ function study(t,mode,back,next=null,day=null){
     if(end<words.length)for(let j=end;j>at+28;j--)if(/[.!?][”"’]?$/.test(words[j-1])){end=j;break}
     chunks.push(words.slice(at,end).join(' '));at=end
    }
-   const data=resume[i]??={part:0,q:0,answers:[]};m.last=i;save();
+   const data=resume[i]??={part:0,q:0,answers:[],version:2};m.last=i;save();
    const tokens=[...raw.matchAll(/\b[A-Za-z]{4,}\b/g)].filter(x=>! /^(?:that|what|with|from|then|were|this|have|will|they|their|there|would|when|could|which|said|some|into|also|them|been|your|about|only)$/i.test(x[0]));
    const unique=[...new Map(tokens.map(x=>[x[0].toLowerCase(),x])).values()].sort((a,b)=>a.index-b.index);
-   const extract=(x,blank=false)=>[raw.slice(0,x.index).trimEnd().split(/\s+/).slice(-6).join(' '),blank?'_____':x[0],raw.slice(x.index+x[0].length).trimStart().split(/\s+/).slice(0,6).join(' ')].join(' ').replace(/ ([,.!?])/g,'$1').trim();
+   const extract=(x,blank=false)=>{if(data.version){const before=raw.slice(0,x.index).split(/(?<=[.!?])\s+/).pop(),after=raw.slice(x.index+x[0].length).split(/(?<=[.!?])\s+/)[0];if((before+after).trim().length>20)return (before.split(/\s+/).slice(-12).join(' ')+(blank?'_____':x[0])+after.split(/\s+/).slice(0,12).join(' ')).trim()}return [raw.slice(0,x.index).trimEnd().split(/\s+/).slice(-6).join(' '),blank?'_____':x[0],raw.slice(x.index+x[0].length).trimStart().split(/\s+/).slice(0,6).join(' ')].join(' ').replace(/ ([,.!?])/g,'$1').trim()}
    const qs=[.13,.39,.63,.85,.51].map((v,k)=>{
-    const x=unique[Math.floor(unique.length*v)],answer=x[0],pool=unique.filter(y=>y!==x).map(y=>y[0]);
-    return {ask:k===4?'Listen and type the missing word.':k<2?'Which word completes the original passage?':'Type the missing word from the text.',line:extract(x,true),answer,options:k<2?mix([answer,...mix(pool).slice(0,2)]):null,proof:extract(x),audio:k===4}
+    const x=unique[Math.floor(unique.length*(data.version?[.08,.27,.51,.72,.91][k]:v))],answer=x[0],pool=unique.filter(y=>y!==x).map(y=>y[0]);
+    const part=chunks.findIndex((_,j)=>chunks.slice(0,j+1).join(' ').length>=raw.slice(0,x.index).trim().replace(/\s+/g,' ').length+1);
+    return {part:Math.max(0,part),ask:k===4?'Listen and type the missing word.':k<2?'Which word completes the original passage?':'Type the missing word from the text.',line:extract(x,true),answer,options:k<2?mix([answer,...mix(pool).slice(0,2)]):null,proof:extract(x),audio:k===4}
    });
    const [ask,answer,...others]=readingChecks[i];
-   qs.splice(2,0,{ask,answer,options:mix([answer,...others]),proof:readingClues[i]});
-   const speech=[0,3,5].map(k=>qs[k].proof.replace(/[^a-zA-Z’' -]/g,' ').replace(/\s+/g,' ').trim());
-   const back=()=>{if(!query&&!unread)p=Math.floor(i/3);save();catalog()};
-   const show=make=>screen(title,back,()=>'<div class="rc">'+make()+'</div>',tr('Gün ','Day ')+day(i)+' · '+(i+1)+'/102');
+   qs.push({ask,answer,options:mix([answer,...others]),proof:readingClues[i]});
+   if(!data.version){qs.splice(2,0,qs.pop())}const speech=(data.version?[0,2,4]:[0,3,5]).map(k=>qs[k].proof.replace(/[^a-zA-Z’' -]/g,' ').replace(/\s+/g,' ').trim());
+   const back=()=>{l=bookLevel(i);if(!query&&!unread)p=Math.floor(rows[l].indexOf(i)/3);save();catalog()};
+   const show=make=>screen(name(i),back,()=>'<div class="rc">'+make()+'</div>',levels[bookLevel(i)]+' · '+label);
    function passage(review=false){
     const line=chunks[data.part];
     show(()=>`<div class="rcTop"><b>${data.part+1} / ${chunks.length}</b>${btn('▷ '+tr('Dinle','Listen'),()=>sound(line))}${btn(tr('Notum','Notes'),note)}</div>
@@ -309,7 +333,7 @@ function study(t,mode,back,next=null,day=null){
     if(!q){show(()=>'<h2>'+tr('Sesli tekrar','Speaking practice')+'</h2><p>'+tr('Metinden üç parçayı sesli tekrar et.','Repeat three excerpts from the text.')+'</p>'+btn(tr('Başla','Start'),()=>oralFinal(speech,finish),'primary'));return}
     const answered=data.answers.length>data.q,ok=data.answers[data.q];
     function check(v){if(answered||!v.trim())return;const good=v.trim().toLowerCase()===q.answer.toLowerCase();voyageLog('Okuma',title,good,['fable',i],null,data.q);data.answers.push(good);data.choice=v;save();quiz();travelCheer(good)}
-    show(()=>`<div class="rcTop"><b>${data.q+1} / 6</b>${btn(tr('Metne bak','Review text'),()=>passage(true))}${q.audio?btn('▷ Listen',()=>sound(q.proof),'primary'):''}</div>
+    show(()=>`<div class="rcTop"><b>${data.q+1} / 6</b>${btn(tr('Metne bak','Review text'),()=>{data.part=qs[data.q].part??0;passage(true)})}${q.audio?btn('▷ Listen',()=>sound(q.proof),'primary'):''}</div>
     <section lang="en"><h2>${esc(q.ask)}</h2>${q.line?'<p>'+esc(q.line)+'</p>':''}
     ${q.options?q.options.map(a=>btn(esc(a),()=>check(a),'outline '+(answered?(a===q.answer?'rcYes':a===data.choice?'rcNo':''):''),answered?'disabled':'')).join(''):answered?'<b class="'+(ok?'rcYes':'rcNo')+'">'+esc(data.choice)+'</b>':'<form id="rcForm"><input required maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="One word" aria-label="Answer"><button class="primary">Check</button></form>'}</section>
     ${answered?'<div role="status"><strong>'+(ok?'✓ '+tr('Doğru','Correct'):'✗ '+tr('Doğru cevap','Correct answer')+' · '+esc(q.answer))+'</strong><p>'+esc(q.line?tr('Metindeki ifade','Original wording')+' · '+q.proof:en?'The passage supports this answer: '+answer+'.':q.proof)+'</p></div>'+btn(data.q===5?tr('Telaffuz →','Speaking →'):tr('Devam →','Next →'),()=>{data.q++;save();quiz()},'primary'):''}`);
@@ -320,9 +344,9 @@ function study(t,mode,back,next=null,day=null){
     state.xpPoints=xp()+points;scores[i]={best:Math.max(n,old),last:n};delete resume[i];
     if(i<100&&!m.read.includes(i))m.read.push(i);
     if(!state.dates.includes(date()))state.dates.push(date());save();
-    show(()=>'<h2>'+tr('Okuma tamamlandı','Reading complete')+'</h2><p>'+n+' / 6 · +'+points+' XP</p>'+(deferred?'<p>'+tr('Sesli tekrar ertelendi.','Speaking practice postponed.')+'</p>':'')+btn(tr('Tekrar çöz','Retry'),()=>read(i))+(i<all.length-1?btn(tr('Sonraki metin','Next reading'),()=>read(i+1),'primary'):'')+btn(tr('Liste','List'),catalog));travelFinish(true,n===6?6:0)
+    show(()=>'<h2>'+tr('Okuma tamamlandı','Reading complete')+'</h2><p>'+n+' / 6 · +'+points+' XP</p>'+(deferred?'<p>'+tr('Sesli tekrar ertelendi.','Speaking practice postponed.')+'</p>':'')+btn(tr('Tekrar çöz','Retry'),()=>read(i))+(bookOrder.indexOf(i)<bookOrder.length-1?btn(tr('Sonraki metin','Next reading'),()=>read(bookOrder[bookOrder.indexOf(i)+1]),'primary'):'')+btn(tr('Liste','List'),catalog));travelFinish(true,n===6?6:0)
    }
-   if(data.answers.length)quiz();else passage()
+   quiz()
   }
   if(Number.isInteger(direct))read(direct);else catalog()
  }
