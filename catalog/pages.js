@@ -28,6 +28,61 @@ const CoursePages=(()=>{
   cuts.push(total);
   return cuts;
  }
+// Overflowing dialogs use the same previous/next controls. Keep the original
+ // elements and listeners alive, including forms and media in progress.
+ function dialogs(){
+  const active=new WeakMap();
+  function update(d){
+   if(!d.open)return;
+   const state=active.get(d)??{index:0};
+   const nav=state.nav;
+   d.classList.remove('pagedModal');
+   d.style.removeProperty('--modal-size');
+   if(nav)nav.hidden=true;
+   const size=d.scrollHeight;
+   if(size<=d.clientHeight+1){state.index=0;d.scrollTop=0;return}
+   const room=Math.min(d.clientHeight,innerHeight-70);
+   const pages=breaks(d,Math.max(90,room-8),size,d.getBoundingClientRect().top-d.scrollTop);
+   if(!nav||!nav.isConnected){
+    const bar=document.createElement('div');
+    bar.className='dialogPages';bar.setAttribute('role','navigation');
+    bar.innerHTML='<button type="button" aria-label="Previous">‹</button><span aria-live="polite"></span><button type="button" aria-label="Next">›</button><button type="button" aria-label="Kapat">×</button>';
+    d.append(bar);state.nav=bar;active.set(d,state);
+   }
+   d.classList.add('pagedModal');
+   const [prev,counter,next,close]=state.nav.children;
+   state.nav.hidden=false;
+   function turn(i){
+    state.index=Math.max(0,Math.min(i,pages.length-2));
+    const start=pages[state.index];
+    d.style.setProperty('--modal-size',(pages[state.index+1]-start+2)+'px');
+    d.scrollTop=start;
+    counter.textContent=(state.index+1)+' / '+(pages.length-1);
+    prev.disabled=!state.index;next.disabled=state.index===pages.length-2;
+   }
+   prev.onclick=()=>turn(state.index-1);next.onclick=()=>turn(state.index+1);
+   close.onclick=()=>d.close();turn(state.index);
+  }
+  const pending=new Set();
+  const schedule=d=>{
+   if(!d||pending.has(d))return;
+   pending.add(d);requestAnimationFrame(()=>{pending.delete(d);update(d)});
+  };
+  new MutationObserver(events=>{
+   for(const e of events){
+    const el=e.target;
+    if(el.closest('.dialogPages'))continue;
+    const d=el.closest('dialog');
+    if(!d){for(const n of e.addedNodes)if(n.matches?.('dialog[open]'))schedule(n);continue}
+    if(e.attributeName==='open'&&d===el&&!d.open){active.get(d)?.nav.remove();active.delete(d);d.classList.remove('pagedModal');continue}
+    if(e.type==='childList'&&e.addedNodes[0]?.className==='dialogPages')continue;
+    if(e.type==='childList'&&active.has(d)&&el!==d.querySelector('.tcTimeline'))active.get(d).index=0;
+    schedule(d);
+   }
+  }).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open','hidden']});
+  const scan=()=>document.querySelectorAll('dialog[open]').forEach(schedule);
+  addEventListener('resize',scan);scan();
+ }
  function attach(root,dock,refresh){
   const header=document.querySelector('header'),view=document.createElement('div'),leaf=document.createElement('div');
   view.className='courseWindow';leaf.className='courseLeaf';
@@ -67,7 +122,7 @@ const CoursePages=(()=>{
    schedule();
   }).observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
   addEventListener('resize',schedule);
-  layout();
+  dialogs();layout();
  }
  return {attach};
 })();

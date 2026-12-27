@@ -8,6 +8,9 @@ const CoursePlus=(()=>{
   school:[48,28,33,16,18,23,15,63,17,53,48,63,18,14,15,31,49,51,33,16,23,24,12,31,27,33,47,18,24,63]
  };
  const social={Gmail:49,WhatsApp:44,Instagram:50,Facebook:52,X:51};
+ const library=[0,1,22,13,19,58,16,62,56,28,12,2,11,5,34,23,18,60,26,5,12,61,23,13,19,24,48,13,53,39,23,30,10,62,5,40,13,29,52,44,10,55,23,54,49,52,50,28,25,54,12,48,22,24,33,63,51,12,49,25];
+ const clinics=[17,11,9,21,27,58,11,53,13,34,49,30,36,58,8,36,53,40,39,34,13,16,36,58,34,13,32,35,12,12,35,28,61,34,28,49];
+ const field=i=>i<60?library[i]:i<72?34:[40,43,41,52,40,41,46,43,52,42,55,42][i-72];
  const books=[11,14,8,61,5,5,6,5,11,0,8,0,5,56,25,57,13,33,17,34,27,16,55,16,58,39,9,10,8,24,10,4,27,10,27,15,13,33,24,48,33,39,5,52,61,59,15,0,1,9,55,33,15,54,61,33,55,16,3,33,27,33,16,33,15,54,45,60,36,17,33,28,12,56,56,8,9,56,28,54,8,48,12,10,22,62,11,16,11,17,54,2,40,16,33,39,28,16,5,11,5,1];
  const excerpts={
   medical:[34,34,35,34,32,37,38,32,34,30,37,30],software:[40,40,40,43,41,40,43,41,52,42,42,43],
@@ -25,12 +28,18 @@ const CoursePlus=(()=>{
   }
  }
  function rule([a,b,c]){
-  const hint=/^(can|could|would|may|might|must|should|will)\b/.test(b)?'Kip belirtecinden hemen sonra fiilin yalın biçimi gelir.':
+  const hint=/^used to /.test(b)?'Geçmişte düzenli yapılan bir eylemi used to ve fiilin yalın biçimiyle anlat.':
+   /^(?:am|is|are) going to /.test(b)?'Planı belirtmek için be going to yapısının ardından fiilin yalın biçimini kullan.':
+   /^(?:am|is|are|was|were) \w+ing\b/.test(b)?'Devam eden eylemi be ve -ing biçimiyle kur. Zamanı be fiili gösterir.':
+   /^(can|could|would|may|might|must|should|will)\b/.test(b)?'Kip belirtecinden hemen sonra fiilin yalın biçimi gelir.':
    /^(has|have|had)\s/.test(b)&&!/^has (a|two)\b/.test(b)?'Perfect yapısında yardımcı fiilden sonra asıl fiilin üçüncü biçimini ara.':
    /^(?:is|are|was|were) \w+ed\b/.test(b)?'Edilgen yapıda özne eylemden etkilenir. Yardımcı fiilin zamanına dikkat et.':
    /^(?:when|while|after|before|until|once|as) /.test(c)?'Sondaki yan cümle eylemin zamanını belirtiyor.':
    /\b(?:to|of|for|on|about|with|by)$/.test(b)?'Ortadaki ifadenin sonundaki edatı kendinden sonra gelen grupla birlikte oku.':
-   /\w+ed\b/.test(b.split(' ')[0])?'Düzenli fiilin geçmiş zamanını -ed ekinden tanıyabilirsin.':
+   !/^need\b/.test(b)&&/\w+ed\b/.test(b.split(' ')[0])?'Düzenli fiilin geçmiş zamanını -ed ekinden tanıyabilirsin.':
+   /^(?:is|are|am|was|were)$/.test(b)?'Be fiilinin biçimini özneye ve cümlenin zamanına göre seç.':
+   /^(?:took|left|readied|saw|met|sent|gave|came|went|got|found|sat|bought|kept|lost|made|began|sold|said|won|wrote|fell|broke|grew|spent|ran|brought|built|chose|had)\b/.test(b)?'Düzensiz fiilin geçmiş zaman biçimine dikkat et. Bu biçim özneye göre değişmez.':
+   /^[a-z]+s\b/.test(b)?'Geniş zamanda üçüncü tekil şahısla kullanılan fiilin sonundaki -s ekine dikkat et.':
    'Önce özneyi bul. Sonra öznenin ne yaptığına veya nasıl bir durumda olduğuna bak.';
   return hint+' “'+a+'” → “'+b+'”';
  }
@@ -61,8 +70,8 @@ const CoursePlus=(()=>{
   if(t.icon!=null)return t.icon;
   if(t.g)return excerpts[t.g][t.l*(['core','ear'].includes(t.g)?3:2)+t.i];
   if(t.group==='social')return social[t.title.split(' ')[0]]??48;
-  if(t.group==='story')return /fox/i.test(t.title)?0:/cat\b/i.test(t.title)?1:/sea|ocean/i.test(t.title)?11:24;
+  if(t.group==='story')return library[t.i];
   return oldIcons[t.group]?.[t.i]??27;
  }
- return {stories,briefs,tile,picture,book:i=>i>=102?stories[i-102].icon:books[i]};
+ return {stories,briefs,tile,picture,field,clinics,book:i=>i>=102?stories[i-102].icon:books[i]};
 })();

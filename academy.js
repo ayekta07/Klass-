@@ -135,7 +135,7 @@ const Academy=(()=>{
   }
   function quiz(){
     const hidden=parts.map((part,j)=>j===at?part.replace(key,'_____'):part).join(' ');
-    const options=[...new Set([key,...readings.filter(x=>x!==r).map(x=>x.text.match(/[A-Za-z]{3,}/g)?.at(-1)),...parts.map(s=>s.replace(/[^a-zA-Z'-]/g,''))].filter(x=>x&&x.length>1))].filter((x,j,a)=>a.findIndex(y=>x.toLowerCase()===y.toLowerCase())===j).slice(0,3);
+    const options=r.original?[key,...mix(readings.filter(x=>x.original&&x!==r&&!line.toLowerCase().includes(x.key.toLowerCase())).map(x=>x.key)).slice(0,2)]:[...new Set([key,...readings.filter(x=>x!==r).map(x=>x.text.match(/[A-Za-z]{3,}/g)?.at(-1)),...parts.map(s=>s.replace(/[^a-zA-Z'-]/g,''))].filter(x=>x&&x.length>1))].filter((x,j,a)=>a.findIndex(y=>x.toLowerCase()===y.toLowerCase())===j).slice(0,3);
     let locked=false;
     function check(b,x){
       if(locked)return;locked=true;const ok=x===key;
@@ -257,7 +257,7 @@ function study(t,mode,back,next=null,day=null){
      if(part==='terms')return `<h2>Kelimeleri tanı</h2>${glossary(t)}${btn('Kendini dene →',advance,'primary')}`;
      if(Number.isInteger(part)){
        const [en,tr]=t.words[order[part]];
-       return ask(t.context?sentence(t)+' → '+en:en,t.words.map(w=>w[1]),tr,en+' — '+tr);
+       return ask(t.context?sentence(t)+' → '+en:t.group==='words'?t.title+' → '+en:en,t.words.map(w=>w[1]),tr,en+' — '+tr);
      }
      if(part==='rule')return `<h2>${t.passage?'Metinde gör':'Kuralı keşfet'}</h2>${t.passage?`<p lang="en">${esc(t.passage)}</p><details><summary>Türkçesi</summary>${esc(t.translation)}</details>`:''}${note(t)}${btn('Kuralı uygula →',advance,'primary')}`;
      if(part==='grammar'){
@@ -352,7 +352,7 @@ function study(t,mode,back,next=null,day=null){
   const size=pageSize(),all=anthology.concat(extraReadings,CoursePlus.stories.map(r=>[r.title,[r.text]]));
   const rows=levels.map((_,l)=>[...texts('core',l).filter(r=>!r.original),...bookOrder.slice(l*57,l*57+57)]);
   const done=i=>typeof i==='object'?finished(i):!!scores[i];
-  const name=i=>typeof i==='object'?i.title:all[i][0].toLowerCase().replace(/(^|\s)[a-z]/g,x=>x.toUpperCase());
+  const name=i=>typeof i==='object'?i.title:i>=102?all[i][0]:all[i][0].toLowerCase().replace(/(^|\s)[a-z]/g,x=>x.toUpperCase());
   let l=Number.isInteger(direct)?bookLevel(direct):0,p=direct==null?0:Math.floor(rows[l].indexOf(direct)/size);
   function open(i){if(typeof i==='object')reading('core',i.l,i.i,catalog);else read(i)}
   function catalog(){

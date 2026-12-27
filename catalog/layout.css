@@ -99,3 +99,65 @@ body #app .launch .classLaunch{color:white!important}
  #app #academy:has(.rcShelf) h1{display:none}
  #app #academy .rcShelf>div:first-child button{padding:3px!important}
 }
+body dialog[open]{overflow:hidden!important;overscroll-behavior:none;scroll-behavior:auto!important}
+body dialog.pagedModal[open]{box-sizing:border-box;height:var(--modal-size)!important;min-height:0!important;max-height:calc(100dvh - 62px)!important;bottom:52px!important}
+body dialog[open] .dialogPages:not([hidden]){
+ display:flex!important;position:fixed;inset:auto 0 4px;margin:auto;align-items:center;justify-content:center;gap:9px;width:max-content;max-width:99vw;
+ background:#243451;color:#fff;padding:5px 8px;z-index:999;border-radius:24px;font-size:14px;box-shadow:0 2px 12px #10172733
+}
+body dialog[open] .dialogPages[hidden]{display:none!important}
+body dialog[open] .dialogPages button{box-sizing:border-box;min-height:34px!important;min-width:42px!important;width:auto!important;height:34px!important;font:600 21px/1 sans-serif!important;padding:0 9px!important;margin:0!important;background:#425c88!important;color:white!important;border:1px solid #879ebc!important;border-radius:18px!important}
+body dialog[open] .dialogPages button:disabled{opacity:.45}
+body #guide[open] :is(.guideCopy,#guideProfile,#guideTour,.travelLayout,.travelLayout>section){overflow:visible!important;max-height:none!important;height:auto;flex:none}
+body #guide.touring[open]:not(.pagedModal){height:auto}
+body #guide.touring .travelLayout{grid-template-rows:auto}
+body #app .littleIntro .littleLevels:has(.lessonArt){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr))!important;gap:8px;margin:10px 0}
+body #app .littleIntro .littleLevels .littleLevel:has(.lessonArt){margin:0;min-height:0!important;height:auto!important;gap:8px}
+body #app .littleIntro .littleLevel .lessonArt{width:48px!important;height:48px!important}
+body #app .littleIntro .littleLevel strong{font-size:16px}
+body #app .littleIntro .littleLevel strong small{display:block;font-size:12px}
+body #app .littleIntro .littleLevel>span:last-child{font-size:18px}
+body #app .category-feature>.lessonArt{float:left;margin:3px 12px 4px 0;width:50px!important;height:50px!important}
+body #app .earHead h1 .lessonArt{margin-right:9px;width:48px!important;height:48px!important}
+body #app .launch .dailyTag:has(.lessonArt){display:flex;align-items:center;gap:4px;justify-content:flex-start}
+body #app .dailyTag .lessonArt{width:clamp(22px,3.5dvh,36px)!important;height:clamp(22px,3.5dvh,36px)!important;border-radius:7px}
+body #app .dailyTag .dailyName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body #app #academy .rcShelf .courseFilters:has(>:nth-child(4)){display:grid;grid-template-columns:1.3fr 1.15fr .8fr .8fr}
+body #app #academy .courseFilters:has(>:nth-child(4))>*{width:100%}
+@media(max-width:365px){
+ body #app #academy .rcShelf .courseFilters:has(>:nth-child(4)){grid-template-columns:1fr 1fr}
+}
+body #app .category-feature:has(.lessonArt){grid-template-columns:auto minmax(0,1fr) auto;gap:4px 8px}
+body #app .category-feature .lessonArt{grid-row:1/4;grid-column:1;margin:0}
+body #app .category-feature:has(.lessonArt) :is(.eyebrow,h2,p){grid-column:2}
+body #app .category-feature:has(.lessonArt) .primary{grid-column:3;grid-row:1/4;max-width:10em}
+body #app #academy .rcShelf .courseFilters select{max-width:none!important}
+body #app #academy .rcShelf .courseFilters:has(>:nth-child(4))>*{width:100%!important;max-width:none!important}
+body #app #academy .rcShelf button.rcTile{margin:0}
+body #app .cover:has(.lessonArt){display:grid;place-items:center}
+body #app #academy .rcShelf .rcTop button[aria-label]{padding-inline:16px!important}
+body #app .launch>.studyBar .classLaunch{color:white!important}
+@media(max-width:430px){
+ body #app .category-feature:has(.lessonArt) .primary{grid-column:2/-1;grid-row:auto;max-width:none}
+ body #app .category-feature:has(.lessonArt) :is(.eyebrow,h2,p){grid-column:2/-1}
+}
+@media(max-height:480px){
+ body #accountOverlay{overflow:hidden;padding:5px}
+ body #accountOverlay .accountCard{display:grid;padding:9px 14px;gap:4px;grid-template-columns:1fr 1fr}
+ body #accountOverlay .accountCard>*:not(#accountClose,#accountGuest,#googleLogin){grid-column:1/-1;margin:0}
+ body #accountOverlay .accountCard .eyebrow{display:none}
+ body #accountOverlay .accountCard h1{font-size:18px}
+ body #accountOverlay .accountCard p{font-size:12px;line-height:1.2}
+ body #accountOverlay .accountCard button{min-height:32px;padding:4px 6px;font-size:13px;white-space:normal;margin:0}
+ body #accountOverlay .accountCard :is(input,label){font-size:13px;min-height:28px;padding:2px}
+ body #accountOverlay #localProfile{gap:4px}
+ body #accountOverlay #accountGuest{grid-area:4/2}
+ body #accountOverlay #googleLogin{grid-area:4/1}
+}
+@media(max-height:380px){
+ body #app #academy:has(.rcShelf) .studyHead{margin:0}
+ body #app #academy .rcShelf .rcTop button{min-height:28px;padding-block:2px!important}
+ body #app #academy .rcShelf{gap:2px}
+ body #app #academy .rcShelf button.rcTile{padding-block:3px!important}
+ body .courseWindow main#app{padding-block:4px!important}
+}
