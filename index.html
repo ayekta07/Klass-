@@ -30,7 +30,7 @@ document.documentElement.classList.add('starting');
 try{if(localStorage.getItem('tikTheme')==='night')document.documentElement.classList.add('dim')}catch{}
 function showTik(){document.getElementById('tkIntro')?.remove();document.documentElement.classList.remove('starting','dim')}
 window.addEventListener('DOMContentLoaded',()=>setTimeout(showTik,20000),{once:true})
-</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="app-version" content="1.24.3"><title>TikLiona | Ücretsiz İngilizce Öğren · A1–C2 Hikâyeler</title>
+</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="app-version" content="1.25.0"><title>TikLiona | Ücretsiz İngilizce Öğren · A1–C2 Hikâyeler</title>
 <meta name="description" content="İngilizce seviyeni bul, Türkçe çevirili hikâyeler oku ve kelime eşleştir. A1’den C2’ye dinleme, gramer, tıp ve yazılım İngilizcesi derslerini ücretsiz dene.">
 <link rel="canonical" href="https://tikliona.site/">
 <!-- discovery:head --><style id="winterLessons27">
@@ -2427,6 +2427,58 @@ body #midnight27 button#end27{
  @keyframes rise27{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
 }
 html:has(#midnight27[open]),html:has(body.winter27 .launch){scrollbar-gutter:auto}
+html:has(body[data-sky]){scrollbar-gutter:auto}
+body[data-sky]{background:linear-gradient(160deg,var(--whaze),var(--wpaper) 54%,var(--wleaf)) fixed!important;color:var(--wink);--night-bg:var(--wpaper);--night-ink:var(--wink)}
+body[data-sky] header{background:var(--wdeep)!important;border-color:var(--wedge)!important}
+body[data-sky] #app .launch .welcomeStrip{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(var(--wsky),var(--whaze))!important;border:1px solid var(--wedge)!important}
+#horizon{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1;background:linear-gradient(95deg,transparent 15%,#14263474 43%,#14263495)}
+#horizon i{position:absolute;right:6%;top:11%;width:clamp(33px,6vh,78px);aspect-ratio:1;background:#ffdfa0;border-radius:100%;box-shadow:0 0 36px #ffe1958c;opacity:.73}
+body[data-sky="3"] #horizon i{background:transparent;box-shadow:inset -10px -5px #ffedbf;transform:rotate(23deg)}
+#horizon:before,#horizon:after{content:"";position:absolute;inset:0;background:var(--whill);clip-path:polygon(0 47%,10% 28%,38% 83%,61% 54%,75% 73%,93% 37%,100% 55%,100% 100%,0 100%);opacity:.82}
+#horizon:after{background:hsl(var(--wh) 29% 29%);clip-path:polygon(0 84%,22% 68%,43% 92%,63% 76%,85% 86%,100% 53%,100% 100%,0 100%)}
+#horizon b{position:absolute;inset:0;background:radial-gradient(ellipse at 57% 50%,#112735b5,transparent 66%)}
+body[data-sky] #app .welcomeStrip :is(#hereHello,em){color:#fffbef!important;text-shadow:0 1px 4px #193445}
+body[data-sky] #app .welcomeStrip>button{background:#224457!important;color:#f3f8f9!important;border-color:#f6e0b9a8!important}
+body[data-sky] #app .launch .categoryGrid .dailyTile .categoryTile,body[data-sky] #app :is(#academy,.rc,.ear,.lise-intro,#clinic,.littleIntro,.studyCards,.studyActions) :is(.studyCard,.rcTile,.studyQuote,.box,.medcard,.lise-card,.littleLevel,.studyTerms>div),body[data-sky] #app :is(.category-feature,.grammarCard,.studyHead,.rcText,.embeddedText){
+ background:var(--wdeep)!important;border-color:var(--wedge)!important;color:var(--wink)!important;box-shadow:0 2px 6px #2039560a!important}
+body[data-sky] #app .launch .categoryGrid .dailyTile:nth-child(3n+2){--offset:28}
+body[data-sky] #app .launch .categoryGrid .dailyTile:nth-child(3n){--offset:-28}
+body[data-sky] #app .launch .categoryGrid .dailyTile .categoryTile{background:linear-gradient(123deg,var(--wdeep),hsl(calc(var(--wh) + var(--offset,0)) 28% var(--light,91%)))!important}
+body.night[data-sky]{--light:21%}
+body[data-sky] #app .launch .categoryGrid .dailyTile .categoryTile :is(strong,small),body[data-sky] #app #academy :is(h1,h2,.studyTerms strong,.studyCard strong,.studyCard small,.studyQuote strong,.studyQuote p){color:var(--wink)!important}
+body[data-sky] #app .launch .dailyTile .dailyTag,body[data-sky] #app .launch .utilityTile,body[data-sky] #app .launch>.studyBar>button:not(.classLaunch):not(#diaryKey):not(#dreamKey),body[data-sky] #app #academy :is(.studyQuote,.studyHead button,.studyTerms button){background:var(--wleaf)!important;color:var(--wink)!important;border-color:var(--wedge)!important}
+body[data-sky] #app .launch>.studyBar:has(#dreamKey){grid-template-columns:repeat(12,minmax(0,1fr))!important}
+body[data-sky] #app .launch>.studyBar:has(#dreamKey)>button{grid-column:span 3!important;min-width:0}
+body[data-sky] #app .launch>.studyBar:has(#dreamKey) :is(.classLaunch,#diaryKey,#dreamKey){grid-column:span 4!important;grid-row:1!important;color:white!important;font-weight:650;background:#36576a!important;padding-inline:2px!important}
+body[data-sky] #app .launch>.studyBar:has(#dreamKey) #dreamKey{grid-column:9/13!important;background:#504a75!important;border:1px solid #817ba6!important}
+body[data-sky] #app .launch>.studyBar:has(#dreamKey) #diaryKey{grid-column:5/9!important;background:#32655f!important}
+body[data-sky] #app .launch>.studyBar .classLaunch{overflow:hidden;text-overflow:ellipsis}
+body[data-sky] #app .themeHeading{flex-wrap:wrap;gap:5px}
+#weatherLabel{font-size:13px}
+@media(max-width:640px){#weatherLabel{display:none}body #app #themeSwitch button{font-size:11px!important;padding-inline:4px!important}body #app #themeSwitch svg,#diaryKey svg{display:none}}
+body dialog#nightTales[open]{display:block!important;margin:auto!important;inset:0!important;box-sizing:border-box;padding:clamp(14px,3.5vh,32px)!important;width:min(94vw,435px)!important;max-height:94dvh!important;border-radius:28px!important;border:1px solid #716c92!important;background:radial-gradient(ellipse at 50% 20%,#383858,transparent 48%),#16192e!important;color:#f2effd!important;text-align:center;overflow:auto}
+#nightTales::backdrop{background:#080e21cc;backdrop-filter:blur(5px)}
+#nightTales .ntTop,#nightTales .ntKeys{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#nightTales .ntKeys{justify-content:center;margin:2vh 0}
+body #nightTales :is(select,button){width:auto;min-width:0;max-width:100%;border:1px solid #77789980!important;color:#f6f3ff!important;background:#303452!important;border-radius:18px;padding:10px 14px;font:600 15px system-ui;min-height:43px;cursor:pointer}
+#nightTales #ntPlay{background:#e5dcfd!important;color:#25243f!important;min-width:128px}
+#nightTales .ntMoon{width:min(13vh,96px);aspect-ratio:1;margin:1vh auto 3vh;border-radius:50%;box-shadow:inset -20px -10px #ffe6b1,13px 10px 34px #ffc95325;transform:rotate(17deg)}
+#nightTales #ntList{width:100%;font:600 clamp(17px,4vw,22px) Georgia,serif;margin:10px 0;text-align:center}
+#nightTales :is(small,strong,#ntType,#ntStatus,#ntSource){color:#d4cee9!important}
+#ntSeek{width:100%;accent-color:#e7c798;padding:0}
+#ntSource{display:block;font-size:12px;margin-top:2vh}
+#ntStatus{font-size:13px}
+@media(max-height:600px){#nightTales .ntMoon{display:none}}
+body[data-sky] #app #academy :is(.studyCard,.studyQuote,.studyHead,.studyTerms>div,.box:not(button)),body[data-sky] #app :is(.lise-card,.medcard,.littleLevel,.pairLevels button,.writeDeck button,.rcTile,.ccards button):not(.correct,.wrong,.selected){background:var(--wpaper)!important;color:var(--wink)!important;border-color:var(--wedge)!important}
+body[data-sky] #app #academy .studyCards .studyCard{background:var(--wleaf)!important;border-inline-start:4px solid var(--whill)!important}
+body[data-sky] #app #academy :is(.studyTerms,.studyQuote,.studyCard,.studyHead,.box) :is(p,small,span,strong):not(button *){color:var(--wink)}
+body[data-sky] #app #academy .studyTerms button{border:1px solid var(--whill)!important}
+body[data-sky] #app .launch .dailyTile:nth-child(n) .categoryTile{background-image:linear-gradient(130deg,var(--wdeep),hsl(calc(var(--wh) + var(--offset,0)) 26% var(--light,91%)))!important}
+body[data-sky] #app .launch>.studyBar:has(#dreamKey){grid-template-columns:repeat(15,minmax(0,1fr))!important;column-gap:3px}
+body[data-sky] #app .launch>.studyBar:has(#dreamKey) .classLaunch{grid-column:1/6!important}
+body[data-sky] #app .launch>.studyBar:has(#dreamKey) #diaryKey{grid-column:6/11!important}
+body[data-sky] #app .launch>.studyBar:has(#dreamKey) #dreamKey{grid-column:11/16!important}
+@media(max-width:460px){body[data-sky] #app .launch>.studyBar:has(#dreamKey)>button{font-size:clamp(10px,2.85vw,12px);padding-inline:0;line-height:1.17}body[data-sky] #app .launch>.studyBar #packKey{font-size:clamp(9px,2.65vw,12px)}}
 </style><script src="listening-data.js?v=1.6.0"></script>
 <script src="travellers.js?v=1.23.2"></script>
 <link rel="stylesheet" href="academy.css?v=1.21.0">
@@ -2750,7 +2802,7 @@ function scheduleWinter(){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleWinter()});
 window.addEventListener('pageshow',scheduleWinter);
 function changeTheme(night){
- state.nightMode=night;
+ state.worldMode='fixed';state.nightMode=night;World.sync();
  save();
  ea('dayMode').setAttribute('aria-pressed',String(!night));
  ea('nightMode').setAttribute('aria-pressed',String(night));
@@ -3025,7 +3077,7 @@ function settingsHome(){
     save();syncWinter();if(state.winter27)welcomeGuide();else stop()};
   ea('themeSwitch').append(seasonal);syncWinter()
  }
- ea('appVersion').textContent='Sürüm '+document.querySelector('meta[name="app-version"]').content;
+ World.settings();ea('appVersion').textContent='Sürüm '+document.querySelector('meta[name="app-version"]').content;
  const build=document.documentElement.dataset.build;
  ea('appBuild').textContent=build?'Kod '+build.slice(0,7):'Yerel önizleme';
  if(build)window.checkRelease?.(ea('releaseStatus'));
@@ -5033,7 +5085,7 @@ ${Academy.shortcuts()}<section class="categoryHub" aria-label="Kategoriler"><div
  const diary=document.createElement('button');diary.id='diaryKey';diary.setAttribute('aria-haspopup','dialog');
  diary.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="M18 14v7H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8M7 3v18M11 14l1-4 7-7 3 3-7 7z"/></svg>'+(englishMode?'My diary':'Günlüğüm');
  diary.onclick=()=>window.openDiary();timeKey.parentElement.querySelector('.classLaunch').after(diary);
- Academy.reminder();
+ World.home();Academy.reminder();
  ea('hereHello').textContent=state.profileName?'Hoş geldin, '+state.profileName+'!':'TikLiona’ya hoş geldin!';addWish27(ea('hereHello'))
 }
 
@@ -5517,7 +5569,92 @@ const holiday27=(()=>{
  return {sync,mount}
 })();
 
-setCompanion();dailyVisit();applyView();scheduleWinter();launchHome()
+const World=(()=>{
+ const en=englishMode,L=(tr,eng)=>en?eng:tr
+ const stories=[
+["The Moon in the Well",0,"On a quiet night, Nasreddin Hodja walked to the well. Down in the water he saw a small, bright moon. The poor moon had fallen in. He ran home for a rope and a hook. He lowered the hook into the water. It caught on a stone. Nasreddin pulled, and pulled a little harder. Suddenly the hook slipped free. He landed on his back in the soft grass. Above him, the moon shone in the sky. He smiled. It had been hard work, but he had put the moon back where it belonged."],
+["The Lion and the Mouse",1,"A lion was sleeping in the shade of a tree. A little mouse ran over his paw and woke him. The lion lifted his paw, then gently let the mouse go. A few days later, a low cry came from the forest. The mouse followed the sound. The lion was caught in a net. The mouse sat beside him and began to bite through the ropes. One by one, the knots fell away. At last the lion stretched his legs and stood up. The two friends walked home together in the evening light."],
+["Haste Makes Waste",2,"Haste makes waste. In a little shop by the sea, a potter made blue cups. One morning she was in a hurry. She packed the cups while the paint was still wet. When she opened the box, every cup had a little blue mark from its neighbor. She washed them and painted them all again. This time she put them by the window. She made a cup of tea and watched the boats sail past. By the time her tea was gone, the cups were dry. A little patience had saved her a lot of work."],
+["Forty Stars",0,"A thin silver moon rose over the village. Nasreddin Hodja was sitting outside with a neighbor. They watched the new moon climb above the trees. The neighbor wondered what happened to the old moon each time a new one came along. Nasreddin looked at the sky for a long moment. Then he smiled and told his friend that the old moon was cut into forty stars. The two men leaned back on the garden wall. All around the little silver moon, the stars were beginning to shine."],
+["The North Wind and the Sun",1,"A traveler crossed a hill in a warm brown coat. High above him, the North Wind and the Sun decided to see who could make him take it off. The wind tried first. He blew through the trees and across the road. The harder he blew, the tighter the traveler held his coat. At last the wind grew tired and rested. The sun came out from behind a cloud. Warm light fell on the hill. The traveler smiled, took off his coat, and carried it over his arm. Gentle warmth had done what great strength could not."],
+["A Stitch in Time",2,"A stitch in time saves nine. One evening, a boy noticed a small hole in the pocket of his favorite jacket. He found a needle and a little green thread. His grandmother showed him how to make one tiny stitch. Then he made another by himself. The next morning he went to the beach. He found a smooth stone, a white shell, and a piece of blue glass. He put them all in his pocket. When he reached home, every treasure was still there. Two little stitches had kept them safe."]
+]
+ const sources=[['The Turkish Jester · George Borrow',16244],['The Æsop for Children',19994],['A Dictionary of English Proverbs · T. Preston',39281]]
+ const names=[L('Nasrettin Hoca','Nasreddin Hodja'),L('Ezop · Fabl','Aesop · Fable'),L('Atasözü','Proverb')]
+ const seasons=[['Kış','Winter',204],['İlkbahar','Spring',151],['Yaz','Summer',184],['Sonbahar','Autumn',29]]
+ function sync(){
+ const now=new Date(Date.now()),h=now.getHours(),i=Math.floor((now.getMonth()+1)%12/3),season=seasons[i],auto=state.worldMode!=='fixed'
+ const phase=h<6||h>=21?3:h<9?0:h<17?1:2
+ if(auto)state.nightMode=phase===3
+ const dark=!!state.nightMode,p=auto?phase:dark?3:1,b=document.body
+ b.classList.toggle('night',dark);b.dataset.season=i;b.dataset.sky=p
+ try{localStorage.tikTheme=dark?'night':'day'}catch{}
+ let hue=season[2],sky=[['#d7e6ef','#f7dcc6'],['#c1dfeb','#ecf3e9'],['#d9cde3','#f5d0ad'],['#132139','#394568']][p]
+ const vars={h:hue,sky:sky[0],haze:sky[1],paper:dark?'#182736':'hsl('+hue+' 26% 96%)',ink:dark?'#e0ebf2':'#23384a',leaf:dark?'#263c4c':'hsl('+hue+' 30% 89%)',edge:dark?'#41596e':'hsl('+hue+' 20% 77%)',deep:dark?'#152330':'#f8faf9',hill:'hsl('+hue+' 25% '+(dark?'26%':'57%')+')'}
+ for(const [k,v] of Object.entries(vars))b.style.setProperty('--w'+k,v)
+ const badge=ea('weatherLabel')
+ if(badge)badge.textContent=season[en?1:0]+' · '+(en?['Dawn','Day','Dusk','Night']:['Sabah','Gündüz','Akşam','Gece'])[p]
+ for(const [id,v] of [['dayMode',!auto&&!dark],['nightMode',!auto&&dark],['worldAuto',auto]])ea(id)?.setAttribute('aria-pressed',String(v))
+ }
+ function home(){
+ const strip=app.querySelector('.welcomeStrip')
+ strip.insertAdjacentHTML('afterbegin','<span aria-hidden="true" id="horizon"><i></i><b></b><em></em></span>')
+ const bar=app.querySelector('.launch>.studyBar')
+ const btn=document.createElement('button');btn.id='dreamKey';btn.dataset.language='';btn.textContent='☾ '+L('Rüya Modu','Dream mode');btn.onclick=dream
+ bar.append(btn)
+ const tool=document.createElement('button');tool.id='packKey';tool.className='packDoor';tool.dataset.language='';tool.textContent=L('Çevrimdışı','Offline');tool.onclick=()=>location.assign('pocket.html')
+ bar.append(tool)
+ sync()
+ }
+ function settings(){
+ const a=document.createElement('button');a.id='worldAuto';a.dataset.language='';a.textContent=L('Otomatik','Auto');a.onclick=()=>{state.worldMode='auto';sync();save()}
+ ea('themeSwitch').prepend(a)
+ ea('themeSwitch').insertAdjacentHTML('afterend','<small id="weatherLabel" data-language></small>')
+ sync()
+ }
+ function dream(){
+ stop();welcomePending=false
+ const d=document.createElement('dialog');d.id='nightTales';d.dataset.language='';d.setAttribute('aria-labelledby','dreamTitle')
+ d.innerHTML=`<div class="ntTop"><strong id="dreamTitle">☾ ${L('Rüya Modu','Dream mode')}</strong><button id="ntX" aria-label="${L('Kapat','Close')}">×</button></div>
+ <div class="ntMoon" aria-hidden="true"></div><div id="ntType"></div>
+ <select id="ntList" aria-label="${L('Hikâye seç','Choose story')}">${stories.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')}</select>
+ <div id="ntStatus" role="status"></div>
+ <input type="range" id="ntSeek" min="0" max="1000" value="0" aria-label="${L('Konum','Seek')}"><div class="ntTop"><small id="ntTime">0:00</small><small id="ntTotal">–:––</small></div>
+ <div class="ntKeys"><button id="ntPrev" aria-label="${L('Önceki','Previous')}">❮</button><button id="ntPlay"></button><button id="ntNext" aria-label="${L('Sonraki','Next')}">❯</button></div>
+ <div class="ntTop"><select id="ntRate" aria-label="${L('Hız','Speed')}">${[.75,.9,1,1.1].map(n=>'<option '+(n===1?'selected':'')+' value="'+n+'">'+n+'×</option>').join('')}</select>
+ <select id="ntEnd" aria-label="${L('Uyku zamanlayıcısı','Sleep timer')}"><option value="one">${L('Tek hikâye','One story')}</option><option value="all">${L('Tümünü dinle','Play all')}</option>${[5,10,20].map(n=>'<option value="'+n+'">'+n+' '+L('dk','min')+'</option>').join('')}</select></div>
+ <a target="_blank" rel="noopener" id="ntSource"></a><audio preload="metadata"></audio>`
+ document.body.append(d);d.showModal()
+ const a=d.querySelector('audio'),list=ea('ntList'),play=ea('ntPlay'),status=ea('ntStatus'),seek=ea('ntSeek'),end=ea('ntEnd'),rate=ea('ntRate')
+ let timer,left=6,idx=0
+ const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+ function label(){play.textContent=a.paused?L('▷ Dinle','▷ Play'):L('Ⅱ Duraklat','Ⅱ Pause')}
+ function tick(){if(!d.open)return;ea('ntTime').textContent=fmt(a.currentTime);ea('ntTotal').textContent=isFinite(a.duration)?fmt(a.duration):'–:––';seek.value=a.duration?1000*a.currentTime/a.duration:0;label()}
+ function clock(){clearTimeout(timer);timer=0;if(+end.value&&!a.paused)timer=setTimeout(()=>{a.pause();status.textContent=L('İyi geceler','Good night');timer=0},+end.value*60000)}
+ function fail(){if(d.open)status.textContent=L('Kayıt açılamadı. Bağlantını kontrol et.','Audio unavailable. Check your connection.')}
+ function start(){a.playbackRate=+rate.value;status.textContent='';a.play().catch(e=>{if(e.name!=='AbortError')fail()})}
+ function pick(i,run){
+ idx=(i+stories.length)%stories.length;list.value=idx
+ const [name,k]=stories[idx],source=ea('ntSource')
+ ea('ntType').textContent=names[k]+'  ·  '+(idx+1)+' / '+stories.length
+ source.textContent=L('Uyarlama · ','Adapted from · ')+sources[k][0];source.href='https://www.gutenberg.org/ebooks/'+sources[k][1]
+ status.textContent='';a.src='narration/atlas/dream-'+idx+'.mp3';a.volume=appVolume();tick();if(run)start()
+ }
+ a.onloadedmetadata=a.ontimeupdate=a.onpause=tick;a.onplay=()=>{tick();if(!timer)clock()};a.onerror=fail
+ a.onended=()=>{if(d.open&&(+end.value||end.value==='all'&&--left>0))pick(idx+1,true);else{left=stories.length;status.textContent=L('İyi geceler','Good night');tick()}}
+ play.onclick=()=>a.paused?start():a.pause();seek.oninput=()=>{if(a.duration)a.currentTime=a.duration*seek.value/1000}
+ list.onchange=()=>pick(+list.value,!a.paused);rate.onchange=()=>a.playbackRate=+rate.value;end.onchange=()=>{left=stories.length;clock()}
+ ea('ntPrev').onclick=()=>pick(idx-1,true);ea('ntNext').onclick=()=>pick(idx+1,true)
+ d.onkeydown=e=>e.stopPropagation();ea('ntX').onclick=()=>d.close()
+ d.onclose=()=>{clearTimeout(timer);a.pause();a.removeAttribute('src');a.load();d.remove()}
+ pick(0,false)
+ }
+ setInterval(sync,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})
+ window.addEventListener('offline',async()=>{if(app.querySelector('.launch')&&!document.querySelector('dialog[open]')&&window.caches&&await caches.match('pocket.html'))location.assign('pocket.html')})
+ return {home,settings,sync}
+})()
+
+World.sync();setCompanion();dailyVisit();applyView();scheduleWinter();launchHome()
 ;(function(){
 const el=id=>document.getElementById(id),box=el('guide'),out=el('guideReply'),input=el('guideText');
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').trim();

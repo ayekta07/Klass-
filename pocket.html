@@ -1,0 +1,50 @@
+<!doctype html><html lang="tr"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>TikLiona · Çevrimdışı</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--bg,#edf3f2);color:var(--ink,#203d45);font:16px/1.45 system-ui;--face:#fff;--soft:#dceae9;--action:#276661}
+body.dark{--bg:#141e2d;--face:#213143;--soft:#2c4358;--ink:#e6effa;--action:#335c62}
+main{margin:auto;max-width:680px;padding:clamp(10px,3vh,24px) 14px}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:7px}
+button,a{font:inherit;font-size:15px;font-weight:600;color:inherit;cursor:pointer;padding:10px;background:var(--soft);border:none;border-radius:14px;text-decoration:none}button:focus-visible,a:focus-visible{outline:3px solid #df9047}
+h1{font-size:clamp(20px,4vh,30px);margin:2vh 0 1vh}small{font-size:13px;font-weight:500}p{margin:9px 0}section{background:var(--face);border-radius:20px;padding:clamp(12px,2vh,24px);margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}.grid button{font-size:clamp(13px,2.2vh,17px);background:var(--face);text-align:left;min-height:clamp(52px,11vh,95px);padding:8px 11px}.grid small{display:block;opacity:.8}
+.primary{background:var(--action);color:white}.line{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.line button{flex:auto}#status{font-size:14px;margin:8px 0}#msg{min-height:24px}h2{font-size:21px;margin:0}
+@media(max-height:650px){body{font-size:14px}button,a{padding:7px}section{margin-top:7px}.grid{gap:5px}.grid button{padding:5px 8px}small{font-size:12px}p{margin:5px 0}}
+@media(orientation:landscape) and (max-height:540px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style><main><nav><strong>TikLiona</strong><a href="./" id="home">Ana sayfa ↗</a></nav><div id="status" role="status"></div><div id="view"></div></main>
+<script>
+const pack=/*PACK*/null,ids='core medical software school kids ear social business exam'.split(' '),audio=new Audio(),v=document.querySelector('#view'),info=document.querySelector('#status');
+const url=(g,n)=>'narration/atlas/pocket-'+ids[g]+'-'+n+'.mp3'
+let done={},ready=false
+try{done=JSON.parse(localStorage.tikPocket||'{}');document.body.classList.toggle('dark',localStorage.tikTheme==='night')}catch{}
+function list(){
+ audio.pause();v.innerHTML='<h1>Çevrimdışı dersler</h1><small>9 kategori · Her birinde 2 kısa ders</small><div class="grid">'+pack.map(([name],i)=>'<button onclick="lesson('+i+',0)">'+name+'<small>'+[0,1].filter(n=>done[i+"-"+n]).length+' / 2 tamamlandı</small></button>').join('')+'</div>'
+}
+function lesson(g,n){
+ audio.pause();const [level,title,terms,rule,parts,tr]=pack[g][1][n],arr=parts.split('/'),sentence=arr.join(' ')
+ const words=terms.split(',').map(t=>t.replace(':',' · ')).join('　')
+ const j=arr.length>2?1:0,answer=arr[j],other=arr.filter((a,i)=>i!==j)
+ v.innerHTML='<h1>'+pack[g][0]+'</h1><div class="row"><button onclick="list()">‹ Kategoriler</button>'+[0,1].map(i=>'<button class="'+(i===n?'primary':'')+'" onclick="lesson('+g+','+i+')">Ders '+(i+1)+'</button>').join('')+'</div><section><h2>'+title+' · '+level+'</h2><p>'+words+'</p><p>'+rule+'</p><button id="listen">▷ Dinle</button><p lang="en">'+arr.map((a,i)=>j===i?'____':a).join(' ')+'</p>'+tr+'<div class="line"></div><div id="msg" role="status"></div></section>'
+ const msg=document.querySelector('#msg');audio.src=url(g,n);audio.preload='none'
+ document.querySelector('#listen').onclick=()=>{audio.currentTime=0;audio.play().catch(()=>msg.textContent='Kayıt yüklenemedi. İnternetle tekrar aç.')}
+ other.splice((g+n+1)%arr.length,0,answer)
+ for(const a of other){const b=document.createElement('button');b.lang='en';b.textContent=a;b.onclick=()=>{
+ if(a!==answer){msg.textContent='Tekrar dene.';return}
+ done[g+'-'+n]=true;try{localStorage.tikPocket=JSON.stringify(done)}catch{}
+ msg.textContent='✓ '+sentence;v.querySelector('.line').innerHTML='<button class="primary" onclick="'+(n?'list()':'lesson('+g+',1)')+'">'+(n?'Kategoriler':'Sonraki ders →')+'</button>'
+ };v.querySelector('.line').append(b)}
+}
+const key='tik-pocket-1250',assets=['pocket.html',...ids.flatMap((_,i)=>[url(i,0),url(i,1)])]
+async function prepare(){
+ try{
+ if(!('serviceWorker' in navigator))throw Error()
+ const reg=await navigator.serviceWorker.register('pocket-sw.js');await navigator.serviceWorker.ready
+ const cache=await caches.open(key)
+ if(!(await Promise.all(assets.map(a=>cache.match(a)))).every(Boolean)){
+ info.textContent='18 ders ve dinleme kayıtları indiriliyor…'
+ await cache.addAll(assets.map(a=>new Request(a,{cache:'reload'})))
+ }
+ ready=true;info.textContent='✓ 18 ders ve ses kayıtları bu cihazda hazır.'
+ }catch{info.innerHTML='İndirme tamamlanamadı. <button onclick="prepare()">Tekrar dene</button>'}
+}
+function net(){document.querySelector('#home').hidden=!navigator.onLine;if(navigator.onLine&&!ready)prepare()}
+window.ononline=window.onoffline=net;list();net();if(!navigator.onLine)prepare()
+</script></html>
