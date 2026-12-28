@@ -31,7 +31,7 @@ def narrate(model, text, dest):
     high = x - np.convolve(x,h/h.sum(),mode='same')
     width = round(rate*.018)
     def power(y):
-        z = np.cumsum(np.pad(y*y,(width//2+1,width-width//2)),dtype=np.float64)
+        z = np.cumsum(np.pad(y*y,(width//2+1,width-width//2-1)),dtype=np.float64)
         return (z[width:]-z[:-width])/width
     ratio = power(high)/(power(x)+1e-7)
     x = x - high*(.18 + .36*np.clip((ratio-.06)/.38,0,1))
