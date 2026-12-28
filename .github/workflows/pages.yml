@@ -64,6 +64,44 @@ jobs:
           name: narration-${{ matrix.actor }}
           path: narration/
           retention-days: 1
+  bedtime:
+    needs: version
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        include:
+          - group: moon
+            ids: "0 1 6"
+          - group: garden
+            ids: "2 3 7"
+          - group: harbor
+            ids: "4 5 8"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        id: tales
+        with:
+          path: narration/night
+          key: night-${{ matrix.group }}-${{ hashFiles('.github/night.py', '.github/render_voices.py', 'dreams.json', 'long-dreams.json') }}
+      - uses: actions/setup-python@v5
+        if: steps.tales.outputs.cache-hit != 'true'
+        with:
+          python-version: '3.12'
+      - if: steps.tales.outputs.cache-hit != 'true'
+        run: |
+          python -m pip install kokoro-onnx==0.6.1 lameenc==1.8.1
+          python .github/night.py ${{ matrix.ids }}
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: narration-night-${{ matrix.group }}
+          path: narration/
+          retention-days: 1
   classroom:
     needs: version
     runs-on: ubuntu-latest
@@ -101,7 +139,7 @@ jobs:
           retention-days: 1
   deploy:
     if: github.event_name != 'pull_request'
-    needs: [narration, classroom]
+    needs: [narration, classroom, bedtime]
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -121,7 +159,9 @@ jobs:
           merge-multiple: true
           path: _site/narration
       - name: Merge bedtime clips into Atlas
-        run: cp _site/narration/dreams/*.mp3 _site/narration/atlas/
+        run: |
+          cp _site/narration/dreams/pocket-*.mp3 _site/narration/atlas/
+          for i in {0..8}; do test -s "_site/narration/night/dream-$i.mp3"; done
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Stamp the site with the published revision

@@ -6,7 +6,14 @@ self.onfetch=e=>{
  if(req.method!=='GET'||!req.url.startsWith(scope))return
  const file=u.pathname.slice(new URL(scope).pathname.length)
  if(req.mode==='navigate'&&['','index.html','pocket.html'].includes(file)){
-  e.respondWith(fetch(req).catch(async()=>await (await caches.open(key)).match(page)||Response.error()))
+  e.respondWith((async()=>{
+   const saved=await (await caches.open(key)).match(page)
+   if(saved && self.navigator.onLine===false)return saved
+   try{
+    const fresh=await fetch(req,{cache:'no-store'})
+    return fresh.status>=500&&saved?saved:fresh
+   }catch{return saved||Response.error()}
+  })())
  }else if(/^narration\/atlas\/pocket-[a-z]+-[01]\.mp3$/.test(file)){
   e.respondWith((async()=>{
    const r=await (await caches.open(key)).match(req.url)
