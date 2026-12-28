@@ -37,7 +37,7 @@ document.documentElement.classList.add('starting');
 try{if(localStorage.getItem('tikTheme')==='night')document.documentElement.classList.add('dim')}catch{}
 function showTik(){document.getElementById('tkIntro')?.remove();document.documentElement.classList.remove('starting','dim')}
 window.addEventListener('DOMContentLoaded',()=>setTimeout(showTik,20000),{once:true})
-</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="app-version" content="1.26.0"><title>TikLiona | Ücretsiz İngilizce Öğren · A1–C2 Hikâyeler</title>
+</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="app-version" content="1.26.1"><title>TikLiona | Ücretsiz İngilizce Öğren · A1–C2 Hikâyeler</title>
 <meta name="description" content="İngilizce seviyeni bul, Türkçe çevirili hikâyeler oku ve kelime eşleştir. A1’den C2’ye dinleme, gramer, tıp ve yazılım İngilizcesi derslerini ücretsiz dene.">
 <link rel="canonical" href="https://tikliona.site/">
 <!-- discovery:head --><style id="winterLessons27">
@@ -2492,6 +2492,15 @@ body #nightTales #ntMic[aria-pressed=true]{background:#275453!important;color:#e
 body #nightTales #ntList{font-size:clamp(15px,4vw,19px)}
 @media(max-height:760px){#nightTales .ntMoon{display:none}#nightTales .ntKeys{margin:9px 0}body #nightTales #ntList{margin:6px 0}}
 #app #ntSpeedSetting select{width:auto;min-width:86px}
+body #nightTales #dreamConsent[open]{display:block!important;position:fixed!important;inset:0!important;margin:auto!important;box-sizing:border-box;width:min(89vw,376px)!important;max-height:92dvh!important;overflow:auto;background:#1c2039!important;color:#ecebff!important;border:1px solid #76749b!important;border-radius:24px!important;padding:20px!important;text-align:center}
+#dreamConsent::backdrop{background:#090c1dc9;backdrop-filter:blur(6px)}
+#dreamConsent .dcMoon{font:42px Georgia;color:#f9dda5}
+body #nightTales #dreamConsent h2{font:700 21px system-ui;color:#fff7e5!important;margin:5px 0 10px}
+body #nightTales #dreamConsent p{font:14px/1.5 system-ui;color:#cecee2!important;margin:12px 0}
+body #nightTales #dreamConsent strong{display:block;font:600 14px system-ui;color:#ffdfa2!important}
+body #nightTales #dreamConsent button{width:100%;display:block;margin-top:9px}
+body #nightTales #dreamConsent #dcYes{background:#dad7fc!important;color:#232039!important}
+@media(max-height:465px){#dreamConsent .dcMoon{display:none}body #nightTales #dreamConsent button{width:46%;display:inline-block;margin:2px}}
 </style><script src="listening-data.js?v=1.6.0"></script>
 <script src="travellers.js?v=1.23.2"></script>
 <link rel="stylesheet" href="academy.css?v=1.21.0">
@@ -5690,6 +5699,17 @@ const World=(()=>{
    armed=true;rapid=0;mic.setAttribute('aria-pressed','true');mic.textContent=L('Bağlanıyor · İptal','Connecting · Cancel');hint.textContent=instructions
    listen()
   }
+  const prompt=document.createElement('dialog')
+  prompt.id='dreamConsent';prompt.dataset.language='';prompt.setAttribute('aria-labelledby','dcTitle');prompt.setAttribute('aria-describedby','dcInfo')
+  prompt.innerHTML='<div aria-hidden="true" class="dcMoon">☾</div><h2 id="dcTitle">'+L('Mikrofonu açalım mı?','Enable microphone?')+'</h2><p id="dcInfo">'+L('Rüya Modu açıkken hikâyeyi sesinle yönetebilirsin.','Use your voice while Dream mode is open.')+'</p><strong lang="tr">'+instructions+'</strong><p>'+L('Tarayıcın konuşmayı tanımak için sesi çevrimiçi işleyebilir. TikLiona konuşmanı kaydetmez.','Your browser may process audio online. TikLiona does not save your speech.')+'</p><button id="dcYes">'+L('İzin ver','Allow')+'</button><button id="dcNo">'+L('Şimdi değil','Not now')+'</button>'
+  d.append(prompt)
+  const dismiss=()=>{if(prompt.open)prompt.close();prompt.remove()}
+  prompt.onkeydown=e=>e.stopPropagation()
+  prompt.oncancel=e=>{e.preventDefault();dismiss()}
+  ea('dcYes').onclick=()=>{dismiss();if(d.open&&!document.hidden)mic.click()}
+  ea('dcNo').onclick=dismiss
+  d.addEventListener('close',dismiss,{once:true})
+  prompt.showModal()
   document.addEventListener('visibilitychange',visibility);window.addEventListener('pagehide',visibilityStop)
   d.addEventListener('cancel',visibilityStop)
   d.addEventListener('close',()=>{idle();document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',visibilityStop)},{once:true})
