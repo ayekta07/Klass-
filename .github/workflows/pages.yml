@@ -57,7 +57,7 @@ jobs:
           python -m pip install --disable-pip-version-check kokoro-onnx==0.6.1 lameenc==1.8.1
           python .github/bedtime.py ${{ matrix.actor }}
       - name: Validate voice pack
-        run: python3 .github/render_voices.py ${{ matrix.actor }} --validate
+        run: python3 .github/bedtime.py ${{ matrix.actor }} --validate
       - if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
