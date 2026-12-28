@@ -142,11 +142,17 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+          name: site-${{ github.run_attempt }}
       - name: Read previous public page fingerprints
         run: curl -fsS --max-time 12 https://tikliona.site/catalog-hashes.json -o previous.json || rm -f previous.json
+      - name: Allow artifact metadata to propagate
+        run: sleep 15
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: site-${{ github.run_attempt }}
+          timeout: 600000
 
       - name: Verify production catalogue and published revision
         run: python3 -B .github/discovery/live.py
