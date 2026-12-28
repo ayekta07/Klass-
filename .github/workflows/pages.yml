@@ -73,6 +73,15 @@ jobs:
     strategy:
       matrix:
         include:
+          - group: donkey
+            ids: "9"
+            extra: more-tales.json
+          - group: meadow
+            ids: "10"
+            extra: more-tales.json
+          - group: letter
+            ids: "11"
+            extra: more-tales.json
           - group: moon
             ids: "0 1 6"
           - group: garden
@@ -87,7 +96,7 @@ jobs:
         id: tales
         with:
           path: narration/night
-          key: night-${{ matrix.group }}-${{ hashFiles('.github/night.py', '.github/render_voices.py', 'dreams.json', 'long-dreams.json') }}
+          key: night-${{ matrix.group }}-${{ matrix.extra && hashFiles(matrix.extra) || '' }}${{ hashFiles('.github/night.py', '.github/render_voices.py', 'dreams.json', 'long-dreams.json') }}
       - uses: actions/setup-python@v5
         if: steps.tales.outputs.cache-hit != 'true'
         with:
@@ -95,6 +104,11 @@ jobs:
       - if: steps.tales.outputs.cache-hit != 'true'
         run: |
           python -m pip install kokoro-onnx==0.6.1 lameenc==1.8.1
+          python - <<'PY'
+          import json, pathlib
+          p = pathlib.Path("long-dreams.json")
+          p.write_text(json.dumps(json.loads(p.read_text()) + json.loads(pathlib.Path("more-tales.json").read_text())))
+          PY
           python .github/night.py ${{ matrix.ids }}
       - uses: actions/upload-artifact@v4
         if: github.event_name != 'pull_request'
@@ -161,7 +175,7 @@ jobs:
       - name: Merge bedtime clips into Atlas
         run: |
           cp _site/narration/dreams/pocket-*.mp3 _site/narration/atlas/
-          for i in {0..8}; do test -s "_site/narration/night/dream-$i.mp3"; done
+          for i in {0..11}; do test -s "_site/narration/night/dream-$i.mp3"; done
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Stamp the site with the published revision
