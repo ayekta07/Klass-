@@ -35,8 +35,8 @@ jobs:
       contents: read
     strategy:
       matrix:
-        actor: [tikliona, atlas, nova]
-    timeout-minutes: 12
+        actor: [tikliona, atlas, nova, dreams]
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -46,7 +46,7 @@ jobs:
         id: audio
         with:
           path: narration/${{ matrix.actor }}
-          key: english-${{ matrix.actor }}-${{ hashFiles('listening-data.js', 'lessons.js', '.github/render_voices.py') }}
+          key: english-${{ matrix.actor }}-${{ hashFiles('listening-data.js', 'lessons.js', '.github/render_voices.py', '.github/bedtime.py', 'dreams.json') }}
       - if: steps.audio.outputs.cache-hit != 'true'
         uses: actions/setup-python@v5
         with:
@@ -55,7 +55,7 @@ jobs:
         if: steps.audio.outputs.cache-hit != 'true'
         run: |
           python -m pip install --disable-pip-version-check kokoro-onnx==0.6.1 lameenc==1.8.1
-          python .github/render_voices.py ${{ matrix.actor }}
+          python .github/bedtime.py ${{ matrix.actor }}
       - name: Validate voice pack
         run: python3 .github/render_voices.py ${{ matrix.actor }} --validate
       - if: github.event_name != 'pull_request'
@@ -120,6 +120,8 @@ jobs:
           pattern: narration-*
           merge-multiple: true
           path: _site/narration
+      - name: Merge bedtime clips into Atlas
+        run: cp _site/narration/dreams/*.mp3 _site/narration/atlas/
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Stamp the site with the published revision

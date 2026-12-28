@@ -110,14 +110,6 @@ def main():
         for n, lesson in enumerate(lessons):
             clips[f"cue-{n}-0"] = f"Listening {n+1}."
             clips[f"cue-{n}-9"] = f"Listen for {lesson[4+int(lesson[7])]}."
-    if args.actor == "atlas":
-        CAST["dream"] = ("bm_george", "en-gb", 0.84)
-        for i, (_, _, story) in enumerate(json.loads(Path('dreams.json').read_text())):
-            clips[f"dream-{i}"] = story
-        for group in "core medical software school kids ear social business exam".split():
-            rows = course.split(group + ": `", 1)[1].split("`", 1)[0].splitlines()
-            for i, row in enumerate(rows[:2]):
-                clips[f"pocket-{group}-{i}"] = row.split("|")[4].replace("/", " ")
     out = Path("narration") / args.actor
     if not args.validate:
         from kokoro_onnx import Kokoro
@@ -126,7 +118,7 @@ def main():
         with tempfile.TemporaryDirectory() as folder:
             model = Kokoro(*(model_asset(folder, n) for n in FILES))
             for key, text in clips.items():
-                render(model, text, "dream" if key.startswith("dream-") else args.actor, out / (key + ".mp3"))
+                render(model, text, args.actor, out / (key + ".mp3"))
     for key in clips:
         path = out / (key + ".mp3")
         if not path.exists() or path.stat().st_size < 500:
