@@ -37,7 +37,7 @@ document.documentElement.classList.add('starting');
 try{if(localStorage.getItem('tikTheme')==='night')document.documentElement.classList.add('dim')}catch{}
 function showTik(){document.getElementById('tkIntro')?.remove();document.documentElement.classList.remove('starting','dim')}
 window.addEventListener('DOMContentLoaded',()=>setTimeout(showTik,20000),{once:true})
-</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="app-version" content="1.26.1"><title>TikLiona | Ücretsiz İngilizce Öğren · A1–C2 Hikâyeler</title>
+</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="app-version" content="1.26.2"><title>TikLiona | Ücretsiz İngilizce Öğren · A1–C2 Hikâyeler</title>
 <meta name="description" content="İngilizce seviyeni bul, Türkçe çevirili hikâyeler oku ve kelime eşleştir. A1’den C2’ye dinleme, gramer, tıp ve yazılım İngilizcesi derslerini ücretsiz dene.">
 <link rel="canonical" href="https://tikliona.site/">
 <!-- discovery:head --><style id="winterLessons27">
@@ -2501,7 +2501,19 @@ body #nightTales #dreamConsent strong{display:block;font:600 14px system-ui;colo
 body #nightTales #dreamConsent button{width:100%;display:block;margin-top:9px}
 body #nightTales #dreamConsent #dcYes{background:#dad7fc!important;color:#232039!important}
 @media(max-height:465px){#dreamConsent .dcMoon{display:none}body #nightTales #dreamConsent button{width:46%;display:inline-block;margin:2px}}
-</style><script src="listening-data.js?v=1.6.0"></script>
+body #nightTales #dreamConsent:not([open]){display:none!important}
+body #nightTales #dreamConsent button{min-height:44px;font-size:15px;white-space:normal;line-height:1.3}
+body #nightTales #dreamConsent button small{display:block;font:400 12px/1.4 system-ui;margin-top:2px;color:#d3d5e7!important}
+body #nightTales #dreamConsent #dcNo{background:transparent!important;border-color:transparent!important;color:#e1def9!important}
+body #nightTales #dreamConsent :focus-visible{outline:2px solid #ffdfa2!important;outline-offset:2px}
+@media(max-height:540px){
+ body #nightTales #dreamConsent[open]{width:min(93vw,560px)!important;max-height:96dvh!important;padding:10px 14px!important}
+ #dreamConsent .dcMoon{display:none}
+ body #nightTales #dreamConsent :is(p,h2){margin:5px 0}
+ body #nightTales #dreamConsent button{display:inline-block;width:48%;vertical-align:middle;margin:3px 1%;padding:6px 8px}
+ body #nightTales #dreamConsent #dcNo{display:block;width:100%;min-height:36px;margin:1px auto}
+}
+</style><script src="dream-voice.js?v=1.26.2"></script><script src="listening-data.js?v=1.6.0"></script>
 <script src="travellers.js?v=1.23.2"></script>
 <link rel="stylesheet" href="academy.css?v=1.21.0">
 <script src="lessons.js?v=1.19.0"></script>
@@ -5647,84 +5659,18 @@ const World=(()=>{
  <a target="_blank" rel="noopener" id="ntSource"></a><audio preload="metadata"></audio>`
  document.body.append(d);d.showModal()
  const a=d.querySelector('audio'),list=ea('ntList'),play=ea('ntPlay'),status=ea('ntStatus'),seek=ea('ntSeek'),end=ea('ntEnd'),rate=ea('ntRate')
- const mic=ea('ntMic'),hint=ea('ntHint'),Speech=window.SpeechRecognition||window.webkitSpeechRecognition
- let session=null,retry=0,armed=false,rapid=0
- const instructions='“Durdur” · “Başlat” · “Yeni hikâye”'
- function idle(reason=''){
-  armed=false;clearTimeout(retry)
-  const old=session;session=null
-  if(old){old.onresult=old.onstart=old.onerror=old.onend=null;try{old.abort()}catch{}}
-  mic.setAttribute('aria-pressed','false')
-  mic.textContent=L('Sesli komutları aç','Enable voice commands')
-  hint.textContent=reason||instructions
- }
- function listen(){
-  if(!armed||!d.open||document.hidden||session)return
-  try{
-   const r=session=new Speech()
-   r.lang='tr-TR';r.interimResults=false;r.continuous=true;r.maxAlternatives=1
-   const began=Date.now()
-   r.onstart=()=>{if(r===session)mic.textContent=L('Dinliyor · Kapat','Listening · Turn off')}
-   r.onresult=e=>{
-    if(session!==r||!armed||!d.open||document.hidden)return
-    rapid=0
-    for(let i=e.resultIndex;i<e.results.length;i++){
-     const result=e.results[i]
-     if(!result.isFinal||!result[0])continue
-     const word=result[0].transcript.normalize('NFC').toLocaleLowerCase('tr').trim().replace(/[.?!,]+$/u,'').trim().replace(/\s+/gu,' ').replaceAll('â','a')
-     if(word==='durdur')a.pause()
-     else if(word==='başlat'){if(a.paused)start()}
-     else if(word==='yeni hikaye')pick(idx+1,true)
-    }
-   }
-   r.onerror=e=>{
-    if(session!==r||e.error==='no-speech')return
-    idle(['not-allowed','service-not-allowed'].includes(e.error)?L('Mikrofon izni gerekli.','Allow microphone access.'):L('Sesli komut kullanılamıyor. Tekrar dene.','Voice unavailable. Try again.'))
-   }
-   r.onend=()=>{
-    if(session!==r)return
-    session=null
-    rapid=Date.now()-began<1000?rapid+1:0
-    if(rapid>=3)return idle(L('Dinleme durdu. Tekrar dene.','Listening stopped. Try again.'))
-    if(armed&&d.open&&!document.hidden)retry=setTimeout(listen,350)
-   }
-   r.start()
-  }catch{idle(L('Mikrofon açılamadı.','Microphone unavailable.'))}
- }
- function visibility(){if(document.hidden)idle()}
- if(Speech){
-  idle()
-  mic.onclick=()=>{
-   if(armed)return idle()
-   armed=true;rapid=0;mic.setAttribute('aria-pressed','true');mic.textContent=L('Bağlanıyor · İptal','Connecting · Cancel');hint.textContent=instructions
-   listen()
-  }
-  const prompt=document.createElement('dialog')
-  prompt.id='dreamConsent';prompt.dataset.language='';prompt.setAttribute('aria-labelledby','dcTitle');prompt.setAttribute('aria-describedby','dcInfo')
-  prompt.innerHTML='<div aria-hidden="true" class="dcMoon">☾</div><h2 id="dcTitle">'+L('Mikrofonu açalım mı?','Enable microphone?')+'</h2><p id="dcInfo">'+L('Rüya Modu açıkken hikâyeyi sesinle yönetebilirsin.','Use your voice while Dream mode is open.')+'</p><strong lang="tr">'+instructions+'</strong><p>'+L('Tarayıcın konuşmayı tanımak için sesi çevrimiçi işleyebilir. TikLiona konuşmanı kaydetmez.','Your browser may process audio online. TikLiona does not save your speech.')+'</p><button id="dcYes">'+L('İzin ver','Allow')+'</button><button id="dcNo">'+L('Şimdi değil','Not now')+'</button>'
-  d.append(prompt)
-  const dismiss=()=>{if(prompt.open)prompt.close();prompt.remove()}
-  prompt.onkeydown=e=>e.stopPropagation()
-  prompt.oncancel=e=>{e.preventDefault();dismiss()}
-  ea('dcYes').onclick=()=>{dismiss();if(d.open&&!document.hidden)mic.click()}
-  ea('dcNo').onclick=dismiss
-  d.addEventListener('close',dismiss,{once:true})
-  prompt.showModal()
-  document.addEventListener('visibilitychange',visibility);window.addEventListener('pagehide',visibilityStop)
-  d.addEventListener('cancel',visibilityStop)
-  d.addEventListener('close',()=>{idle();document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',visibilityStop)},{once:true})
- }else{
-  mic.disabled=true;mic.textContent=L('Sesli komut desteklenmiyor','Voice commands unavailable')
-  hint.textContent=L('Oynatma düğmelerini kullanabilirsin.','Use the playback buttons.')
- }
- function visibilityStop(){idle()}
+ const idle=dreamVoice(d,L,word=>{
+  if(word==='durdur')a.pause()
+  else if(word==='başlat'){if(a.paused)start()}
+  else if(word==='yeni hikaye')pick(idx+1,true)
+ })
  let timer,left=stories.length,idx=0
  const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
  function label(){play.textContent=a.paused?L('▷ Dinle','▷ Play'):L('Ⅱ Duraklat','Ⅱ Pause')}
  function tick(){if(!d.open)return;ea('ntTime').textContent=fmt(a.currentTime);ea('ntTotal').textContent=isFinite(a.duration)?fmt(a.duration):'–:––';seek.value=a.duration?1000*a.currentTime/a.duration:0;label()}
  function clock(){clearTimeout(timer);timer=0;if(+end.value&&!a.paused)timer=setTimeout(()=>{idle();a.pause();status.textContent=L('İyi geceler','Good night');timer=0},+end.value*60000)}
  function fail(){if(d.open)status.textContent=L('Kayıt açılamadı. Bağlantını kontrol et.','Audio unavailable. Check your connection.')}
- function start(){a.playbackRate=+rate.value;status.textContent='';a.play().catch(e=>{if(e.name!=='AbortError')fail()})}
+ function start(){a.playbackRate=+rate.value;status.textContent='';a.play().catch(e=>{if(e.name==='NotAllowedError')status.textContent=L('Başlamak için Dinle’ye dokun.','Tap Play to start.');else if(e.name!=='AbortError')fail()})}
  function pick(i,run){
  idx=(i+stories.length)%stories.length;list.value=idx
  const [name,k]=stories[idx],source=ea('ntSource')

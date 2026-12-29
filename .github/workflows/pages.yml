@@ -176,6 +176,21 @@ jobs:
         run: |
           cp _site/narration/dreams/pocket-*.mp3 _site/narration/atlas/
           for i in {0..11}; do test -s "_site/narration/night/dream-$i.mp3"; done
+      - name: Cache on-device Turkish recognition files
+        id: dream-voice
+        uses: actions/cache@v4
+        with:
+          path: _site/voice-tr
+          key: voice-tr-${{ hashFiles('.github/voice_assets.py') }}
+      - name: Prepare verified Dream mode voice assets
+        if: steps.dream-voice.outputs.cache-hit != 'true'
+        run: python3 -B .github/voice_assets.py
+      - name: Check Dream mode files
+        run: |
+          test -s _site/voice-tr/model.tar.gz
+          test -s _site/voice-tr/vosk.js
+          node --check _site/dream-voice.js
+          node --check _site/dream-mic-worklet.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Stamp the site with the published revision

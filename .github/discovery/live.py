@@ -35,11 +35,12 @@ for attempt in range(6):
                 raise ValueError('Unexpected document for '+root+path)
             if path in ['robots.txt','sitemap.xml','llms.txt'] and doc!=Path('_site',path).read_text():
                 raise ValueError('Stale '+path)
-        for asset in ('icon.png','icon192.png','tik-splash.webp'):
-            with urlopen(root+asset+'?check='+sha,timeout=12) as response:
+        for asset in ('icon.png','icon192.png','tik-splash.webp','dream-voice.js','dream-mic-worklet.js',
+                      'voice-tr/vosk.js','voice-tr/model.tar.gz'):
+            with urlopen(root+asset+'?check='+sha,timeout=60) as response:
                 if response.read()!=Path('_site',asset).read_bytes():
                     raise ValueError('Stale '+asset)
-        print('App icons and splash image verified')
+        print('App icons, splash image and Dream mode recognition files verified')
         print(f'Live {version} {sha[:7]} · {len(checks)} public responses verified')
         break
     except (URLError,TimeoutError,ValueError) as err:
