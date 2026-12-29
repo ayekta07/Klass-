@@ -37,7 +37,7 @@ document.documentElement.classList.add('starting');
 try{if(localStorage.getItem('tikTheme')==='night')document.documentElement.classList.add('dim')}catch{}
 function showTik(){document.getElementById('tkIntro')?.remove();document.documentElement.classList.remove('starting','dim')}
 window.addEventListener('DOMContentLoaded',()=>setTimeout(showTik,20000),{once:true})
-</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="app-version" content="1.26.2"><title>TikLiona | Ücretsiz İngilizce Öğren · A1–C2 Hikâyeler</title>
+</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="app-version" content="1.26.3"><title>TikLiona | Ücretsiz İngilizce Öğren · A1–C2 Hikâyeler</title>
 <meta name="description" content="İngilizce seviyeni bul, Türkçe çevirili hikâyeler oku ve kelime eşleştir. A1’den C2’ye dinleme, gramer, tıp ve yazılım İngilizcesi derslerini ücretsiz dene.">
 <link rel="canonical" href="https://tikliona.site/">
 <!-- discovery:head --><style id="winterLessons27">
@@ -2513,7 +2513,19 @@ body #nightTales #dreamConsent :focus-visible{outline:2px solid #ffdfa2!importan
  body #nightTales #dreamConsent button{display:inline-block;width:48%;vertical-align:middle;margin:3px 1%;padding:6px 8px}
  body #nightTales #dreamConsent #dcNo{display:block;width:100%;min-height:36px;margin:1px auto}
 }
-</style><script src="dream-voice.js?v=1.26.2"></script><script src="listening-data.js?v=1.6.0"></script>
+body #nightTales #dreamConsent[open],body #nightTales #dreamConsent[open] *{transition:none!important}
+@media(max-height:540px){
+ body #nightTales #dreamConsent[open]{width:min(96vw,570px)!important;padding:8px 10px!important}
+ body #nightTales #dreamConsent[open] :is(p,h2){margin:4px 0;line-height:1.3}
+ body #nightTales #dreamConsent #dcYes:only-of-type,body #nightTales #dreamConsent #dcYes:nth-last-of-type(2){width:100%}
+ body #nightTales #dreamConsent:has(#dcWeb) #dcYes,body #nightTales #dreamConsent #dcWeb{width:49%;margin:3px .5%;display:inline-block!important;font-size:14px}
+}
+@media(max-height:350px){
+ body #nightTales #dreamConsent[open] p{font-size:13px}
+ body #nightTales #dreamConsent[open] h2{font-size:18px}
+ body #nightTales #dreamConsent #dcNo{min-height:32px;margin:0}
+}
+</style><script src="dream-voice.js?v=1.26.3"></script><script src="listening-data.js?v=1.6.0"></script>
 <script src="travellers.js?v=1.23.2"></script>
 <link rel="stylesheet" href="academy.css?v=1.21.0">
 <script src="lessons.js?v=1.19.0"></script>
