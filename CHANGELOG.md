@@ -1,5 +1,9 @@
 # TikLiona sürüm geçmişi
 
+## 1.26.4
+
+- Tıp İngilizcesi bölümündeki 36 YÖKDİL uyarlamasının cevap anahtarı ve açıklamaları kendi sorusuna bağlandı. Altı hatalı soru düzeltildi; İngilizce ve Türkçe geri bildirimler güncellendi. Vaka sayısı, telaffuz çalışmaları ve XP kuralları değişmedi.
+
 ## 1.23.1
 
 - İlerlemem ekranında A1–C2 seviyeleri ilk sayfada bir arada görünüyor.
