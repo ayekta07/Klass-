@@ -37,7 +37,7 @@ document.documentElement.classList.add('starting');
 try{if(localStorage.getItem('tikTheme')==='night')document.documentElement.classList.add('dim')}catch{}
 function showTik(){document.getElementById('tkIntro')?.remove();document.documentElement.classList.remove('starting','dim')}
 window.addEventListener('DOMContentLoaded',()=>setTimeout(showTik,20000),{once:true})
-</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="app-version" content="1.27.0"><title>TikLiona | Ücretsiz İngilizce Öğren · A1–C2 Hikâyeler</title>
+</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="app-version" content="1.28.0"><title>TikLiona | Ücretsiz İngilizce Öğren · A1–C2 Hikâyeler</title>
 <meta name="description" content="İngilizce seviyeni bul, Türkçe çevirili hikâyeler oku ve kelime eşleştir. A1’den C2’ye dinleme, gramer, tıp ve yazılım İngilizcesi derslerini ücretsiz dene.">
 <link rel="canonical" href="https://tikliona.site/">
 <!-- discovery:head --><style id="winterLessons27">
@@ -2529,37 +2529,74 @@ body header #bar #lxOpen,body #lxQuick{display:inline-flex!important;align-items
 body.night header #bar #lxOpen,body.night #lxQuick{color:#c1f4fa!important;background:#193c50!important;border-color:#458091!important}
 body header #bar #lxOpen{display:none!important}
 body:has(.launch) header #bar #lxOpen{display:inline-flex!important}
-body #lexPopup[open]{--lxInk:#172f49;--lxSoft:#ecf3fa;--lxPaper:#fff;--lxMuted:#4b627b;--lxTint:#d9f2ed;--lxAccent:#145956;position:fixed!important;inset:0!important;margin:auto!important;width:min(92vw,400px)!important;max-height:94dvh!important;box-sizing:border-box;overflow:auto;padding:18px!important;border-radius:23px!important;border:1px solid #83a0b960!important;background:var(--lxPaper)!important;box-shadow:0 20px 64px #06183945;color:var(--lxInk)!important;text-align:left;font:15px/1.35 system-ui}
-body.night #lexPopup[open]{--lxInk:#f2f7fc;--lxSoft:#263c54;--lxPaper:#16283e;--lxMuted:#b6cce2;--lxTint:#19484b;--lxAccent:#b4f3df}
-#lexPopup::backdrop{background:#09193199;backdrop-filter:blur(4px)}
-body #lexPopup .lxLine,body #lexPopup form{display:flex;align-items:center;justify-content:space-between;gap:8px}
-body #lexPopup :is(button,input){width:auto;min-width:0;min-height:41px;padding:9px 12px!important;border:1px solid transparent!important;box-shadow:none!important;border-radius:12px!important;font:600 14px/1.35 system-ui;color:var(--lxInk)!important;background:var(--lxSoft)!important;white-space:normal;cursor:pointer;transition:none!important}
-body #lexPopup input{flex:1;font-size:16px;cursor:text;background:var(--lxPaper)!important;border-color:#86a2ba!important}
-body #lexPopup input::placeholder{color:var(--lxMuted)}
-body #lexPopup #lxTitle{font-size:20px;color:var(--lxInk)!important}
-body #lexPopup #lxX{font-size:22px;padding:3px 12px!important}
-body #lexPopup #lxFlip{background:transparent!important;color:var(--lxAccent)!important;padding:6px 0!important;white-space:pre}
-body #lexPopup :is(.lxMain,#lxRead){background:#17625e!important;color:white!important}
-body #lexPopup #lxResult{display:grid;gap:5px;margin:12px 0 0}
-body #lexPopup .lxValue{display:block;text-align:left;background:var(--lxTint)!important;color:var(--lxAccent)!important;font-size:15px;overflow-wrap:anywhere}
-body #lexPopup .lxValue:first-child{font-size:19px}
-body #lexPopup .lxValue:after{content:"▷";float:right;font-size:15px}
-body #lexPopup .lxGuide{justify-content:flex-start;margin:12px 0 7px;color:var(--lxInk)!important}
-body #lexPopup .lxGuide img{width:34px;height:34px;border-radius:50%;object-fit:cover;background:var(--lxSoft)}
-body #lexPopup .lxLine button:not(#lxX){flex:1}
-body #lexPopup :disabled{opacity:.48;cursor:default}
-body #lexPopup :is(#lxSave,#lxWeb button){width:100%;margin-top:7px}
-body #lexPopup [hidden]{display:none!important}
-body #lexPopup :is(footer,small,#lxHint){display:block;color:var(--lxMuted)!important;font:13px/1.4 system-ui}
-body #lexPopup footer{text-align:center;margin-top:12px;font-size:11px}
-body #lexPopup :focus-visible{outline:2px solid #448be6;outline-offset:1px}
 @media(max-width:390px){body header #bar #lxOpen{padding:4px;font-size:12px}body:has(.launch) header #bar .logo{font-size:0}body:has(.launch) header #bar .logo svg{width:24px}body #lxQuick{padding:5px;font-size:12px}body:has(#lxQuick) #app .reader>.row .tools{gap:4px}}
-@media(max-height:600px){body #lexPopup[open]{padding:10px!important}body #lexPopup #lxResult{margin:6px 0;gap:2px}body #lexPopup .lxValue{padding:5px 9px!important;min-height:32px}body #lexPopup .lxGuide{margin:4px 0}body #lexPopup footer{margin-top:5px}}
 @media(min-width:345px) and (max-width:540px){body:has(.launch) header #bar .logo{font-size:13px;gap:3px}body:has(.launch) header #bar .logo svg{width:19px}body header #bar #lxOpen{padding:4px}}
 @media(max-width:344px){body:has(.launch) header #bar .logo{padding:0;gap:0}body:has(.launch) header #bar .stats{gap:3px}body:has(.launch) header #bar .stats .progressSummary{width:91px}}
 @media(max-width:344px){body:has(.launch) header #bar:not(:has(#guestLoginButton)) .logo{font-size:13px;gap:2px}}
 @media(max-width:540px){body:has(.launch) header #bar:has(#guestLoginButton) .logo{font-size:0;padding:0;gap:0}body:has(.launch) header #bar:has(#guestLoginButton) .stats{gap:3px}body:has(.launch) header #bar:has(#guestLoginButton) .progressSummary{width:88px}}
 @media(max-width:359px){body:has(.launch) header #bar:has(#guestLoginButton) .logo{display:none!important}body:has(.launch) header #bar:has(#guestLoginButton){gap:3px;justify-content:space-between}body:has(.launch) header #bar:has(#guestLoginButton) #lxOpen{font-size:11px;padding:3px}}
+body #lexPopup[open]{--paper:#fff;--fg:#202124;--quiet:#626975;--blue:#1659aa;--soft:#edf4ff;--line:#dae0e7;display:flex!important;flex-direction:column;gap:15px;background:var(--paper)!important;color:var(--fg)!important;position:fixed!important;inset:0!important;width:min(94vw,950px)!important;max-width:none!important;height:auto!important;max-height:96dvh!important;box-sizing:border-box;margin:auto!important;padding:20px!important;overflow:auto!important;border:0!important;border-radius:24px!important;box-shadow:0 18px 80px #0c244333;text-align:left;font:16px/1.45 system-ui}
+body.night #lexPopup[open]{--paper:#172331;--fg:#eff4ff;--quiet:#b5c4d8;--blue:#a6cdff;--soft:#233a54;--line:#3a5064}
+#lexPopup::backdrop{background:#0b182a66;backdrop-filter:blur(4px)}
+body #lexPopup :is(.lxTop,.lxActions,.lxGuide,.lxText,#lxWeb){display:flex;align-items:center;gap:10px}
+body #lexPopup :is(button,textarea){appearance:none;display:inline-flex;align-items:center;justify-content:center;margin:0!important;padding:0!important;border:none!important;background:transparent!important;box-shadow:none!important;color:var(--blue)!important;font:600 15px system-ui;min-width:0;min-height:42px;cursor:pointer;transform:none!important;transition:none!important;border-radius:14px}
+body #lexPopup button:has(svg){width:42px;height:42px;flex:none;border-radius:50%}
+body #lexPopup button:hover:not(:disabled){background:#7ba7e622!important}
+body #lexPopup button:disabled{opacity:.4;cursor:default}
+body #lexPopup button:focus-visible{outline:2px solid var(--blue)}
+body #lexPopup [hidden],body #lexPopup .dialogPages{display:none!important}
+body #lexPopup #lxTitle{font:600 21px system-ui;color:var(--fg)!important}
+body #lexPopup .lxGuide{margin-left:auto;gap:6px}
+body #lexPopup .lxGuide img{width:34px;height:34px;border-radius:50%;object-fit:cover;background:var(--soft)}
+body #lexPopup .lxGuide b,body #lexPopup small{font:500 12px/1.4 system-ui;color:var(--quiet)!important}
+body #lexPopup .lxLang{display:grid;grid-template-columns:1fr 44px 1fr;gap:8px;align-items:center}
+body #lexPopup :is(#lxFrom,#lxTo){background:var(--soft)!important;min-height:46px}
+body #lexPopup .lxPanes{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0}
+body #lexPopup .lxPane{border:1px solid var(--line);border-radius:18px;padding:16px 12px 7px;display:flex;flex-direction:column;min-width:0;min-height:0;gap:6px;overflow:auto}
+body #lexPopup .lxOutput{background:var(--soft);border-color:transparent}
+body #lexPopup .lxText{align-items:flex-start;flex:1;min-height:55px;gap:5px}
+body #lexPopup :is(#lxQuery,#lxResult){flex:1;resize:none;cursor:text;outline:none!important;display:block;text-align:left;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;height:clamp(100px,23dvh,228px);width:100%;box-sizing:border-box;font:400 clamp(21px,3vw,27px)/1.4 system-ui;padding:2px 6px!important;color:var(--fg)!important;border-radius:0;user-select:text;-webkit-user-select:text}
+body #lexPopup #lxQuery::placeholder,body #lexPopup #lxResult:empty:before{content:attr(data-label);color:var(--quiet)!important;opacity:.9}
+body #lexPopup .lxValue{display:block;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;font:inherit;min-height:0;width:100%;border-radius:6px;user-select:text;-webkit-user-select:text}
+body #lexPopup .lxValue+.lxValue{font-size:17px;margin-top:3px!important}
+body #lexPopup #lxSave[aria-pressed=true] svg{fill:currentColor}
+body #lexPopup #lxCount,body #lexPopup #lxCopy{margin-left:auto!important}
+body #lexPopup #lxHint{font:14px/1.4 system-ui;color:var(--quiet)!important;padding:0 6px}
+body #lexPopup #lxHint:empty{display:none}
+body #lexPopup #lxWeb button{background:#1659aa!important;color:#fff!important;padding:7px 13px!important;font-size:13px;flex-shrink:0;max-width:56%;white-space:normal;margin-left:auto!important}
+body #lexPopup #lxWeb small{font-size:12px}
+@media(max-width:690px){
+body #lexPopup[open]{width:100vw!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important;padding:max(10px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))!important;gap:12px}
+body #lexPopup .lxPanes{flex:1;display:grid;grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:8px}
+body #lexPopup .lxPane{border:none;padding:12px 7px 5px}
+body #lexPopup :is(#lxQuery,#lxResult){height:100%;font-size:23px}
+body #lexPopup .lxTop{gap:4px}
+body #lexPopup .lxText{min-height:42px}
+body #lexPopup .lxGuide b{font-size:11px}
+body #lexPopup #lxWeb{gap:6px}
+}
+@media(max-height:510px){
+body #lexPopup[open]{gap:5px;padding:6px 10px!important}
+body #lexPopup .lxPanes{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
+body #lexPopup .lxPane{padding:5px;gap:0}
+body #lexPopup :is(#lxQuery,#lxResult){font-size:18px;height:100%;min-height:40px}
+body #lexPopup .lxText{min-height:42px}
+body #lexPopup :is(#lxFrom,#lxTo){min-height:36px}
+body #lexPopup #lxOrigin{display:none}
+}
+@media(max-width:460px) and (max-height:510px){
+body #lexPopup .lxPanes{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+body #lexPopup .lxTop{height:35px}
+body #lexPopup #lxWeb{flex-wrap:wrap}
+}
+body #lexPopup[open] .lxText{align-items:flex-start!important}
+body #lexPopup #lxQuery{align-self:flex-start!important}
+body #lexPopup .lxText :is(#lxClear,#lxSave){align-self:flex-start!important}
+body #lexPopup #lxResult:empty:before{content:attr(data-label)}
+body #lexPopup #lxResult:has(+ #lxSave:not([hidden])){padding-right:0!important}
+body #lexPopup #lxWeb button{line-height:1.35}
+@media(min-width:691px){body #lexPopup[open]{height:fit-content!important;bottom:0!important;top:0!important}}
+@media(max-height:510px) and (min-width:461px){body #lexPopup[open]{height:96dvh!important}}
 </style><script src="dream-voice.js?v=1.26.3"></script><script src="listening-data.js?v=1.6.0"></script>
 <script src="travellers.js?v=1.23.2"></script>
 <link rel="stylesheet" href="academy.css?v=1.21.0">
@@ -2606,6 +2643,19 @@ const Lexicon=(()=>{
  }
  function pair(w,t){put('en',w,t);put('tr',t,w)}
  const common=`hello=merhaba
+how are you today=bugün nasılsın
+I am fine=iyiyim
+I am learning English=İngilizce öğreniyorum
+I want to learn English=İngilizce öğrenmek istiyorum
+what is your name=adın ne
+I am going to school=okula gidiyorum
+I am happy=mutluyum
+hello world=merhaba dünya
+hello how are you=Merhaba, nasılsın?
+see you tomorrow=yarın görüşürüz
+see you=görüşürüz
+where are you=neredesin
+I miss you=seni özledim
 world=dünya
 goodbye=hoşça kal
 hi=selam
@@ -2822,13 +2872,18 @@ journey=yolculuk`
   }catch{fail()}
  }
  function reset(){
+  clearTimeout(delay)
+  d.querySelector('#lxCount').textContent=q.value.length+' / 500'
+  d.querySelector('#lxCopy').disabled=true
+  d.querySelector('#lxClear').hidden=!q.value
   ++serial;abort?.abort();silence();result.replaceChildren();hint.textContent=''
-  readBtn.disabled=true;web.hidden=true;origin.textContent=''
+  readBtn.disabled=true;web.hidden=!automatic;origin.textContent=''
   saveBtn.hidden=true;source.disabled=!q.value.trim()
  }
  function direction(l){
   from=l;to=other(l)
-  reverse.textContent=langName(from)+'   ⇄   '+langName(to)
+  d.querySelector('#lxFrom').textContent=langName(from)
+  d.querySelector('#lxTo').textContent=langName(to)
   q.lang=from;result.lang=to
  }
  function show(values,where){
@@ -2841,33 +2896,39 @@ journey=yolculuk`
    row.setAttribute('aria-label',v+' · '+L('Dinle','Listen'))
    result.append(row)
   }
-  readBtn.disabled=!values.length
+  d.querySelector('#lxCopy').disabled=readBtn.disabled=!values.length
   const key=q.value.toLowerCase()
   if(from==='en'&&Object.hasOwn(dict,key)){
    saveBtn.hidden=false
-   saveBtn.textContent=state.words.includes(key)?L('Defterden çıkar','Remove from notebook'):L('Defterime ekle','Add to notebook')
+   saveBtn.setAttribute('aria-pressed',String(state.words.includes(key)))
+   saveBtn.title=state.words.includes(key)?L('Defterden çıkar','Remove from notebook'):L('Defterime ekle','Add to notebook')
+   saveBtn.setAttribute('aria-label',saveBtn.title)
    saveBtn.onclick=()=>{d.close();editWord(key)}
   }
  }
  function lookup(auto=false){
   reset()
-  const s=q.value=clean(q.value)
+  const s=clean(q.value)
   if(!s){q.focus();return}
   const token=serial
   const resolve=async()=>{
    if(serial!==token||!d.open)return
    let l=from
    if(auto){
-    const a=find(s,'en'),b=find(s,'tr')
+    const bare=s.replace(/[.!?]+$/,'').replace(/,/g,'')
+    const a=find(bare,'en'),b=find(bare,'tr')
+    const parts=s.toLowerCase().match(/[a-zçğıöşü]+/gu)||[]
+    const score=lang=>parts.filter(w=>known[lang].has(w)).length
     if(preferred.en.has(s.toLowerCase())&&!preferred.tr.has(tr(s)))l='en'
     else if(preferred.tr.has(tr(s))||/[ğışçöüİ]/i.test(s)||b&&!a)l='tr'
     else if(a)l='en'
+    else if(score('tr')!==score('en'))l=score('tr')>score('en')?'tr':'en'
    }
    direction(l)
-   const vals=find(s,l)
+   const vals=find(s,l)||find(s.replace(/[.!?]+$/,'').replace(/,/g,''),l)
    if(vals?.length){
     show(vals,L('Sözlük','Dictionary'))
-    if(!known[l].has(norm(s,l)))web.hidden=false
+
     return
    }
    if(!loaded&&pending)return
@@ -2883,7 +2944,8 @@ journey=yolculuk`
     }catch{}finally{model?.destroy?.()}
     if(token!==serial)return
    }
-   hint.textContent=L('Yerel sözlükte bulunamadı. Dili kontrol et veya çevrim içi ara.','No local match. Check the language or search online.')
+   if(automatic)return online()
+   hint.textContent=L('Bu metin için çevrim içi çeviriyi açabilirsin.','Enable online translation for this text.')
    web.hidden=false
   }
   hint.textContent=L('Aranıyor…','Searching…')
@@ -2892,7 +2954,7 @@ journey=yolculuk`
  }
  async function online(){
   const s=clean(q.value),token=++serial
-  web.hidden=true
+  if(new TextEncoder().encode(s).length>500){hint.textContent=L('Çevrim içi çeviri için metni biraz kısalt.','Shorten the text for online translation.');return}
   hint.textContent=L('Çevriliyor…','Translating…')
   const controller=abort=new AbortController(),timer=setTimeout(()=>controller.abort(),10000)
   try{
@@ -2901,44 +2963,96 @@ journey=yolculuk`
    const r=await fetch(url,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'})
    if(!r.ok)throw Error()
    const body=await r.json(),t=body.responseData?.translatedText?.trim()
-   if(!t||Number(body.responseStatus)!==200||body.quotaFinished||/^MYMEMORY WARNING/i.test(t)||t.length>400||t.toLowerCase()===s.toLowerCase())throw Error()
-   if(token===serial)show([t],'MyMemory')
+   if(!t||Number(body.responseStatus)!==200||body.quotaFinished||/^MYMEMORY WARNING/i.test(t)||t.length>1600||t.toLowerCase()===s.toLowerCase())throw Error()
+   if(token===serial&&d.open)show([t],'MyMemory')
   }catch{
    if(token===serial){hint.textContent=L('Çeviri alınamadı. Yazımı ve bağlantını kontrol et veya daha sonra dene.','Translation unavailable. Check spelling and connection or try later.');web.hidden=false}
   }finally{clearTimeout(timer)}
  }
+ let delay,automatic=false
  function init(){
   d=document.createElement('dialog');d.id='lexPopup';d.dataset.language='';d.setAttribute('aria-labelledby','lxTitle')
-  d.innerHTML=`<div class="lxLine"><strong id="lxTitle">${L('Kelime çevirisi','Word translator')}</strong><button id="lxX" aria-label="${L('Kapat','Close')}">×</button></div>
-  <button id="lxFlip" title="${L('Dilleri değiştir','Switch languages')}"></button>
-  <form><input id="lxQuery" required maxlength="100" autocomplete="off" placeholder="${L('Kelime veya kısa ifade','Word or short phrase')}" aria-label="${L('Kelime','Word')}" enterkeyhint="search"><button class="lxMain">${L('Çevir','Translate')}</button></form>
-  <div id="lxResult" aria-live="polite"></div><div role="status" id="lxHint"></div>
-  <section id="lxWeb" hidden><small>${L('Yalnızca aradığın ifade MyMemory’ye gönderilir.','Only your search text is sent to MyMemory.')}</small><button class="lxMain">${L('Çevrim içi çevir','Translate online')}</button></section>
-  <div class="lxLine lxGuide"><img alt=""><b></b></div>
-  <div class="lxLine"><button id="lxSrc">▷ ${L('Kelime','Word')}</button><button id="lxRead">▷ ${L('Çeviri','Translation')}</button></div>
-  <button id="lxSave" hidden></button>
-  <footer><span></span> · TikLiona + FreeDict · GPL 2+</footer>`
+  const paths={
+   back:'M19 12H5m7-7-7 7 7 7',
+   swap:'M3 8h17l-4-4M21 16H4l4 4',
+   sound:'M11 4 5 9H2v6h3l6 5zM15 8q4 4 0 8M18 5q7 7 0 14',
+   copy:'M9 8h11v13H9zM15 5V3H4v13h2',
+   clear:'M6 6l12 12M6 18 18 6',
+   check:'M4 12l5 5L20 6',
+   book:'M6 3h12v18l-6-4-6 4z'
+  }
+  const svg=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
+  const btn=(id,k,label)=>'<button type="button" id="lx'+id+'" title="'+label+'" aria-label="'+label+'">'+svg(k)+'</button>'
+  const listen=L('Metni dinle','Listen to input'),hear=L('Çeviriyi dinle','Listen to translation')
+  d.innerHTML=`<div class="lxTop">${btn('X','back',L('Geri','Back'))}<strong id="lxTitle">${L('Çeviri','Translate')}</strong><div class="lxGuide"><img alt=""><b></b></div></div>
+  <div class="lxLang"><button id="lxFrom"></button>${btn('Flip','swap',L('Dilleri değiştir','Swap languages'))}<button id="lxTo"></button></div>
+  <div class="lxPanes">
+   <div class="lxPane">
+    <div class="lxText"><textarea id="lxQuery" rows="3" maxlength="500" autocapitalize="off" autocomplete="off" placeholder="${L('Metin girin','Enter text')}" aria-label="${L('Çevrilecek metin','Source text')}"></textarea>${btn('Clear','clear',L('Temizle','Clear'))}</div>
+    <div class="lxActions">${btn('Src','sound',listen)}<small id="lxCount"></small></div>
+   </div>
+   <div class="lxPane lxOutput">
+    <div class="lxText"><div id="lxResult" aria-live="polite" data-label="${L('Çeviri','Translation')}"></div>${btn('Save','book',L('Defterime ekle','Add to notebook'))}</div>
+    <div id="lxHint" role="status"></div>
+    <div class="lxActions">${btn('Read','sound',hear)}<small id="lxOrigin"></small>${btn('Copy','copy',L('Kopyala','Copy'))}</div>
+   </div>
+  </div>
+  <div id="lxWeb" hidden><small>${L('Açarsan bu ekrandan çıkana kadar sözlükte bulunmayan metinler MyMemory’ye gönderilir.','If enabled, text missing from the dictionary goes to MyMemory until you leave this screen.')}</small><button type="button"></button></div>`
   document.body.append(d)
   const get=id=>d.querySelector('#lx'+id)
-  q=get('Query');reverse=get('Flip');source=get('Src');result=get('Result');hint=get('Hint');readBtn=get('Read');saveBtn=get('Save');origin=d.querySelector('footer span');web=get('Web')
-  web.querySelector('button').onclick=online
+  q=get('Query');reverse=get('Flip');source=get('Src');result=get('Result');hint=get('Hint');readBtn=get('Read');saveBtn=get('Save');origin=get('Origin');web=get('Web')
+  const webBtn=web.querySelector('button')
+  function webState(){
+   webBtn.textContent=automatic?L('Çevrim içi çeviriyi kapat','Turn off online translation'):L('Çevrim içi çeviriyi aç','Enable online translation')
+   web.querySelector('small').hidden=automatic
+  }
+  webBtn.onclick=()=>{automatic=!automatic;webState();lookup(q.dataset.manual!=='yes')}
   get('X').onclick=()=>d.close()
-  d.querySelector('form').onsubmit=e=>{e.preventDefault();q.blur();lookup(q.dataset.manual!=='yes')}
-  q.oninput=()=>{reset();if(!q.value)delete q.dataset.manual}
-  reverse.onclick=()=>{direction(to);q.dataset.manual='yes';if(q.value.trim())lookup();else q.focus()}
+  get('Clear').onclick=()=>{q.value='';delete q.dataset.manual;reset();q.focus()}
+  q.oninput=()=>{
+   reset()
+   if(!q.value.trim())return
+   delay=setTimeout(()=>lookup(q.dataset.manual!=='yes'),automatic?650:250)
+  }
+  q.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();lookup(q.dataset.manual!=='yes');q.blur()}}
+  reverse.onclick=()=>{
+   const original=clean(q.value),translated=result.firstElementChild?.textContent
+   direction(to);q.dataset.manual='yes'
+   if(translated){q.value=translated;reset();show([original],'')}
+   else if(original)lookup()
+   else q.focus()
+  }
+  get('From').onclick=get('To').onclick=()=>reverse.click()
+  get('Copy').onclick=async()=>{
+   const value=result.firstElementChild?.textContent
+   if(!value)return
+   try{
+    await navigator.clipboard.writeText(value)
+    get('Copy').innerHTML=svg('check')
+    setTimeout(()=>get('Copy').innerHTML=svg('copy'),1300)
+   }catch{
+    const range=document.createRange();range.selectNodeContents(result.firstElementChild)
+    const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range)
+    hint.textContent=L('Seçili metni kopyalayabilirsin.','Copy the selected text.')
+   }
+  }
   source.onclick=()=>speak(clean(q.value),from)
   readBtn.onclick=()=>speak(result.firstElementChild?.textContent,to)
-  d.onclose=()=>{if(!d.open)reset()}
+  d.onclose=()=>{if(!d.open){automatic=false;webState();reset()}}
   d.onkeydown=e=>e.stopPropagation()
+  webState()
  }
  function open(s='',lang='en'){
   if(!d)init()
+  automatic=false
+  web.querySelector('small').hidden=false
+  web.querySelector('button').textContent=L('Çevrim içi çeviriyi aç','Enable online translation')
   q.value=s;delete q.dataset.manual;direction(lang==='auto'?'en':lang);reset()
   d.querySelector('.lxGuide b').textContent=guideName()
   d.querySelector('img').src=document.getElementById('guideMini').src
   d.showModal()
   if(s)lookup(lang==='auto')
-  else{q.focus();load()}
+  else{if(!matchMedia("(pointer:coarse)").matches)q.focus();load()}
  }
  function wordAt(e){
   let n,i
